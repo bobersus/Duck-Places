@@ -180,5 +180,9 @@ const DUCK_PLACES_GAMES = [
   { // Sling to Steal an Egg
     "placeId": 83765689176609,
     "universeId": 10772429165
+  },
+  { // Lucky Block Miners Battle
+    "placeId": 90809762786603,
+    "universeId": 10782142447
   }
 ];
