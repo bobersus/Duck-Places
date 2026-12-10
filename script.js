@@ -184,5 +184,9 @@ const DUCK_PLACES_GAMES = [
   { // Lucky Block Miners Battle
     "placeId": 90809762786603,
     "universeId": 10782142447
+  },
+  { // Snipe for Soccer Legends ⚽
+    "placeId": 124808981836436,
+    "universeId": 10783789314
   }
 ];
