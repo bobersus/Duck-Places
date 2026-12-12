@@ -188,5 +188,9 @@ const DUCK_PLACES_GAMES = [
   { // Snipe for Soccer Legends ⚽
     "placeId": 124808981836436,
     "universeId": 10783789314
+  },
+  { // Throw an Football into space ⚽
+    "placeId": 71520144292012,
+    "universeId": 10786102258
   }
 ];
