@@ -3,7 +3,10 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/preview.cjs",
-    "test": "node --test tests/hosting.test.js tests/catalogue.test.js tests/snapshot.test.js",
+    "admin": "node scripts/editor-server.cjs",
+    "build:admin": "node admin/build.cjs",
+    "test:admin": "node --test tests/hosted-api.test.js tests/hosted-login.test.js tests/hosted-media.test.js",
+    "test": "node --test tests/hosting.test.js tests/catalogue.test.js tests/snapshot.test.js tests/updates.test.js tests/editor-server.test.js tests/open-editor.test.js tests/editor-email.test.js",
     "refresh-games": "node scripts/update-game-snapshot.cjs"
   }
 }

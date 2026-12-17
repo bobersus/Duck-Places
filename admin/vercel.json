@@ -1,0 +1,37 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/:route*",
+      "destination": "/api/editor?route=:route*"
+    },
+    {
+      "source": "/assets/updates/:file",
+      "destination": "https://duckplaces.com/assets/updates/:file"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; frame-src 'none'; img-src 'self' https:; media-src 'self' https:; connect-src 'self' https://*.blob.vercel-storage.com https://vercel.com"
+        }
+      ]
+    }
+  ]
+}

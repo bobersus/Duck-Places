@@ -215,15 +215,18 @@
 
   async function loadPosts() {
     if (['duckplaces.com', 'www.duckplaces.com', 'duckplaces.vercel.app'].includes(location.hostname)) {
-      try {
-        const feed = await fetch('https://admin.duckplaces.com/api/feed', {
-          credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(4500)
-        });
-        if (feed.ok) {
-          const posts = await feed.json();
-          if (Array.isArray(posts) && posts.length) return posts;
-        }
-      } catch { /* The static archive also works when the editor is offline. */ }
+      // Some resolvers still point the editor subdomain at the old Pages host.
+      for (const host of ['admin.duckplaces.com', 'duckplaces-admin.vercel.app']) {
+        try {
+          const feed = await fetch('https://' + host + '/api/feed', {
+            credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(3500)
+          });
+          if (feed.ok) {
+            const posts = await feed.json();
+            if (Array.isArray(posts) && posts.length) return posts;
+          }
+        } catch { /* Keep the static archive available if both endpoints are offline. */ }
+      }
     }
     const response = await fetch('/updates.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Updates unavailable');

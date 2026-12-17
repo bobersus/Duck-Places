@@ -1,5 +1,27 @@
 # Duck Places — Vercel
 
+## Updates and the production editor
+
+[Duck Places](https://duckplaces.com/updates) runs on GitHub Pages from main. The admin subdomain points to a separate [Vercel project](https://vercel.com/bobersus-projects/duckplaces-admin). Keep the apex and www records on Pages. The DNS migration instructions further below are historical.
+
+The editor uses private Vercel Blob storage with OIDC. The server reads the shipped updates.json until the first save, then uses posts.json in Blob. The endpoint /api/feed serves the published posts. A static copy in GitHub is available during outages. Changes made in the hosted editor do not commit to GitHub. Back up the current feed and uploaded media before replacing the store. A new deployment keeps the existing data when the same store is connected.
+
+The production project requires BLOB_STORE_ID from the Blob connection and sensitive variables EDITOR_OWNER_EMAIL, RESEND_API_KEY, EDITOR_MAIL_FROM and EDITOR_LOGIN_SECRET. Keep them out of source control. Rotate the login secret to invalidate all sessions. The editor uses a fixed recipient and a one-time email challenge. Changing the email sender may require a verified Resend domain.
+
+To redeploy the editor after changing its code or game catalogue, run these commands from the repository root with Node 24 and an authenticated Vercel CLI. The build copies only the required web assets and bundles one function. Do not deploy the repository root as the editor.
+
+```powershell
+npm ci --prefix admin
+npm run test:admin
+npm run build:admin
+vercel link --cwd preview/hosted --project duckplaces-admin --scope bobersus-projects
+vercel deploy --cwd preview/hosted --prod --scope bobersus-projects
+```
+
+Verify that /api/session returns email mode, /api/posts rejects unauthenticated requests, and /api/feed matches the latest published posts.
+
+## Previous public API deployment notes
+
 Live statistics fix (2026-10-22): while the custom domain remains on GitHub Pages, its frontend now calls the public read-only https://duckplaces.vercel.app/api backend with CORS support. Responses are cached at the CDN for 60 seconds, with 60 seconds of stale-while-revalidate; the page refreshes every minute. The hero and game cards use Intl.NumberFormat compact counts (K/M/B). Hero totals count up from zero on first display and smoothly transition on live updates; reduced-motion mode displays totals immediately. API deployment: dpl_7t7c84vLZkRSxSqo9i7yz3J7jRnw. The DNS cutover below is optional for this fix and has not been performed.
 
 Local visual changes made after this deployment are not published. See LOCAL-PREVIEW.md for the current local version. File comparisons in check-deployment.cjs are intended to run after publishing the corresponding local version.

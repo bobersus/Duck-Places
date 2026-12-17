@@ -1,0 +1,1 @@
+{"name":"duckplaces-admin","private":true,"dependencies":{"@vercel/blob":"2.9.0","esbuild":"0.28.2"}}
