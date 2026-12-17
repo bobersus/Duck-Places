@@ -161,7 +161,11 @@ body { font-weight: 500; -webkit-font-smoothing: auto; }
 .application-steps .section-header { text-align: left; }
 .application-steps .studio-values { margin-top: 26px; }
 @media(max-width:800px) {
-  .main-nav { background: var(--color-bg); }
+  .main-nav {
+    background: var(--color-bg);
+    max-height: calc(100dvh - var(--site-header-height));
+    overflow-y: auto;
+  }
   .studio-story { grid-template-columns: 1fr; gap: 28px; }
   .studio-board { min-height: 300px; }
   .studio-board img { top: 45px; }

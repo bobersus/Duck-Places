@@ -1,5 +1,7 @@
 .vercel/
 node_modules/
+.editor-private/
+Duck Places Editor.lnk
 deployment-result.json
 preview/
 .env

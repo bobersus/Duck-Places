@@ -1,0 +1,620 @@
+[
+  {
+    "slug": "christmas-tree-blizzard",
+    "title": "Christmas Blizzard!",
+    "universeId": 10028413343,
+    "date": "2026-12-13",
+    "cover": "/assets/updates/news-christmas-tree-blizzard.webp",
+    "version": "Event",
+    "body": "🎄 Every successful steal lights up a little more of the Christmas tree in the middle of the map. Get the whole server to **100%** and five gifts will drop for everyone to chase!\n\n![Christmas Blizzard! — Steal from Soccer Legends ⚽](/assets/updates/news-christmas-tree-blizzard.webp)\n\n## One tree for the whole server\n\nEveryone’s steals count toward the **same progress bar**. A run that gets the tree to 25% helps the whole server earn more cash. Keep going and you can bring a blizzard to the map.\n\n| Tree progress | Server reward |\n| --- | --- |\n| **25%** | 2× Cash for five minutes |\n| **50%** | 2× Luck for five minutes |\n| **75%** | The Blizzard Event begins |\n| **100%** | Five random gifts drop across the map |\n\n## Spending your snowflakes\n\nEach successful theft also earns you **snowflakes** of your own. Finishing quests is another way to collect them. At the Christmas Shop, you can spend them on gifts, a festive skin for your base or the Exclusive **Frost King Messi** (Frost Messi in the shop).\n\nThere are three gift tiers. **Rare**, **Epic** and **Legendary** gifts all favor Christmas Soccer Legends. Higher tiers give you a better shot at the rarer players.\n\n## Watch for the northern lights\n\nA blizzard can also take the place of the **hourly Candy Event**. When the heavy snow starts and the northern lights appear, keep an eye on the ground. Random gifts fall throughout the storm.\n\nDuring a blizzard, you have a **15% chance** to get a Soccer Legend with the new **Frozen mutation**. A Frozen Legend earns **4×** its usual income.\n\n## Seven Christmas Legends\n\n- **Gingerbread Maguire** — Rare\n- **Elf Yamal** — Epic\n- **Snowman Haaland** — Legendary\n- **Frozen Mbappé** — Mythic\n- **Christmas Neymar** and **Santa Ronaldo** — Secret\n- **Frost King Messi** — Exclusive\n\n## A festive base\n\nThe entire map got a Christmas makeover. Pick up a skin from the shop and open **Settings** to change the look of your own base. You’ll find the new skin selector alongside the music and visual effects controls.\n\n## Menu redesign · December 13, 2026\n\n> Later on launch day, we redesigned the **Christmas Shop, quest and snowflake menus**. We also fixed bugs and polished the visuals on new and private servers."
+  },
+  {
+    "slug": "lucky-block-miners-battle-beta",
+    "title": "Miners Battle Beta!",
+    "universeId": 10782142447,
+    "date": "2026-12-09",
+    "cover": "/assets/updates/news-lucky-block-miners-battle-beta.webp",
+    "version": "Beta",
+    "body": "⛏️ Throw an item with **Q**, sneak across a gap with **Shift**, or reveal everyone in the mine for five seconds. This beta patch changes how you move, fight and dig.\n\n![Miners Battle Beta! — Lucky Block Miners Battle](/assets/updates/news-lucky-block-miners-battle-beta.webp)\n\n## A new feel for movement\n\n> We rushed the launch of **Lucky Block Miners Battle**. The game is still in beta. On **December 9**, we rolled out these changes to new and private servers.\n\nWe changed movement and jumping physics, updated the player animations and added sideways walking. Hold **Shift** to sneak and keep from falling through blocks. We’ll keep tuning how movement feels as the beta develops.\n\nThe interface now adapts to your device, and we improved the controls on mobile.\n\n## Five seconds to spot everyone\n\nEvery **30 seconds**, **See All Players** highlights everyone on the map for **five seconds**. Use that brief look to spot the nearest threat before the highlights fade.\n\nWe redesigned player hitboxes and added item animations for both hits and misses. The reload indicator now shows when your item is ready again.\n\n## Throwing and swapping gear\n\nPress **Q** to throw an item. You can also swap items around in your inventory and throw them directly from there. We adjusted how objects sit in your hands, with more work planned on their positioning.\n\n## Watch the current\n\n**Water and lava** now flow, with animations and physics that push players along with the current. Keep an eye on which way the liquid is moving before you step in.\n\nPouring out a bucket leaves you with the empty bucket. You can use it again to **scoop the water or lava back up**.\n\n![Two miners meeting in the tunnels](/assets/updates/news-lucky-block-miners-battle-beta-detail.webp)\n\n## Smarter competition in the mines\n\nBots can get past obstacles, kill zombies and prioritize digging for Lucky Blocks. When they’re low on health, they move away from danger and heal up. When everyone becomes visible, bots go after their nearest targets.\n\n## A new look from loading to battle\n\nWe changed the game’s name and loading screen, refreshed the HUD artwork and redrew the zone boundary. Player armor has new models and textures. We also reworked object materials and adjusted the lighting to get rid of excess glare.\n\nButtons shimmer and react when you hover or press them. Menus animate as they open and close, too."
+  },
+  {
+    "slug": "lucky-animals-wyvern-quests",
+    "title": "Quests & Wyvern Rolls",
+    "universeId": 10768463047,
+    "date": "2026-11-29",
+    "cover": "/assets/updates/news-lucky-animals-wyvern-quests.webp",
+    "version": "Quest",
+    "body": "🐉 Take on hourly and daily quests while you chase the **Wyvern**. Our new reward roll gives you a better chance at valuable prizes with every ten ads you watch.\n\n![Quests & Wyvern Rolls — Lucky Animals 🐲](/assets/updates/news-lucky-animals-wyvern-quests.webp)\n\n## A new reward set every three days\n\nTake on **hourly and daily tasks** to earn XP and collect quest rewards. The rewards refresh **every three days**, giving you several rounds of hourly tasks to make progress before the selection changes.\n\nWith **Roblox Plus**, you get access to an **Exclusive Quest** and can earn task rewards faster.\n\n## Rolling for Wyvern\n\nWatch an ad for a **free reward roll**. Each set of **10 ads** improves your odds of landing a more valuable prize. **Wyvern** is the top prize, so even with the boost, you’ll still need a little luck.\n\n## Dragon luck and Skull training\n\nWe added the **Dragon Block** with **17× luck** and the **Skull** weight at **300K HP/s**. We also updated the map and fixed several bugs."
+  },
+  {
+    "slug": "power-zone-lucky-block-cutscenes",
+    "title": "The Power Zone!",
+    "universeId": 10084052057,
+    "date": "2026-11-03",
+    "cover": "/assets/updates/news-power-zone-lucky-block-cutscenes.webp",
+    "version": "Update",
+    "body": "🎬 A Lucky Block throw just got its own cutscene. We also rearranged the fruit on your plot and added a one-minute training opportunity that rewards good timing.\n\n![The Power Zone! — Kick a Anime Fruits](/assets/updates/news-power-zone-lucky-block-cutscenes.webp)\n\n## Catch the Power Zone\n\nThe **Power Zone** appears on the map **every five minutes** and lasts for **one minute**. Bring your weights and keep using them while you’re inside to earn **1.5× Power**.\n\nFor example, a weight that normally earns 1K Power per second earns **1.5K per second** in the zone. Get there early and you can spend more of that minute lifting.\n\n## A closer look at each throw\n\nWe added new animations and cutscenes for **throwing Lucky Blocks**. Back home, we rearranged the fruit on your plot to give you a better look at your collection.\n\nWe changed the map, fixed bugs and made a few more visual and gameplay improvements."
+  },
+  {
+    "slug": "quake-and-neon-weights",
+    "title": "Quake & Neon Weights",
+    "universeId": 10084052057,
+    "date": "2026-11-01",
+    "cover": "/assets/updates/news-quake-and-neon-weights.webp",
+    "version": "Rewards",
+    "body": "💪 How much Power can you build in a minute? We added two Neon weights, made Big Neon a Special Quest reward and gave Quake a spot in the daily bundle.\n\n![Quake & Neon Weights — Kick a Anime Fruits](/assets/updates/news-quake-and-neon-weights.webp)\n\n## A minute with each weight\n\n**Small Neon** gives 1K Power per second. Train with it for a full minute at that rate and you’ll earn **60K Power**. With **Big Neon** at 2K Power per second, the same minute is worth **120K Power**.\n\nThe **Special Quest** rewarded the Big Neon Weight for completing its tasks. We also added the **Chained Lucky Block**.\n\n## Quake in the daily offer\n\nThe **Daily Offer Bundle** brought together Quake, 1K Cash, 1K Power, 1 Spin and **2× Cash for 20 minutes**. The bundle cost **9 Robux** and could be purchased once per day during a **10-minute window**.\n\nThis update also included changes to the map, bug fixes."
+  },
+  {
+    "slug": "food-shop-pet-baskets",
+    "title": "The Food Shop!",
+    "universeId": 10772429165,
+    "date": "2026-10-28",
+    "cover": "/assets/updates/news-food-shop-pet-baskets.webp",
+    "version": "Update",
+    "body": "🍉 Your animals have an appetite, and a well-stocked basket makes a difference to your earnings. The new **Food Shop** restocks every five minutes, with everything from apples to whole watermelons.\n\n![The Food Shop! — Sling to Steal an Egg](/assets/updates/news-food-shop-pet-baskets.webp)\n\n## Keep the basket full\n\nBuy food from the **Food Shop** and put it in the pet basket on your plot. The more food you keep in the basket, the more income your animals generate.\n\nYour animals eat through that supply over time. Check the basket when you’re back on your plot and top it up before your next trip out.\n\n## Fresh stock every five minutes\n\nThe shop refreshes **every five minutes**. There are five foods to look for on the shelves.\n\n- Apple\n- Orange\n- Banana\n- A piece of watermelon\n- A whole watermelon\n\nWe also made changes to the map and shipped bug fixes and improvements.\n\n## Mobile purchases · November 3, 2026\n\nWe fixed a bug that prevented mobile players from buying food. The fix went live on **new and private servers**."
+  },
+  {
+    "slug": "soccer-legends-halloween-catches",
+    "title": "Halloween on the Pitch",
+    "universeId": 10266169876,
+    "date": "2026-10-25",
+    "cover": "/assets/updates/news-soccer-legends-halloween-catches.webp",
+    "version": "Event",
+    "body": "🍬 This Halloween, every successful catch counted toward your next trip to the shop. The big prize was Spooky Ronaldo, an Exclusive who earned $60K every second.\n\n![Halloween on the Pitch — Soccer Legends Game ⚽](/assets/updates/news-soccer-legends-halloween-catches.webp)\n\n## A bigger challenge paid more\n\nCatching a **Soccer Legend** earned Candies during the event. The tougher the base, the more Candies you took home. A successful catch in a difficult base was especially valuable if you were saving for Ronaldo.\n\n## Inside the Halloween Shop\n\n**Spooky Ronaldo** had a fixed price of **5K Candies**. If you wanted to try your luck instead, the **Vampire Lucky Block** offered a shot at Soccer Legends with the **Neon mutation**.\n\nIf you were a few Candies short, the shop sold them for Robux. You could also turn leftover Candies into cash.\n\nWe also updated the map and fixed several bugs.\n\n## Final whistle · November 6, 2026\n\nWe removed the **Halloween Event** and rolled out additional bug fixes and improvements on new and private servers."
+  },
+  {
+    "slug": "planet-block-halloween-heist",
+    "title": "Vampire Lucky Blocks",
+    "universeId": 9937957650,
+    "date": "2026-10-25",
+    "cover": "/assets/updates/news-planet-block-halloween-heist.webp",
+    "version": "Event",
+    "body": "🦇 Halloween gave you two very different Lucky Blocks to chase. One took a full hour of play and a collection of 50 Legends. The other waited in the Halloween Shop.\n\n![Vampire Lucky Blocks — Be a Lucky Block for Soccer Legends ⚽](/assets/updates/news-planet-block-halloween-heist.webp)\n\n## Earn the Planet Lucky Block\n\nThe **Special Quest** rewarded a Planet Lucky Block for completing both goals. You needed to **play for one hour** and **get 50 Soccer Legends**. You could work on your collection while the playtime clock ticked up.\n\n## A Vampire Lucky Block or Ronaldo?\n\nDuring Halloween, successful steals earned **Candies**. Harder bases paid out more. The **Vampire Lucky Block** gave you a chance to pick up new Soccer Legends with the Neon mutation.\n\nThe shop also sold **Exclusive Spooky Ronaldo for 5K Candies**. You could exchange leftover Candies for cash or purchase Candies with Robux.\n\n## Five Legends to look out for\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Sarr** | Legendary | $4.5K/s |\n| **Sadiki** | Mythical | $14K/s |\n| **Gabriel** | Godly | $21.5K/s |\n| **Hazard** | Secret | $27K/s |\n| **Spooky Ronaldo** | Exclusive | $60K/s |\n\n## A 20-minute burst of speed\n\nThe **Daily Offer Bundle** paired **+10 Speed** with **2× Cash** for **20 minutes each**. It also came with Drogba, 1K Cash and 1 Spin. The price was **19 Robux**, with a **10-minute** purchase window once a day.\n\nWe patched several bugs with the Halloween map update.\n\n## Event wrap-up · November 6, 2026\n\nWe took the Halloween Event off the map in **new and private servers** and shipped another round of bug fixes and improvements."
+  },
+  {
+    "slug": "steal-spooky-ronaldo",
+    "title": "The Halloween Heist",
+    "universeId": 10028413343,
+    "date": "2026-10-20",
+    "cover": "/assets/updates/news-steal-spooky-ronaldo.webp",
+    "version": "Event",
+    "body": "🎃 The toughest bases had the sweetest payouts this Halloween. A successful steal earned Candies, and saving up 5K gave you a direct route to an Exclusive Spooky Ronaldo.\n\n![The Halloween Heist — Steal from Soccer Legends ⚽](/assets/updates/news-steal-spooky-ronaldo.webp)\n\n## Pick your target\n\nEvery successful Soccer Legend theft paid out **Candies**. The harder the base, the bigger the payout. If you had your eye on Ronaldo, a tricky base could take a bigger bite out of that **5K** target.\n\n## Spend or save\n\nThe Halloween Shop gave you a choice. The **Vampire Lucky Block** offered a chance at new Soccer Legends with the **Neon mutation**. For a fixed **5K Candies**, you could buy Spooky Ronaldo outright.\n\nYou could also trade Candies for cash or buy more Candies with Robux.\n\n## The Halloween roster\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Sarr** | Legendary | $4.5K/s |\n| **Sadiki** | Mythical | $14K/s |\n| **Gabriel** | Godly | $21.5K/s |\n| **Hazard** | Secret | $27K/s |\n| **Spooky Ronaldo** | Exclusive | $60K/s |\n\nWe made changes to the map and included a round of bug fixes and improvements.\n\n## The heist ends · November 6, 2026\n\nWe removed the **Halloween Event** on new and private servers. That patch also included more bug fixes and improvements."
+  },
+  {
+    "slug": "twelve-treadmills-for-speed",
+    "title": "Treadmill Training!",
+    "universeId": 10770344698,
+    "date": "2026-10-18",
+    "cover": "/assets/updates/news-twelve-treadmills-for-speed.webp",
+    "version": "Update",
+    "body": "👟 We swapped direct speed purchases for a workout. Pick a treadmill, train for speed and decide where to spend your money across a lineup of twelve machines.\n\n![Treadmill Training! — Roll and Catch Eggs](/assets/updates/news-twelve-treadmills-for-speed.webp)\n\nThis update launched under the name **Roll and Break Eggs**. You’ll find the game today as **Roll and Catch Eggs**.\n\n## Finding your pace\n\nAll **12 treadmills** help you build speed. Spend your in-game money on treadmill upgrades to get more speed from training. You can also **Rebirth** for another increase.\n\n## A little less gravity\n\nThe **Admin Commands Gamepass** unlocks commands for changing your size, jumping and throwing. You can also leave a **rainbow trail** behind you or change gravity itself.\n\n## An egg with 13× luck\n\nWe added the **Six Seven Egg** with **13× luck**. You’ll also spot changes around the map, alongside bug fixes."
+  },
+  {
+    "slug": "lucky-brawlers-friend-boost",
+    "title": "The Friend Boost!",
+    "universeId": 10414835165,
+    "date": "2026-09-06",
+    "cover": "/assets/updates/news-lucky-brawlers-friend-boost.webp",
+    "version": "Rewards",
+    "body": "🎁 Every friend you invited gave your earnings a lift. We also put Pierce at the top of the prize roll and gave Big Neon its own Special Quest.\n\n![The Friend Boost! — Lucky Brawlers](/assets/updates/news-lucky-brawlers-friend-boost.webp)\n\n## A boost for every friend\n\nThe **Friend Boost** added **10% more money per friend** you invited. For another shot at a reward, you could watch an ad to get a free roll. Every **10 ads** improved your odds of winning more valuable prizes, with **Pierce** at the top of the prize pool.\n\n## Big Neon and the Dragon Block\n\nCompleting the Special Quest tasks earned the **Big Neon Weight**. Here’s where it landed among the three weights in this release.\n\n- **Small Neon** — 100K HP/s\n- **Big Neon** — 200K HP/s\n- **Skull** — 300K HP/s\n\nWe also added the **Dragon Block** with **17× luck**.\n\n## Buzz and the back-to-school lineup\n\nThe **School Pack** featured Neon Brawlers for **12 hours**. The **Daily Offer Bundle** had a **10-minute** purchase window and was limited to one purchase per day.\n\nFor **19 Robux**, the daily bundle included Buzz, 1K Cash, 1K Heals, 1 Spin and **2× Cash for 20 minutes**.\n\nThis release also brought map changes, bug fixes.\n\n## Follow-up · October 4, 2026\n\nWe updated Lucky Brawlers to meet the new Roblox standards. More fixes and improvements went live with that update on **new and private servers**."
+  },
+  {
+    "slug": "neon-neymar-special-quest",
+    "title": "Chasing Neon Neymar",
+    "universeId": 10028413343,
+    "date": "2026-08-16",
+    "cover": "/assets/updates/news-neon-neymar-special-quest.webp",
+    "version": "Quest",
+    "body": "⚡ One hour of play and 50 Soccer Legends. Those were the two goals standing between you and Neon Neymar in a quest that arrived alongside our new Godly rarity.\n\n![Chasing Neon Neymar — Steal from Soccer Legends ⚽](/assets/updates/news-neon-neymar-special-quest.webp)\n\n## How the Special Quest worked\n\nThe prize was **Neon Neymar**. You needed to play for **one hour** and collect **50 Soccer Legends**. Both counted toward the quest, so collecting all 50 early still left the playtime goal to complete.\n\n## A new place for Godly\n\nWe introduced **Godly**, a rarity that earns more than Mythical and less than Secret. We also rebalanced the economy for Secret Soccer Legends and changed the odds of finding each rarity in bases.\n\n## Eight additions to the roster\n\nFive of these players made up the first Godly group. Vitinha led that group at $20.5K/s.\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Davies** | Legendary | $2.5K/s |\n| **Goncalo Ramos** | Mythical | $7.5K/s |\n| **Eric Garcia** | Godly | $16K/s |\n| **Pedro Neto** | Godly | $17.5K/s |\n| **Batistuta** | Godly | $18K/s |\n| **Louza** | Godly | $19K/s |\n| **Vitinha** | Godly | $20.5K/s |\n| **Rice** | Secret | $28K/s |\n\n## Thirty seconds without guards\n\nThe **Daily Offer Bundle** included **Jail All Guards for 30 seconds**, Drogba, 1K Cash, 1 Spin and **2× Cash for 20 minutes**. The offer cost **19 Robux**, with a **10-minute** purchase window and a limit of once per day.\n\nWe also changed the map and fixed several bugs.\n\n## October 4, 2026 server update\n\nOn **new and private servers**, we rolled out another set of bug fixes and improvements and updated the game to meet the new Roblox standards."
+  },
+  {
+    "slug": "dumpling-turret-enchantments",
+    "title": "Turret Enchantments!",
+    "universeId": 10426292120,
+    "date": "2026-08-15",
+    "cover": "/assets/updates/news-dumpling-turret-enchantments.webp",
+    "version": "Crafting",
+    "body": "📘 Every dumpling you take down can help you build a stronger defense. We’ve added enchantment books, two Quartz weapons and a trio of tanks led by the Flamethrower Tank.\n\n![Turret Enchantments! — Build a Squishy Dumpling Defense!](/assets/updates/news-dumpling-turret-enchantments.webp)\n\n## From dumplings to enchantments\n\nDestroy **Squishy Dumplings** to collect materials. Craft those materials into **enchantment books**, then use a book on a turret to improve its stats. That gives you a way to keep improving a turret you already like using.\n\n## Quartz firepower\n\nThe **Quartz Cannon** deals **120K damage**. The **Quartz Turret** comes in at **150K damage**, a 30K difference between the two.\n\n## Three tanks in the Exclusive Pack\n\nThe **Exclusive Pack** offered a chance to get one of three tanks. Here’s the damage each one brought to the fight.\n\n- **Tank** — 60K damage\n- **Tesla Tank** — 100K damage\n- **Flamethrower Tank** — 250K damage\n\nWe also gave the visual effects some attention, updated the map and fixed bugs."
+  },
+  {
+    "slug": "bunker-turret-wave-fifty",
+    "title": "The Bunker Turret",
+    "universeId": 10426292120,
+    "date": "2026-08-07",
+    "cover": "/assets/updates/news-bunker-turret-wave-fifty.webp",
+    "version": "Quest",
+    "body": "🛡️ How far can you hold the line? The Bunker Turret quest gave you two targets to chase while the dumplings kept coming, with a Laser Turret tucked into the daily offer.\n\n![The Bunker Turret — Build a Squishy Dumpling Defense!](/assets/updates/news-bunker-turret-wave-fifty.webp)\n\n## The road to Wave 50\n\nWe set two goals for the **Special Quest**. To earn the **Bunker Turret**, you needed to complete both.\n\n- Play for **30 minutes**.\n- Reach **Wave 50**.\n\nIf you hit Wave 50 early, you still had the playtime goal to finish. And if the timer got there first, the waves were your next challenge.\n\n## What came in the daily bundle\n\nThe **Daily Offer Bundle** cost **19 Robux** and could be purchased once per day within a **10-minute window**. It came with a Laser Turret, a Steel Block, 1K Cash, 1 Spin and **2× Cash for 20 minutes**.\n\nWe also updated the map and made several fixes and improvements."
+  },
+  {
+    "slug": "drogba-beach-pack-farewell",
+    "title": "The Beach Pack",
+    "universeId": 10266169876,
+    "date": "2026-08-04",
+    "cover": "/assets/updates/news-drogba-beach-pack-farewell.webp",
+    "version": "Rewards",
+    "body": "🏖️ The World Cup and Summer events wrapped up together. We gave a few hard-to-find Exclusives a short encore in the Beach Pack and put Drogba in a new daily bundle.\n\n![The Beach Pack — Soccer Legends Game ⚽](/assets/updates/news-drogba-beach-pack-farewell.webp)\n\n## Two offers, two clocks\n\nThe **Beach Pack** gave players **12 hours** to pick up Exclusive Soccer Legends that had already left the game.\n\nThe **Daily Offer Bundle** had a much shorter window. You had **10 minutes** to buy it for **9 Robux**, once per day. It included Drogba, 1K Cash, 1K Heals, 1 Spin and **2× Cash for 20 minutes**.\n\n## A special quest for Big Neon\n\nCompleting the Special Quest tasks earned the **Big Neon Weight**. We also added the **Six Seven** weight at **3M HP/s** and the **King Block** with **40× luck**.\n\n## Hazard, Hamm and Mandzukic\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Hazard** | Mythical | $13.5K/s |\n| **Hamm** | Godly | $21.5K/s |\n| **Mandzukic** | Secret | $38K/s |\n\nWe updated the map as the two events ended and made a round of bug fixes and improvements.\n\n## Server fixes · October 4, 2026\n\nWe brought the game up to the new Roblox standards, fixed more bugs and made additional improvements. These changes rolled out on **new and private servers**."
+  },
+  {
+    "slug": "spain-or-argentina",
+    "title": "Spain or Argentina?",
+    "universeId": 10266169876,
+    "date": "2026-07-17",
+    "cover": "/assets/updates/news-spain-or-argentina.webp",
+    "version": "Event",
+    "body": "🏆 Two teams, two Exclusive cards and one big prediction. Both cards earned the same amount, so you could pick a side with your heart and leave the math out of it.\n\n![Spain or Argentina? — Soccer Legends Game ⚽](/assets/updates/news-spain-or-argentina.webp)\n\n## Back your team\n\nChoosing a favorite team earned rewards during the event. We also set aside a **Mega Reward** for everyone who correctly predicted the result.\n\n## A dead heat on earnings\n\nThe **Spain Card** and **Argentina Card** both joined the game as Exclusives, each earning **$5K/s**. Over a full minute at that rate, either card earned **$300K**.\n\n## A visitor from space\n\nThe **UFO Block** landed with **35× luck**. We also changed the map and shipped bug fixes."
+  },
+  {
+    "slug": "steal-soccer-quest-rewards",
+    "title": "Quest XP and New Legends",
+    "universeId": 10028413343,
+    "date": "2026-07-15",
+    "cover": "/assets/updates/news-steal-soccer-quest-rewards.webp",
+    "version": "Quest",
+    "body": "📖 Squeezing in a quick game or settling in for a longer session? We’ve added hourly and daily quests, a rotating set of rewards and two more Soccer Legends to collect.\n\n![Quest XP and New Legends — Steal from Soccer Legends ⚽](/assets/updates/news-steal-soccer-quest-rewards.webp)\n\n## Your next three days\n\nComplete **hourly and daily tasks** to earn XP and pick up rewards. The reward selection refreshes **every three days**. If you’re working toward a particular prize, check where you are in that cycle before choosing your next task.\n\n## An extra quest for Roblox Plus\n\nRoblox Plus players get access to an **Exclusive Quest**. They also earn rewards faster when completing tasks.\n\n## Dembele and Berg\n\nWe added **Dembele** at Mythical rarity with earnings of **$13K/s**. **Berg** joins the Exclusive lineup at **$40K/s**, a difference of $27K every second.\n\nWe’ve also made changes to the map and fixed several bugs."
+  },
+  {
+    "slug": "mutation-machine-matching-legends",
+    "title": "Upgrade Your Mutations",
+    "universeId": 10266169876,
+    "date": "2026-07-13",
+    "cover": "/assets/updates/news-mutation-machine-matching-legends.webp",
+    "version": "Update",
+    "body": "🔥 A second copy of your favorite player just got a lot more interesting. Bring matching Soccer Legends to the Mutation Machine for a shot at a better mutation.\n\n![Upgrade Your Mutations — Soccer Legends Game ⚽](/assets/updates/news-mutation-machine-matching-legends.webp)\n\n## Check the player and the mutation\n\nWe placed the **Mutation Machine** on the map. It takes up to **five identical Soccer Legends** with the **same mutation**. Two copies of the same player with different mutations won’t make a matching set.\n\n## How many copies to spend\n\nEach extra matching Legend you put in improves your chances. If you’re sitting on three copies, you can try them now or save up two more for the best odds the machine offers.\n\n## The Planet Lucky Block\n\nThe **Planet Lucky Block** brings **30× luck**. We also added three Soccer Legends with very different earnings.\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Sadiki** | Secret | $4.5K/s |\n| **Sarr** | Mythical | $13K/s |\n| **Gabriel** | Godly | $21K/s |\n\nWe also refreshed the map and fixed several bugs."
+  },
+  {
+    "slug": "summer-hunt-for-goat",
+    "title": "The Hunt for GOAT!",
+    "universeId": 10266169876,
+    "date": "2026-07-04",
+    "cover": "/assets/updates/news-summer-hunt-for-goat.webp",
+    "version": "Event",
+    "body": "🏖️ The Index doubled as a checklist for our summer event. Fifteen specific Soccer Legends stood between you and GOAT, an Exclusive earning a cool $100K every second.\n\n![The Hunt for GOAT! — Soccer Legends Game ⚽](/assets/updates/news-summer-hunt-for-goat.webp)\n\n## A summer checklist\n\nWe added a summer location to the map for a limited time. The **Index** showed which **15 Soccer Legends** you needed to unlock. Completing that exact set earned you **GOAT**.\n\n## Ronaldo on the prize roll\n\nWatching an ad gave you a free reward roll, with **Ronaldo** as the top prize. Every **10 ads** increased your chances of landing a more valuable reward. The boost improved your odds without guaranteeing the top prize.\n\n## The summer roster\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Davies** | Legendary | $2.5K/s |\n| **Goncalo Ramos** | Godly | $7.5K/s |\n| **Batistuta** | Godly | $18K/s |\n| **Rice** | Secret | $25K/s |\n| **GOAT** | Exclusive summer event reward | $100K/s |\n\n## A million HP a second\n\nThe new **Rainbow** weight gives 1M HP/s. **Galaxy** doubles that to 2M HP/s. The **Chained Block** also joined the game with **25× luck**.\n\nWe refreshed the map, fixed bugs and made smaller gameplay improvements."
+  },
+  {
+    "slug": "craft-exclusive-soccer-legends",
+    "title": "Craft Your Dream Team",
+    "universeId": 10266169876,
+    "date": "2026-06-27",
+    "cover": "/assets/updates/news-craft-exclusive-soccer-legends.webp",
+    "version": "Crafting",
+    "body": "⚒️ Four Soccer Legends, a little patience and enough cash for the recipe. That’s what you’ll need to put the new Craft Machine to work on an Exclusive.\n\n![Craft Your Dream Team — Soccer Legends Game ⚽](/assets/updates/news-craft-exclusive-soccer-legends.webp)\n\n## Your first craft\n\nFind the **Craft Machine** on the map and choose the Exclusive Soccer Legend you want to make. Check the recipe before you commit. Every craft takes **four Soccer Legends**, money and time, and the exact requirements depend on your pick.\n\n## Five players to compare\n\nWe added a Godly player and four Exclusives. If you’re planning around income, take a look at Vitinha alongside the Exclusive lineup.\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Vitinha** | Godly | $20.5K/s |\n| **De Bruyne** | Exclusive | $3K/s |\n| **Totti** | Exclusive | $7K/s |\n| **Foden** | Exclusive | $18.5K/s |\n| **Berg** | Exclusive | $40K/s |\n\n## More luck and heavier weights\n\nThe **Demon Lucky Block** brings **20× luck**. The **Skull** weight gives 300K HP/s, while **Sammy Jandel** gives 500K HP/s.\n\nWe also updated the map and fixed bugs across the game."
+  },
+  {
+    "slug": "soccer-legends-godly-candy",
+    "title": "Candy and Godly Legends",
+    "universeId": 10266169876,
+    "date": "2026-06-20",
+    "cover": "/assets/updates/news-soccer-legends-godly-candy.webp",
+    "version": "Event",
+    "body": "⚽ Four players stepped onto the pitch in a brand-new rarity. Meet the first Godly lineup, then take a look at the Candy mutation and a pair of Neon weights.\n\n![Candy and Godly Legends — Soccer Legends Game ⚽](/assets/updates/news-soccer-legends-godly-candy.webp)\n\n## Where Godly fits\n\n**Godly** sits above Mythical and below Secret in earnings. We also raised the income of **every Secret Soccer Legend**. Here’s how the first four Godly players stacked up.\n\n- **Dembele** — $15.5K/s\n- **Eric Garcia** — $16K/s\n- **Pedro Neto** — $17.5K/s\n- **Louza** — $19K/s\n\n## The Candy countdown\n\nThe Candy Event ran **every hour**, with an option on the **Event Board** to skip the wait and start right away. The new **Candy mutation** brought a **3.5× multiplier**.\n\n## A Dragon Block and two Neon weights\n\nThe **Dragon Block** arrived with **17× luck**. For training, **Small Neon** gives 100K HP/s and **Big Neon** gives 200K HP/s. That’s twice as much HP in the same amount of time.\n\n## A little more control\n\nYou can adjust VFX in the new **Settings** menu alongside Music and Trades. We also changed the map and included a round of bug fixes and improvements."
+  },
+  {
+    "slug": "gate-runner-candy-hour",
+    "title": "It’s Candy Hour!",
+    "universeId": 10250743032,
+    "date": "2026-06-19",
+    "cover": "/assets/updates/news-gate-runner-candy-hour.webp",
+    "version": "Event",
+    "body": "🍭 The clock is ticking on the Event Board. We brought Candy to the gates, added four Brainrots to chase and put visual effects under your control.\n\n![It’s Candy Hour! — Lucky Block Gate Runner](/assets/updates/news-gate-runner-candy-hour.webp)\n\n## A sweeter run\n\nThe **Candy mutation** carries a **3.5× multiplier**. During this update, the Candy Event started every hour. Between runs, you could also use the **Event Board** to skip the wait and kick off the event early.\n\n## Meet the new Brainrots\n\nThe four arrivals span four rarities. At the top end, Blueberrinni Octopusini earns $13K/s more than Strawberrelli Flamingelli.\n\n| Brainrot | Rarity | Income |\n| --- | --- | --- |\n| **Brr Bicus Dicus** | Epic | $2.25K/s |\n| **Chef Crabracadabra** | Legendary | $5K/s |\n| **Strawberrelli Flamingelli** | Mythical | $30K/s |\n| **Blueberrinni Octopusini** | Godly | $43K/s |\n\n## Tune the effects\n\nThe new **Settings** menu puts VFX alongside Music and Trades. You can turn down the visual clutter and keep the soundtrack going. We also updated the map and fixed several bugs."
+  },
+  {
+    "slug": "steal-candy-world-cup",
+    "title": "The Candy World Cup",
+    "universeId": 10028413343,
+    "date": "2026-06-19",
+    "cover": "/assets/updates/news-steal-candy-world-cup.webp",
+    "version": "Event",
+    "body": "🍬 Got a Neon player in your lineup? The Mutation Machine picked up a sweet new upgrade just as Legend Ronaldo joined the World Cup festivities.\n\n![The Candy World Cup — Steal from Soccer Legends ⚽](/assets/updates/news-steal-candy-world-cup.webp)\n\n## From Neon to Candy\n\nWe added **Candy**, a mutation with a **3.5× multiplier**. The Mutation Machine lets you upgrade a Neon Soccer Legend to Candy, so take a look at the Neon players you’ve already collected.\n\n## An event every hour\n\nThe Candy Event ran **once an hour**. If your server was ready to go early, the **Event Board** let you skip the countdown and start it straight away.\n\n## Legend Ronaldo arrives\n\nDuring the World Cup, you could buy your favorite players and pick up deals on **Secret Soccer Legends**. We also added **Legend Ronaldo** at Exclusive rarity, earning **$20K/s**.\n\nWe also updated the map and fixed several bugs."
+  },
+  {
+    "slug": "keyboard-brainrot-trades",
+    "title": "Brainrot Trading!",
+    "universeId": 10306657017,
+    "date": "2026-06-18",
+    "cover": "/assets/updates/news-keyboard-brainrot-trades.webp",
+    "version": "Trading",
+    "body": "🤝 Got a spare Chef Crabracadabra and an eye on someone else’s Blueberrinni Octopusini? You can trade Brainrots with other players, and you decide when you’re open to requests.\n\n![Brainrot Trading! — +1 Jump Keyboard Brainrot Escape 🧠](/assets/updates/news-keyboard-brainrot-trades.webp)\n\n## What goes into a trade\n\nPick the Brainrots you want to exchange. **Cash and Tools stay out of trades**, so if you’re comparing two offers, look at the Brainrots themselves. We also added a way to **drop a Brainrot** while you’re carrying it.\n\n## Four new faces\n\n| Brainrot | Rarity | Income |\n| --- | --- | --- |\n| **Brr Bicus Dicus** | Epic | $2.25K/s |\n| **Chef Crabracadabra** | Legendary | $5K/s |\n| **Strawberrelli Flamingelli** | Mythical | $30K/s |\n| **Blueberrinni Octopusini** | Godly | $43K/s |\n\n## A quieter climb\n\nSwitch **trade requests** off in Settings when you want to focus on jumping. Keyboards, visual effects and background music each have their own switch, too. We also fixed a few bugs.\n\n## Earlier fixes · June 16, 2026\n\nBefore trading arrived, we slowed the guards down considerably to make escapes easier. We also fixed the **Jump leaderboard** and a bug that displayed Brainrot mutations incorrectly. These changes went live on new and private servers."
+  },
+  {
+    "slug": "world-cup-quest-kickoff",
+    "title": "World Cup Quests",
+    "universeId": 10266169876,
+    "date": "2026-06-13",
+    "cover": "/assets/updates/news-world-cup-quest-kickoff.webp",
+    "version": "Event",
+    "body": "🏆 Who gets the next spot in your squad? The World Cup brought deals on Secret Soccer Legends, and we added hourly and daily quests to help you earn rewards between signings.\n\n![World Cup Quests — Soccer Legends Game ⚽](/assets/updates/news-world-cup-quest-kickoff.webp)\n\n## Two ways to earn XP\n\nPick up an **hourly task** for a quick goal or work through your **daily tasks** over a longer session. Finishing a task earns XP toward rewards. The rewards change **every three days**, so the next set can look different even if you keep the same routine.\n\nRoblox Plus players get an **Exclusive Quest** and can earn rewards faster by completing tasks.\n\n## The World Cup lineup\n\nThe event gave you a chance to buy your favorite players and look for special deals on **Secret Soccer Legends**. Two Exclusives joined the roster in this update.\n\n- **Legend Ronaldo** earned $20K/s.\n- **Berg** earned $40K/s.\n\nThat put Berg at twice Legend Ronaldo’s income per second. We also changed the map and fixed several bugs."
+  },
+  {
+    "slug": "gate-runner-trades-and-dragon-block",
+    "title": "Trading at the Gates",
+    "universeId": 10250743032,
+    "relatedGameIds": [
+      10266169876,
+      10270435186
+    ],
+    "date": "2026-06-07",
+    "cover": "/assets/updates/news-gate-runner-trades-and-dragon-block.webp",
+    "version": "Trading",
+    "body": "🤝 Got a spare Brainrot a friend is looking for? You can swap Brainrots with other runners, then switch off incoming trade requests when you’re ready to focus on the next race.\n\n![Trading at the Gates — Lucky Block Gate Runner](/assets/updates/news-gate-runner-trades-and-dragon-block.webp)\n\n## What you can trade\n\nYou can exchange **Brainrots** with other players. **Cash and Tools** stay out of trades, so if you’re working out a deal, stick to the Brainrots you’re both happy to swap.\n\n## Set the mood for a run\n\nOpen **Settings** to turn **trade requests** and **background music** on or off separately. You can keep the music playing while silencing requests for a race.\n\n## Dragon Block\n\nThe new **Dragon Block** brings **17× luck** to the lineup.\n\n## Race and screen improvements\n\n**June 3, 2026** — Our earlier patch for **new and private servers** added Group Rewards, adjusted the economy and optimized races. We also adapted the interface for smaller screens.\n\n**June 7, 2026** — The trading update included further bug fixes and improvements.\n\n## Two more trading floors\n\nTrading also opened in [Soccer Legends Game](/updates?game=10266169876) and [Devil Fruits Game](/updates?game=10270435186) on **June 7**. The Brainrot trades and Dragon Block above are from **Lucky Block Gate Runner**."
+  },
+  {
+    "slug": "roll-for-ronaldo",
+    "title": "Roll for Ronaldo",
+    "universeId": 10028413343,
+    "date": "2026-06-06",
+    "cover": "/assets/updates/news-roll-for-ronaldo.webp",
+    "version": "Rewards",
+    "body": "⚽ Fancy a shot at **Ronaldo**? We’ve put him at the top of our free rewards roll. Watch an ad for a spin and build up your odds of a big win.\n\n![Roll for Ronaldo — Steal from Soccer Legends ⚽](/assets/updates/news-roll-for-ronaldo.webp)\n\n## How to get a free roll\n\nWatch an ad to take a spin. Every **10 ads** you watch improve your chances of getting a more valuable reward. Ronaldo is the top prize, and it still takes a lucky roll to land him.\n\nAt launch, ads could be temporarily unavailable while they went through **Roblox moderation**.\n\n## Scores back on display\n\n**June 6, 2026** — We fixed the display of **leaderboards** and **leaderstats**. We also changed the map and cleared up a few smaller bugs."
+  },
+  {
+    "slug": "football-land-and-croasdale",
+    "title": "Football Land!",
+    "universeId": 9937957650,
+    "date": "2026-05-30",
+    "cover": "/assets/updates/news-football-land-and-croasdale.webp",
+    "version": "Event",
+    "body": "💎 Every successful escape in **Football Land** earned crystals. You got to pick your own route through the rewards map, with one last signing waiting at the finish line.\n\n![Football Land! — Be a Lucky Block for Soccer Legends ⚽](/assets/updates/news-football-land-and-croasdale.webp)\n\n## Spend crystals your way\n\nYou could unlock the map rewards **in any order**. If something on the far side of the map caught your eye, you were free to save your crystals for that reward first and come back for the others later.\n\n## A place for Croasdale\n\nThe final reward for completing Football Land was **Croasdale**, an **Exclusive** Soccer Legend earning **$35K/s**.\n\n## Heaven Lucky Block\n\nWe also introduced the **Heaven Lucky Block** with **13× luck**.\n\n**May 30, 2026** — We fixed issues with the interface and made a few smaller bugs."
+  },
+  {
+    "slug": "mutation-machine",
+    "title": "The Mutation Machine",
+    "universeId": 10028413343,
+    "relatedGameIds": [
+      10141827032,
+      10162977158
+    ],
+    "date": "2026-05-27",
+    "cover": "/assets/updates/news-mutation-machine.webp",
+    "version": "Update",
+    "body": "🧬 A duplicate could be your ticket to a better mutation. Feed matching Soccer Legends into the **Mutation Machine** and decide how many copies you’re willing to spend on a single attempt.\n\n![The Mutation Machine — Steal from Soccer Legends ⚽](/assets/updates/news-mutation-machine.webp)\n\n## What counts as a match?\n\nYou can use up to **five copies of the same Soccer Legend**. They also need to have **the same mutation**. If you’ve got three copies of a player and only two share a mutation, those two can go in together.\n\n## Save a copy or go all in?\n\nThe more matching Legends you spend, the better your chances of getting an upgraded mutation. Using five gives you the best odds for that attempt. You’re still taking a chance, so decide how many copies you want to keep before you commit.\n\n## Map changes\n\n**May 27, 2026** — We added the machine to the map, made changes to the layout and fixed a few bugs.\n\n## More Mutation Machines\n\nOn **May 28**, we brought the Mutation Machine to [Steal from Brawl Stars](/updates?game=10141827032) and [Steal from Squishy](/updates?game=10162977158), now called **Steal from Slimes**."
+  },
+  {
+    "slug": "craft-your-next-soccer-legend",
+    "title": "Craft a Soccer Legend",
+    "universeId": 10081815112,
+    "relatedGameIds": [
+      10084052057,
+      10091685088,
+      10087337562
+    ],
+    "date": "2026-05-25",
+    "cover": "/assets/updates/news-craft-your-next-soccer-legend.webp",
+    "version": "Crafting",
+    "body": "⚒️ De Bruyne, Totti, Foden or Berg? All four are new **Exclusives** you can craft. Choose your target and check the recipe before committing any of your Soccer Legends.\n\n![Craft a Soccer Legend — Kick a Soccer Legend ⚽](/assets/updates/news-craft-your-next-soccer-legend.webp)\n\n## Pick a player\n\nIf you’re deciding between **Foden** and **Berg**, the difference in earnings is **$21.5K every second**. Here’s the full lineup to help you choose.\n\n- **De Bruyne** earns $3K/s.\n- **Totti** earns $7K/s.\n- **Foden** earns $18.5K/s.\n- **Berg** earns $40K/s.\n\n## Bring four Legends\n\nVisit the new **Craft Machine** on the map and select your Exclusive. You’ll need **four Soccer Legends**, enough **money** for the recipe and **time** for the craft to finish.\n\nEach player has different crafting requirements. If you switch from Foden to Berg, take another look at what the machine asks for before starting.\n\n## Patch notes\n\n**May 25, 2026** — We updated the map and fixed several bugs.\n\n## Crafting across the Kick games\n\nThe Craft Machine also arrived in [Kick a Anime Fruits](/updates?game=10084052057), [Kick a Lucky Block for Brawl Stars](/updates?game=10091685088) and [Kick a Lucky Block for Forsaken](/updates?game=10087337562). The four player recipes above are for **Kick a Soccer Legend**."
+  },
+  {
+    "slug": "kitsune-and-the-secret-fruits",
+    "title": "Roll for Kitsune!",
+    "universeId": 10084052057,
+    "relatedGameIds": [
+      10081815112,
+      10087337562,
+      10091685088
+    ],
+    "date": "2026-05-17",
+    "cover": "/assets/updates/news-kitsune-and-the-secret-fruits.webp",
+    "version": "Rewards",
+    "body": "🦊 **Kitsune** takes the top spot on the new free rewards roll. We’ve also added three Fruits to the lineup, including a pair of Secrets worth a closer look.\n\n![Roll for Kitsune! — Kick a Anime Fruits](/assets/updates/news-kitsune-and-the-secret-fruits.webp)\n\n## Spin for Kitsune\n\nWatch an ad to roll for a free reward. Every **10 ads** you watch increase your chance of landing a more valuable prize, with **Kitsune** at the top of the prize pool.\n\nAt launch, some ads could be unavailable while they went through **Roblox moderation**.\n\n## Rubber, Venom and Gas\n\nThe two new Secrets are just **$5K/s** apart. Here’s how all three newcomers compare.\n\n- **Rubber** is Rare and earns $900/s.\n- **Venom** is Secret and earns $80K/s.\n- **Gas** is Secret and earns $85K/s.\n\n## Commands and gamepasses\n\nPick up the **Admin Commands gamepass** to change your size, adjust gravity, jump, throw and leave rainbow trails. We’ve also added a separate **2× Cash gamepass**.\n\n## Map and fixes\n\n**May 17, 2026** — We made changes to the map and fixed several smaller bugs.\n\n## More games with commands and rewards\n\nThe same features arrived in [Kick a Soccer Legend](/updates?game=10081815112), [Kick a Lucky Block for Forsaken](/updates?game=10087337562) and [Kick a Lucky Block for Brawl Stars](/updates?game=10091685088). The fruit prices and Kitsune prize above belong to **Kick a Anime Fruits**."
+  },
+  {
+    "slug": "candy-kicks",
+    "title": "Candy Kickoff!",
+    "universeId": 10081815112,
+    "relatedGameIds": [
+      10084052057,
+      10091685088
+    ],
+    "date": "2026-05-11",
+    "cover": "/assets/updates/news-candy-kicks.webp",
+    "version": "Event",
+    "body": "🍬 Missed the start of the **Candy Event** by a few minutes? You can start another one from the Event Board and go after the new **Candy Mutation** on your own schedule.\n\n![Candy Kickoff! — Kick a Soccer Legend ⚽](/assets/updates/news-candy-kicks.webp)\n\n## Two ways to kick off\n\nThe Candy Event starts automatically **every hour**. If you’ve got time for just one round, head to the **Event Board** to skip the wait and start the event right away.\n\n## What Candy is worth\n\nThe new mutation has a **3.5× multiplier**. To put that in numbers, take a base value of 100. With Candy, that jumps to **350**.\n\n## A fresh look at the map\n\n**May 11, 2026** — We changed the map and rolled out a few bug fixes and improvements.\n\n## More places to catch Candy\n\nThe Candy Event also opened on **May 11** in [Kick a Anime Fruits](/updates?game=10084052057) and [Kick a Lucky Block for Brawl Stars](/updates?game=10091685088)."
+  },
+  {
+    "slug": "rebirth-and-admin-commands",
+    "title": "Rebirths and Commands",
+    "universeId": 10028413343,
+    "date": "2026-05-07",
+    "cover": "/assets/updates/news-rebirth-and-admin-commands.webp",
+    "version": "Update",
+    "body": "🔄 How much would you give up for a higher income? With **Rebirth**, you spend your entire cash balance. Pick your moment carefully, especially if you’re saving up for something big.\n\n![Rebirths and Commands — Steal from Soccer Legends ⚽](/assets/updates/news-rebirth-and-admin-commands.webp)\n\n## What happens when you Rebirth\n\nYour income goes up, and **you lose all the money you have on hand**. If you’re one purchase away from getting something you want, decide whether to make that purchase before you reset your balance.\n\n## Take charge with Admin Commands\n\nCurious how a jump feels in low gravity? The **Admin Commands gamepass** lets you change your size and gravity. You can also use the jump and throw commands or leave a rainbow trail behind you.\n\n## Roblox Plus benefits\n\nMembers earn **50% more income** and get **up to 20% off** all in-game items sold for Robux. There are two character rewards to look forward to as well. You get a random **Mythical** every week and a random **Secret** every month.\n\n## Group Reward and patch history\n\n**April 14, 2026** — In an earlier patch for **new and private servers**, we fixed how the Group Reward appeared and made sure it was awarded correctly. That patch also introduced **Limited Stock Soccer Cards**.\n\n**May 7, 2026** — We made additional bug fixes and improvements with the Rebirth update."
+  },
+  {
+    "slug": "hourly-quests-and-roblox-plus",
+    "title": "Quests Every Hour",
+    "universeId": 9937957650,
+    "relatedGameIds": [
+      10081815112,
+      10084052057,
+      10091685088
+    ],
+    "date": "2026-05-01",
+    "cover": "/assets/updates/news-hourly-quests-and-roblox-plus.webp",
+    "version": "Quest",
+    "body": "📘 Just in for a quick round? Pick up an **hourly quest**. Sticking around a little longer? Work through your **daily tasks** too. Both earn XP toward a rotating set of rewards.\n\n![Quests Every Hour — Be a Lucky Block for Soccer Legends ⚽](/assets/updates/news-hourly-quests-and-roblox-plus.webp)\n\n## Three days of rewards\n\nWe’ve retired the previous quest system. In its place, every completed hourly or daily task earns you **XP** toward rewards. The rewards themselves change **every three days**, so keep an eye on what’s up for grabs while you choose your next task.\n\n## An extra quest for Roblox Plus\n\n**Roblox Plus** players get an **Exclusive Quest** to help earn rewards faster. Members also get these benefits in the game.\n\n- Up to **20% off** all in-game items sold for Robux.\n- **50% more income**.\n- A random **Mythical** character each week.\n- A random **Secret** character each month.\n\n## Make way for the King\n\nWe’ve added the **King Lucky Block** with **12× luck**.\n\n**May 1, 2026** — We updated the map and fixed several bugs with the quest rework.\n\n## Quests in the Kick games\n\nOn **May 1**, the quest rework also reached [Kick a Soccer Legend](/updates?game=10081815112), [Kick a Anime Fruits](/updates?game=10084052057) and [Kick a Lucky Block for Brawl Stars](/updates?game=10091685088).\n\n**April 25, 2026** · In an earlier fix for **Kick a Soccer Legend**, we closed a loophole that let players duplicate characters. The fix went live on new and private servers."
+  },
+  {
+    "slug": "craft-machine-and-ufo-block",
+    "title": "The Craft Machine!",
+    "universeId": 9937957650,
+    "date": "2026-04-28",
+    "cover": "/assets/updates/news-craft-machine-and-ufo-block.webp",
+    "version": "Crafting",
+    "body": "⚒️ Pick an **Exclusive** you want to add to your squad and bring four Soccer Legends to the Craft Machine. Your choice of player changes what it’ll take to finish the job.\n\n![The Craft Machine! — Be a Lucky Block for Soccer Legends ⚽](/assets/updates/news-craft-machine-and-ufo-block.webp)\n\n## Your first craft\n\nFind the **Craft Machine** on the map and select the Exclusive you want. Every recipe takes **four Soccer Legends**, some **cash** and **time**. Check the requirements for your pick before you start. One recipe’s budget won’t necessarily cover the next.\n\n## Choose your Exclusive\n\nThere are four new Exclusives to craft. Compare what each earns per second before you decide which recipe to work on.\n\n- **De Bruyne** earns $3K/s.\n- **Totti** earns $7K/s.\n- **Foden** earns $18.5K/s.\n- **Berg** earns $40K/s.\n\n## A visitor from space\n\nThe **UFO Lucky Block** has landed with **11× luck**.\n\n**April 28, 2026** — We changed the map and made a round of bug fixes and improvements."
+  },
+  {
+    "slug": "secret-ronaldo-and-admin-commands",
+    "title": "Roll for Secret Ronaldo",
+    "universeId": 9937957650,
+    "date": "2026-04-19",
+    "cover": "/assets/updates/news-secret-ronaldo-and-admin-commands.webp",
+    "version": "Rewards",
+    "body": "🎬 **Secret Ronaldo** is the top prize on our new free rewards roll. Give it a spin after watching an ad, then try changing gravity with the new Admin Commands.\n\n![Roll for Secret Ronaldo — Be a Lucky Block for Soccer Legends ⚽](/assets/updates/news-secret-ronaldo-and-admin-commands.webp)\n\n## Better odds every ten ads\n\nWatch an ad to take a free roll. Every **10 ads** you watch improve your chances of landing a more valuable prize. That’s a boost to your odds, so a tenth roll can still land on something other than Ronaldo.\n\n## Play with gravity\n\nThe **Admin Commands gamepass** lets you change your size, jump, throw, leave rainbow trails and adjust gravity. Try pairing a rainbow trail with a jump to see the arc you make.\n\nWe also added the **Planet Lucky Block** with **10× luck**.\n\n## Your next login\n\nWhen you return to the game, you’ll have the option to **double your offline earnings**. Head to **Settings** to turn background music and incoming trade requests on or off separately.\n\n## Stairs and the next event\n\n**April 19, 2026** — We changed the map and shipped a round of bug fixes and improvements.\n\n**April 22, 2026** — In new and private servers, we fixed the Lucky Block collision issue that kept you from climbing stairs. We also scheduled the next **Admin Abuse** event and another update."
+  },
+  {
+    "slug": "candy-and-the-chained-block",
+    "title": "Candy and Chains",
+    "universeId": 9780466865,
+    "date": "2026-04-11",
+    "cover": "/assets/updates/news-candy-and-the-chained-block.webp",
+    "version": "Event",
+    "body": "🍬 There are two new numbers to remember on your next escape. The **Candy Mutation** gives a **3.5× multiplier**, while the new **Chained Lucky Block** packs **9× luck**.\n\n![Candy and Chains — Jump Escape to Steal Soccer Legends ⚽](/assets/updates/news-candy-and-the-chained-block.webp)\n\n## Catch the Candy Event\n\nCandy comes around **every hour**. If the event has just wrapped up and you’re ready for another go, use the **Event Board** to skip the countdown and start it straight away.\n\n## Find Vinicius Jr.\n\nThere’s another giant on the map. **Vinicius Jr.** now has his own base, and the **Chained Lucky Block** joins the lineup with its 9× luck bonus.\n\n## Map notes\n\n**April 11, 2026** — Alongside the new base, we made changes to the map and took care of several smaller bugs."
+  },
+  {
+    "slug": "galaxy-tsunami-and-godly-brainrots",
+    "title": "The Galaxy Tsunami",
+    "universeId": 9938811150,
+    "date": "2026-04-07",
+    "cover": "/assets/updates/news-galaxy-tsunami-and-godly-brainrots.webp",
+    "version": "Update",
+    "body": "🌌 A **Galaxy Tsunami** is rolling in with **7× luck**. Four Brainrots are making their debut in a whole new rarity, and the Quest Board has a banana with your name on it.\n\n![The Galaxy Tsunami — Morph Tsunami to Steal Brainrots 🧠](/assets/updates/news-galaxy-tsunami-and-godly-brainrots.webp)\n\n## A new spot between Mythical and Secret\n\nMeet **Godly**. It sits one tier above **Mythical** and below **Secret**. If you’re comparing earnings, the four newcomers are just $3K/s apart from one to the next.\n\n- **Swag Soda** earns $38K/s.\n- **Chillin Chili** earns $41K/s.\n- **Ganganzelli Trulala** earns $44K/s.\n- **Tik Tak Sahur** earns $47K/s.\n\nWe also added **Noobini Pizzanini** (Common, $8/s), **Avocadini Antilopini** (Epic, $1.5K/s) and **Graipussi Medussi** (Secret, $90K/s).\n\n## The Happy Banana quest\n\nHand in the **Soccer Cards** requested by the Quest Board to earn a Brainrot. Each stage gets more demanding, and the rewards get better too. The tasks reset **daily**.\n\nThe main quest prize is **Happy Banana Meme**, an Exclusive worth **$70K/s**.\n\n## A limited run of ten\n\nWe released **La Grande Combinasion** as a limited Brainrot with a stock of **10**. Each one earns **$1M/s**.\n\n## Three giants to visit\n\n**Strawberry Elephant** and **Esok Sekolah** each got a base of their own. **Dragon Cannelloni** moved to a new luxury base, so take a look around if you’re used to finding him in his old spot.\n\n## Gamepasses and fixes\n\nWe added the **VIP** and **2× Cash** gamepasses, plus the **Ban Hammer**.\n\n**April 7, 2026** — We fixed a few bugs across the game."
+  },
+  {
+    "slug": "soccer-legends-trading-and-jail",
+    "title": "Trading and Jail",
+    "universeId": 9780466865,
+    "date": "2026-04-06",
+    "cover": "/assets/updates/news-soccer-legends-trading-and-jail.webp",
+    "version": "Trading",
+    "body": "🤝 Your friend has the Legend you’ve been chasing. You’ve got one they want. Now you can make that swap, and there’s finally a way to put the Guards behind bars.\n\n![Trading and Jail — Jump Escape to Steal Soccer Legends ⚽](/assets/updates/news-soccer-legends-trading-and-jail.webp)\n\n## Who’s up for trade?\n\nYou can exchange **Soccer Legends** directly with other players. Got a duplicate? That’s a good place to start when you’re deciding what to offer.\n\n**Soccer Packs, Cash and Tools** can’t be traded, so you can’t add cash to sweeten a deal.\n\n## A trip to jail\n\nYou asked for a way to lock up the Guards. We’ve added **Jail**, which lets you spend **Robux** to put them behind bars.\n\n## Map changes\n\n**April 6, 2026** — We updated the map and fixed several bugs."
+  },
+  {
+    "slug": "daily-quests-and-the-demon-block",
+    "title": "Daily Quests and the Demon Block",
+    "universeId": 9937957650,
+    "date": "2026-04-05",
+    "cover": "/assets/updates/news-daily-quests-and-the-demon-block.webp",
+    "version": "Quest",
+    "body": "👑 Think you’ve got the cards for **Legend Ronaldo**? Take them to the new Quest Board and work through the daily tasks. There’s also an **8× luck** Demon Lucky Block on the map.\n\n![Daily Quests and the Demon Block — Be a Lucky Block for Soccer Legends ⚽](/assets/updates/news-daily-quests-and-the-demon-block.webp)\n\n## Trade cards for quest rewards\n\nCheck which Soccer Cards the board asks for, then hand them in for a better card. Each stage raises both the requirements and the reward. **Tasks reset every day**, and the main prize is **Exclusive Legend Ronaldo**.\n\n## Three signings to look for\n\n- **Roberto Carlos** joins at Mythical rarity and earns **$10K/s**.\n- **Souza** is a Secret earning **$15K/s**.\n- **Legend Ronaldo** is the Exclusive quest reward and earns **$20K/s**.\n\n## A giant, a block and a hammer\n\nWe gave the new giant **MrBeast** his own base and added the **Demon Lucky Block** with **8× luck**. The **VIP** and **2× Cash** gamepasses also arrived in this update, along with the **Ban Hammer**.\n\n## April fixes\n\n**April 5, 2026** — We shipped smaller bug fixes and improvements with the quests. The follow-up fixes below rolled out to **new and private servers**.\n\n- **April 12, 2026** — We fixed a bug that left the last three players unable to pick a Legend.\n- **April 14, 2026** — We got Maradona moving again, improved the visuals and optimized the game for devices with **less than 2 GB of RAM**.\n- **April 18, 2026** — We closed an exploit that let players duplicate characters."
+  },
+  {
+    "slug": "maradona-and-the-dragon-block",
+    "title": "Maradona Moves In!",
+    "universeId": 9937957650,
+    "date": "2026-04-01",
+    "cover": "/assets/updates/news-secret-ronaldo-and-admin-commands.webp",
+    "version": "Update",
+    "body": "🏟️ A new giant just moved into the neighborhood. Maradona has a base of his own, Ronaldo got a seriously fancy upgrade, and three animated Lucky Blocks are joining the lineup.\n\n![Maradona Moves In! — Be a Lucky Block for Soccer Legends ⚽](/assets/updates/news-secret-ronaldo-and-admin-commands.webp)\n\n## A new address for Ronaldo\n\nLook for **Maradona** at his new base. If you’re heading to Ronaldo’s usual spot, take another look around the map. We’ve moved him to a **luxury base** that’s hard to miss.\n\n## Three new Lucky Blocks\n\nWe gave each new block its own animations and effects. The luck bonus goes up a step with each one.\n\n- **Six Seven Block** gives **5× luck**.\n- **Angelic Lucky Block** gives **6× luck**.\n- **Dragon Lucky Block** gives **7× luck**.\n\n## Palmer joins the squad\n\n**Palmer** makes his debut as a **Legendary** Soccer Legend earning **$2.8K/s**.\n\n## Patch notes\n\n**April 1, 2026** — We rebalanced the luck economy and fixed several bugs."
+  },
+  {
+    "slug": "secret-pack-and-limited-stock",
+    "title": "Secret Packs and Limited Stock",
+    "universeId": 9935160060,
+    "date": "2026-03-25",
+    "cover": "/assets/updates/news-secret-pack-and-limited-stock.webp",
+    "version": "Patch",
+    "body": "🎁 There’s a new **Secret Pack** to look out for, along with a Random Item option and a new tutorial. This patch also tackles object collisions.\n\n![Secret Packs and Limited Stock — Be a Lucky Block for Soccer Players ⚽](/assets/updates/news-secret-pack-and-limited-stock.webp)\n\n## More ways to collect\n\nWe added **Limited Stock** items alongside the **Secret Pack** and **Random Item**. The limited items came with a set number of copies at launch. If you’re learning the ropes, start with the **tutorial**.\n\n## Smoother first steps\n\n**March 25, 2026** — This patch rolled out to **new and private servers**. We sorted out object collisions and fixed several errors in the interface and visuals."
+  },
+  {
+    "slug": "jump-games-march-roundup",
+    "title": "Jump Games Roundup",
+    "universeId": 9773328974,
+    "relatedGameIds": [
+      9780466865,
+      9789699160
+    ],
+    "date": "2026-03-15",
+    "cover": "/assets/updates/news-jump-games-march-roundup.webp",
+    "version": "Roundup",
+    "body": "🦘 A footballer in your hands should never get in the way of a jump. We’ve been working on how you carry players, keep your packs and pick up rewards across the Jump games.\n\n![Jump Games Roundup — Jump for Soccer Players! ⚽](/assets/updates/news-jump-games-march-roundup.webp)\n\n## March 15, 2026 · Two games updated\n\nWe rolled out updates to [Jump for Soccer Players](/updates?game=9773328974) and [Jump Escape to Steal Soccer Legends](/updates?game=9780466865). Here’s a look back at the changes that led up to this release.\n\n## February 22 · Carrying footballers\n\nIn **Jump for Soccer Players**, every footballer now shows up in your hotbar. Players you’re carrying no longer collide with the world as you move, so you can focus on the landing.\n\nWe also added **Playtime Rewards** and adjusted the cost of buying floors.\n\n![Lucky Blocks in Jump Escape for Lucky Blocks](/assets/updates/9789699160.webp)\n\n## February 27 · Keep your packs\n\nTwo more games got a saving fix on new and private servers.\n\n- **Jump Escape to Steal Soccer Legends** now remembers your Soccer Packs when you rejoin.\n- In [Jump Escape for Lucky Blocks](/updates?game=9789699160), your Lucky Blocks carry over between sessions. We also adjusted the size of the Brainrots.\n\nBoth games received a visual touch-up with the patch."
+  },
+  {
+    "slug": "quest-board-legend-ronaldo",
+    "title": "The Quest for Ronaldo",
+    "universeId": 9780466865,
+    "relatedGameIds": [
+      9773328974,
+      9777772521,
+      9722653881
+    ],
+    "date": "2026-03-07",
+    "cover": "/assets/updates/news-quest-board-legend-ronaldo.webp",
+    "version": "Quest",
+    "body": "🃏 Got a stack of Soccer Cards? Check the new Quest Board before you decide which ones to keep. Each stage asks for a little more, with **Exclusive Legend Ronaldo** waiting at the finish.\n\n![The Quest for Ronaldo — Jump Escape to Steal Soccer Legends ⚽](/assets/updates/news-quest-board-legend-ronaldo.webp)\n\n## Work your way up the board\n\nHand in the Soccer Cards listed on the board to earn a better card. The requirements climb with each stage, and so do the rewards. **Tasks reset daily**, so check what the board wants before handing over your cards.\n\n## Meet the Exclusives\n\nWe’ve added **Exclusive** as a new rarity. Here’s what each of the first four Legends earns per second.\n\n- **Legend Ronaldo** earns $16K/s and is the main quest reward.\n- **Prime Mbappe** earns $10K/s.\n- **Prime Messi** earns $40K/s.\n- **Prime Ronaldo** earns $100K/s.\n\n## A free Secret for March 8\n\nFor the **March 8 event**, playing for **15 minutes** earned you a free **Secret Mbappe** worth **$22K/s**. He’s a separate card from Prime Mbappe, so check the name if you picked him up during the event.\n\n## Soccer Pack fixes\n\n**March 7, 2026** — We fixed a bug that stopped you from picking up or dropping certain Soccer Packs. We also changed the map and made a few smaller fixes.\n\n## Across the Jump games\n\nWe announced this update for [Jump for Soccer Players](/updates?game=9773328974), [Jump for Forsaken](/updates?game=9777772521) and [Survive LAVA for Forsaken](/updates?game=9722653881) as well, with rollout times varying by game. The Soccer Cards and earnings above are for **Jump Escape to Steal Soccer Legends**."
+  },
+  {
+    "slug": "candy-over-lava",
+    "title": "Candy Over Lava!",
+    "universeId": 9722653881,
+    "relatedGameIds": [
+      9780466865
+    ],
+    "date": "2026-02-28",
+    "cover": "/assets/updates/news-candy-over-lava.webp",
+    "version": "Event",
+    "body": "🍬 Running from lava just got a little sweeter. The Candy Event brings a **3.5× mutation**, and the Event Board lets you start the fun even if you’ve just missed a round.\n\n![Candy Over Lava! — Survive LAVA for Forsaken!](/assets/updates/news-candy-over-lava.webp)\n\n## Beat the Candy timer\n\nThe event kicks off **every hour**. If that’s too long to wait, head to the **Event Board** to skip the countdown and kick off a round right away. Keep an eye out for the **Candy Mutation** and its 3.5× multiplier.\n\n## Take a chance on a Random Item\n\nYou can spend Robux on a **Random Item**. The whole lineup is in the draw, right up to the **Exclusives**. Which one you get is down to luck.\n\n## Map and item fixes\n\n**February 28, 2026** — We changed the map, fixed a problem that kept items from loading properly and cleaned up a few smaller bugs.\n\n## One event, two games\n\nWe also brought the Candy Event and the Random Item draw to [Jump Escape to Steal Soccer Legends](/updates?game=9780466865) on **February 28**. Both games got the same 3.5× Candy boost."
+  },
+  {
+    "slug": "lava-steals-and-spins",
+    "title": "Steals and Spins!",
+    "universeId": 9717663227,
+    "date": "2026-02-21",
+    "cover": "/assets/updates/news-lava-steals-and-spins.webp",
+    "version": "Update",
+    "body": "😈 Evil Ronaldo’s on the wheel, and your neighbor might have an eye on your best footballer. We’ve added hourly spins and a way to steal players straight from other bases.\n\n![Steals and Spins! — Survive Lava for Soccer Players ⚽](/assets/updates/news-lava-steals-and-spins.webp)\n\n## An hourly shot at Evil Ronaldo\n\nThe **Spin Wheel** gives you **one spin every hour**. In this update, each spin had a **1% chance** of landing on **Exclusive Evil Ronaldo**.\n\n## A new reason to visit\n\nYou can now **steal soccer players** from other players’ bases. Of course, that works both ways. While you’re checking out someone else’s squad, another player could be heading for yours.\n\n## Carry upgrades and donations\n\nWe raised the cost of **leveling up Carry** and lowered donation prices. We also fixed a few bugs."
+  },
+  {
+    "slug": "lava-daily-gifts",
+    "title": "Gifts on the Lava Run",
+    "universeId": 9717663227,
+    "date": "2026-02-16",
+    "cover": "/assets/updates/news-lava-daily-gifts.webp",
+    "version": "Rewards",
+    "body": "🎁 A quick visit or a long run through the lava? Both can earn you a Secret footballer. And if you know someone who’d love that player, you can give them a gift.\n\n![Gifts on the Lava Run — Survive Lava for Soccer Players ⚽](/assets/updates/news-lava-daily-gifts.webp)\n\n## A gift each day\n\nLog in every day for **Daily Rewards**. Your progress is saved, and the prizes include cash and soccer players, even **Secrets**.\n\n## Rewards for a longer run\n\n**Playtime Rewards** count the time you spend in the game. Keep playing after you’ve collected your daily prize to earn more money and players. There are **Secrets** in this reward pool, too.\n\n## Share your squad\n\nPick one of your footballers to give to another player. Want to stop receiving gifts? You’ll find a switch in **Settings**, alongside a separate toggle for background music.\n\n## Around the map\n\nWe changed the map and the interface, lowered donation prices and fixed a few bugs."
+  },
+  {
+    "slug": "lucky-block-pvp-slaps",
+    "title": "Slaps and Spins!",
+    "universeId": 9621186953,
+    "date": "2026-02-14",
+    "cover": "/assets/updates/news-lucky-block-pvp-slaps.webp",
+    "version": "Update",
+    "body": "✋ Your first Slap is on us! Pick it up at the Gear Shop for a PvP battle, then take a spin for a shot at the Exclusive Evil Ronaldo.\n\n![Slaps and Spins! — ⛏️ Break a Lucky Block for Soccer Players ⚽](/assets/updates/news-lucky-block-pvp-slaps.webp)\n\n## Step into PvP\n\nStart at the **Gear Shop** and claim your first **Slap** for free. Equip it to take on other players. We added several kinds of Slaps, including options with **longer attack range** so you can land a hit from farther away.\n\n## One spin every hour\n\nYou get **one spin per hour** on the Spin Wheel. The big prize in this update was **Evil Ronaldo**, with a **1% chance** on each spin.\n\n## A dangerous lineup\n\nTwo more footballers joined Evil Ronaldo this time. Here are the rarities and income rates for all three.\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Antoine Griezmann** | Mythical | $2K/s |\n| **Francesco Totti** | Secret | $3.5K/s |\n| **Evil Ronaldo** | Exclusive | $10K/s |\n\nWe also changed the economy and the map and fixed several bugs."
+  },
+  {
+    "slug": "lucky-block-gifts-and-exclusives",
+    "title": "Daily Gifts and Rewards",
+    "universeId": 9621186953,
+    "date": "2026-02-07",
+    "cover": "/assets/updates/news-lucky-block-gifts-and-exclusives.webp",
+    "version": "Rewards",
+    "body": "🎁 Got a friend who’s missing a player you already have? Send them a gift! We’ve also added Daily Rewards, changed the group prize and brought three limited players to the Exclusive Shop.\n\n![Daily Gifts and Rewards — ⛏️ Break a Lucky Block for Soccer Players ⚽](/assets/updates/news-lucky-block-gifts-and-exclusives.webp)\n\n## Daily gifts and the group reward\n\nLog in each day to collect **Daily Rewards**. We save your progress as you go, and the prizes include money and footballers, even **Secrets**.\n\nWe’ve also changed the group reward to **Cristiano Junior**.\n\n## Giving and receiving players\n\nYou can give your footballers to other players. If you’d rather keep incoming gifts off, open **Settings** and turn off gift acceptance. There’s a separate switch for background music.\n\n## Two new players\n\n- **Antony** — Common, $20/s\n- **Kante** — Rare, $125/s\n\n## A limited trio\n\nThe **Exclusive Shop** featured three limited footballers in this update, all at **Exclusive** rarity.\n\n- **MrBeast** — $3K/s\n- **Prime Messi** — $7.5K/s\n- **Prime Ronaldo** — $15K/s\n\nWe also changed the interface and map and fixed several bugs.\n\n## Same-day patch · February 7, 2026\n\nLater that day, we fixed the gift switch so turning gifts off works correctly. The Exclusive Shop buttons now work across all devices, too.\n\nWe also added the ability to **steal soccer players from other players’ bases**. These changes rolled out on new and private servers."
+  },
+  {
+    "slug": "lucky-block-free-rewards",
+    "title": "Playtime Gifts!",
+    "universeId": 9621186953,
+    "date": "2026-02-02",
+    "cover": "/assets/updates/news-lucky-block-free-rewards.webp",
+    "version": "Rewards",
+    "body": "🎁 Ready to call it a day? There’s a surprise waiting when you try to leave. Stick around a little longer and your time in the game could earn you a Secret footballer.\n\n![Playtime Gifts! — ⛏️ Break a Lucky Block for Soccer Players ⚽](/assets/updates/news-lucky-block-free-rewards.webp)\n\n## Gifts for playing\n\nWith **Playtime Rewards**, every minute you spend playing counts toward prizes. The rewards include money and soccer players, all the way up to **Secret** rarity.\n\n## A parting present\n\nWhen you try to leave the game, you’ll get a **free gift**. It’s separate from the prizes you collect through Playtime Rewards.\n\n## Four new footballers\n\n**Modric** takes the Secret spot in the new lineup. Here are all four players and their income rates.\n\n| Player | Rarity | Income |\n| --- | --- | --- |\n| **Maguire** | Epic | $450/s |\n| **Saka** | Legendary | $700/s |\n| **Pele** | Mythic | $2.2K/s |\n| **Modric** | Secret | $2.5K/s |\n\n## Five new Speed Coils\n\nWe added **five Speed Coils**, rebalanced the economy and refreshed the map’s visuals. This release also includes bug fixes."
+  },
+  {
+    "slug": "soccer-player-hotbar",
+    "title": "A Hotbar for Your Squad",
+    "universeId": 9621186953,
+    "date": "2026-01-26",
+    "cover": "/assets/updates/news-soccer-player-hotbar.webp",
+    "version": "Patch",
+    "body": "⚽ Ever picked up a footballer and found yourself staring at a blank slot? We’ve fixed the missing models in your hotbar and given the Starter Pack a proper preview in the store.\n\n![A Hotbar for Your Squad — ⛏️ Break a Lucky Block for Soccer Players ⚽](/assets/updates/news-soccer-player-hotbar.webp)\n\n## Who’s in that slot?\n\nYour **hotbar** now shows the soccer player in each occupied slot. You can tell your players apart at a glance instead of having to remember which one went where.\n\n## A peek inside the Starter Pack\n\nOpen the store and look for the **Starter Pack**. You’ll see the footballer models right there, so you can check out the players included in the pack.\n\n## Map improvements · January 26, 2026\n\nWe also made improvements to the map and fixed a few other bugs. The patch went live on new and private servers."
+  },
+  {
+    "slug": "tsunami-vip-infinite-rebirths",
+    "title": "VIP and Infinite Rebirths",
+    "universeId": 9529342993,
+    "date": "2026-01-24",
+    "cover": "/assets/updates/news-tsunami-vip-infinite-rebirths.webp",
+    "version": "Update",
+    "body": "👑 We’ve taken the cap off Rebirths, opened up VIP zones and added a Secret Brainrot that brings in $70K every second. How far will you take your next run?\n\n![VIP and Infinite Rebirths — 🌊 Escape Tsunami for 67 🧠](/assets/updates/news-tsunami-vip-infinite-rebirths.webp)\n\n## Rebirths without a finish line\n\nThere’s no longer a last Rebirth. If you hit the old limit, you can pick up where you left off and **Rebirth as many times as you like**.\n\n## Room for VIPs\n\nWe’ve set aside parts of the map for players with **VIP**. Your membership gives you access to the new **VIP zones**.\n\n## Meet Orcalero Orcala\n\nOur new **Secret** leads a lineup of five Brainrots. Here’s how much each one earns per second.\n\n| Brainrot | Rarity | Income |\n| --- | --- | --- |\n| **Gangster Footera** | Rare | $550/s |\n| **Cacto Hipopotamo** | Epic | $2K/s |\n| **Rhino Toasterino** | Legendary | $6.5K/s |\n| **Pandaccini Bananini** | Mythic | $22.5K/s |\n| **Orcalero Orcala** | Secret | $70K/s |\n\nWe also fixed several bugs in this update."
+  },
+  {
+    "slug": "secret-lucky-block",
+    "title": "The Secret Lucky Block",
+    "universeId": 9351526785,
+    "date": "2026-01-19",
+    "cover": "/assets/updates/9351526785.webp",
+    "version": "Update",
+    "body": "🍀 What’s worth hunting down even more than a missing footballer? A Lucky Block with five of them inside. We’ve hidden one on the map and added six new players to your search.\n\n![The Secret Lucky Block — ⚽ Find the Soccer Players!](/assets/updates/9351526785.webp)\n\n## The secret block\n\nKeep an eye out for a **hidden Lucky Block** as you explore. Finding it gives you a way to unlock **five new soccer players**. If your index has a few gaps, this one discovery could fill several of them.\n\n## The sixth player\n\nWe added **six players in all**, so even after you’ve unlocked all five from the block, there’s still one more name to find. We’ve changed the map, too. Try revisiting a spot you’ve already checked.\n\nWe also fixed a few bugs."
+  },
+  {
+    "slug": "tsunami-speed-shop",
+    "title": "The Speed Shop",
+    "universeId": 9529342993,
+    "date": "2026-01-17",
+    "cover": "/assets/updates/news-tsunami-speed-shop.webp",
+    "version": "Update",
+    "body": "👟 The faster you get, the closer you are to your next Rebirth. We’ve opened a Speed Shop, given you a way to slow down and made sure your Brainrots survive the reset.\n\n![The Speed Shop — 🌊 Escape Tsunami for 67 🧠](/assets/updates/news-tsunami-speed-shop.webp)\n\n## A stop at the Speed Shop\n\nHead to the **center of the map** to buy more speed. Once you reach **100 speed**, you can switch on **Slow Mode** whenever you want a little more control.\n\n## What you keep after a Rebirth\n\nYour **speed** now determines when you can Rebirth. The reset clears your cash and speed, but you keep **all your Brainrots**. That means the collection you built on your last run is still there when you start the next one.\n\n## Five new earners\n\n| Brainrot | Rarity | Income |\n| --- | --- | --- |\n| **Bandito Bobrito** | Rare | $350/s |\n| **Fluri Flura** | Epic | $1K/s |\n| **Orangutini Ananassini** | Legendary | $7K/s |\n| **Pipi Kiwi** | Mythic | $17.5K/s |\n| **Girafa Celestre** | Secret | $57K/s |\n\nWe fixed several bugs with this update.\n\n## Earlier fixes · January 11, 2026\n\nBefore the shop opened, we made several changes on new and private servers.\n\n- Brainrot animations now play on your plot.\n- We fixed the menus and made sure every Game Pass works and shows the right price.\n- We rebalanced tsunamis and adjusted how the price of Brainrot upgrades rises as you level up.\n- We improved anti-cheat protection and fixed other bugs."
+  },
+  {
+    "slug": "final-stretch-lava",
+    "title": "Lava at the Finish",
+    "universeId": 9503575520,
+    "date": "2026-01-08",
+    "cover": "/assets/updates/news-final-stretch-lava.webp",
+    "version": "Patch",
+    "body": "🌋 Made it all the way to the final areas? Watch your step. The lava there is deadly now, and we’ve fixed the preview of your next speed boost.\n\n![Lava at the Finish — ⚡ +1 Speed Brainrot Escape](/assets/updates/news-final-stretch-lava.webp)\n\n## The final stretch\n\nTouching lava in the **final areas** now kills you. Keep an eye on where you’re about to land, even when the end is in sight.\n\n## Your next speed boost\n\nWe fixed the display for your **next speed multiplier**. You can check the number on screen before deciding whether to buy a multiplier.\n\n## Balance changes · January 8, 2026\n\nWe also adjusted the balance of **Brainrots**, **Trails** and **multiplier purchases**. The full patch rolled out on new and private servers."
+  },
+  {
+    "slug": "hidden-lava-challenges",
+    "title": "A Secret Lava Challenge",
+    "universeId": 9351526785,
+    "date": "2026-01-07",
+    "cover": "/assets/updates/news-hidden-lava-challenges.webp",
+    "version": "Update",
+    "body": "🌋 Four more footballers have gone missing, and we’ve tucked a whole set of lava challenges into one secret location. Even if you know the map by heart, it’s time for another look.\n\n![A Secret Lava Challenge — ⚽ Find the Soccer Players!](/assets/updates/news-hidden-lava-challenges.webp)\n\n## Four new faces\n\nWe added **four soccer players** to find and changed the map. If you’ve already filled out your player index, you’ve got four fresh names to hunt down.\n\n## Somewhere under your nose\n\nThere’s **one hidden location** to discover. Finding it is the first challenge. Once you’re in, you’ll have to deal with the lava.\n\nWe also fixed several bugs.\n\n## A way out · January 8, 2026\n\nWe added an **exit from the lava area**, made some objects stay in place and adjusted the timing of several tasks. These changes went live on new and private servers."
+  },
+  {
+    "slug": "christmas-brainrots",
+    "title": "Christmas Brainrots",
+    "universeId": 9264442606,
+    "date": "2025-12-08",
+    "cover": "/assets/updates/news-christmas-brainrots.webp",
+    "version": "Event",
+    "body": "🎅 Ball Pingu and Santa Nuclearini joined the holiday lineup! We put a Christmas tree right in the middle of the map and turned catching Brainrots into a way to earn festive rewards.\n\n![Christmas Brainrots — 🎄 Don't Take the Christmas Brainrots! ❄️](/assets/updates/news-christmas-brainrots.webp)\n\n## Catch your way through Christmas\n\nEach catch moved you through the **Christmas Event**. Completing stages earned you characters and cash. Players with the **Premium Pass** got upgraded rewards along the way.\n\n## Three Secrets from the event\n\nThe Christmas Event featured these three **Secret** Brainrots. Here’s what each one earned per second.\n\n- **Santanini** — $2.5K/s\n- **Ball Pingu** — $4.5K/s\n- **Santa Chicleteira Bicicleteira Slegh** — $10K/s\n\n## The rest of the holiday lineup\n\n**Santa Nuclearini** led the new arrivals, earning twice as much as Santa Chicleteira Bicicleteira Slegh.\n\n| Brainrot | Rarity | Income |\n| --- | --- | --- |\n| **Grinch Parinch** | Legendary | $550/s |\n| **Santa Pepperini** | Mythic | $2K/s |\n| **Santa Nuclearini** | Secret | $20K/s |\n\nWe also fixed a few bugs.\n\n## Earlier patch · December 1, 2025\n\nBefore the Christmas Event, we added **Playtime Rewards** to new and private servers. That patch also included a redesigned menu, fixes and other improvements."
+  },
+  {
+    "slug": "frozen-ronaldo-christmas",
+    "title": "Ronaldo’s Christmas Squad",
+    "universeId": 8688305922,
+    "date": "2025-12-07",
+    "cover": "/assets/updates/news-frozen-ronaldo-christmas.webp",
+    "version": "Event",
+    "body": "🎄 We gave the map a winter makeover and sent five footballers out into the cold. Each catch brought you closer to Christmas rewards, with Frozen Ronaldo among the players up for grabs.\n\n![Ronaldo’s Christmas Squad — Don't Steal the Soccer Players ⚽](/assets/updates/news-frozen-ronaldo-christmas.webp)\n\n## How the Christmas Event worked\n\nCatching footballers moved you through the event stages. Finishing a stage earned you players and cash, and the **Premium Pass** offered upgraded rewards.\n\n## Five players in the snow\n\nAll five of these special editions were available through the Christmas Event.\n\n- **Chilled iShowSpeed**\n- **Frosty Maradona**\n- **Icy-cold Salah**\n- **Glacial Neymar**\n- **Frozen Ronaldo**\n\nWe also fixed a few bugs with the winter map update.\n\n## The thaw · January 8, 2026\n\nThe Christmas Event ended and we brought back the standard map on new and private servers.\n\n## Neymar returns · January 19, 2026\n\nWe brought **Exclusive Glacial Neymar** back as the **Day 7** prize in Daily Rewards. We also gave the joystick a little breathing room on mobile.\n\n- Your cash balance moved to the bottom left.\n- Daily Rewards and Playtime Rewards moved from the left menu to the top of the screen.\n- Each player and reward got a color matching its rarity in the Index, Playtime Rewards and Daily Rewards.\n- We redesigned the interaction prompts and animated every button.\n\nThese changes reached new and private servers alongside bug fixes."
+  },
+  {
+    "slug": "frozen-playtime-rewards",
+    "title": "Frozen Playtime Gifts",
+    "universeId": 8688305922,
+    "date": "2025-11-30",
+    "cover": "/assets/updates/news-frozen-playtime-rewards.webp",
+    "version": "Rewards",
+    "body": "❄️ Each gift takes a little longer to earn than the last. We saved a Secret footballer for the end, and a new Frozen mutation brings a boost of its own.\n\n![Frozen Playtime Gifts — Don't Steal the Soccer Players ⚽](/assets/updates/news-frozen-playtime-rewards.webp)\n\n## Play your way to the final gift\n\n**Playtime Rewards** count the time you spend in the game. After each gift, the wait for the next one gets longer and the reward gets bigger. Make it to the last gift to collect a **Secret soccer player**.\n\n## Two new multipliers\n\n**Frozen** is our latest mutation, with a **1.5× multiplier**. The new Rebirth has its own set of rewards, including the **Double Slap** and a **4.5× multiplier**.\n\n## A fresh look for the menus\n\nWe redesigned the menus and fixed several bugs."
+  },
+  {
+    "slug": "secret-t-rex",
+    "title": "T-Rex and the Emerald Slap",
+    "universeId": 9111895546,
+    "date": "2025-11-29",
+    "cover": "/assets/updates/news-secret-t-rex.webp",
+    "version": "Update",
+    "body": "🦖 Somewhere between adding a Giant Ant and a Rooster, we let a T-Rex into the collection. That’s part one of a two-part update, and we’ve got gifts planned for part two.\n\n![T-Rex and the Emerald Slap — Don't Steal the Pet 😺](/assets/updates/news-secret-t-rex.webp)\n\n## A prehistoric Secret\n\nOur three new pets each have a different rarity.\n\n- **Giant Ant** — Common\n- **Rooster** — Legendary\n- **T-Rex** — Secret\n\n## The Emerald Slap\n\nThere’s a fresh Rebirth to complete, with the **Emerald Slap** as its reward. We also fixed bugs and made a few improvements in this first release.\n\n## What we planned for part two\n\nWe originally aimed to release **Playtime Rewards** the following day. Our plans included money and pets for the time you spend playing, with a **Secret pet** tied to the **three-hour** mark.\n\n## Playtime Rewards arrive · December 1, 2025\n\nWe added Playtime Rewards to new and private servers. The patch also brought a redesigned menu, more bug fixes."
+  },
+  {
+    "slug": "daily-rewards-dzyuba",
+    "title": "Dzyuba’s Daily Streak",
+    "universeId": 8688305922,
+    "date": "2025-11-23",
+    "cover": "/assets/updates/news-daily-rewards-dzyuba.webp",
+    "version": "Rewards",
+    "body": "🎁 Dzyuba’s on the Daily Rewards list! Keep your streak alive to bring home a Secret player for free, then take a look at the Galaxy Slap waiting at the next Rebirth.\n\n![Dzyuba’s Daily Streak — Don't Steal the Soccer Players ⚽](/assets/updates/news-daily-rewards-dzyuba.webp)\n\n## Keep the streak going\n\nThere’s a reward to collect every day, from cash to **Secret** footballers. Missing even **one day** sends you back to the first reward. If you’re aiming for Dzyuba, remember to claim each day’s gift.\n\n## Two more names for your squad\n\n**Alisson Becker** joins at **Mythic**. **Dzyuba** joins at **Secret**, with a free route through Daily Rewards.\n\n## The Galaxy Slap\n\nThe new Rebirth comes with a **Galaxy Slap**, a **4× multiplier** and more. We’ve refreshed the interface with new gradients and images and fixed several bugs."
+  },
+  {
+    "slug": "pets-rebirths",
+    "title": "Rebirths Come to Pets",
+    "universeId": 9111895546,
+    "date": "2025-11-22",
+    "cover": "/assets/updates/9111895546.webp",
+    "version": "Update",
+    "body": "🐾 How attached are you to that Sea Otter? A Rebirth clears your collection and your cash, but the next time you build up your team, you’ll earn money faster.\n\n![Rebirths Come to Pets — Don't Steal the Pet 😺](/assets/updates/9111895546.webp)\n\n## Before you start over\n\nA Rebirth resets **everything**, including all your animals and money. Take a good look at your collection before you commit.\n\nTo help you get going again, you’ll receive money and an **income multiplier**. We’ve also added **three pieces of gear** that you can only get through Rebirths.\n\n## Three new pets to collect\n\n- **Snail** — Common\n- **Squirrel** — Rare\n- **Sea Otter** — Epic\n\nThis release also includes bug fixes.\n\n## Earlier fixes · November 16, 2025\n\nWe restored PvP and fixed weapon animations. The interface now fits correctly across devices, and we made it easier to play on mobile. We also adjusted the player limit per server.\n\nThose changes went live on new and private servers."
+  },
+  {
+    "slug": "secret-signing-ruby-slap",
+    "title": "The Ruby Slap",
+    "universeId": 8688305922,
+    "date": "2025-11-17",
+    "cover": "/assets/updates/news-secret-signing-ruby-slap.webp",
+    "version": "Update",
+    "body": "⚽ Three new signings, three different rarities. We’ve got a Secret guest in the lineup and a brand-new Ruby Slap to earn. Can you pick out the Secret before we reveal the squad?\n\n![The Ruby Slap — Don't Steal the Soccer Players ⚽](/assets/updates/news-secret-signing-ruby-slap.webp)\n\n## Who made the team?\n\nYou might remember this game by its earlier name, **Don’t Steal the Ronaldo**.\n\nCasemiro takes the **Legendary** spot and Antoine Griezmann joins at **Mythic**. That leaves our mystery guest, **Paul Pogba**, as the new **Secret** player.\n\n## A ruby for your next Rebirth\n\nWant the **Ruby Slap**? That one comes from completing the new **Rebirth**. Give it a try once you’re ready to start another run.\n\nThis update also includes bug fixes."
+  },
+  {
+    "slug": "halloween-wrap-up",
+    "title": "Back from Halloween",
+    "universeId": 8881377191,
+    "relatedGameIds": [
+      8706724616
+    ],
+    "date": "2025-11-15",
+    "cover": "/assets/updates/8881377191.webp",
+    "version": "Event",
+    "body": "🎃 The Halloween decorations are down in **Plants VS Pets** and **Don’t Wake the Memes**. Both games are back on their regular maps after the seasonal event.\n\n![Back from Halloween — 🐶 Plants VS Pets!](/assets/updates/8881377191.webp)\n\n## Back to the regular maps\n\nWe’ve packed away the spooky scenery in both games. When you join a fresh server, you’ll see the familiar map again and the seasonal event will be gone.\n\n![The regular map returns to Don’t Wake the Memes](/assets/updates/8706724616.webp)\n\n## November 15, 2025\n\nWe rolled the changes out to **new and private servers** with a round of bug fixes. You can follow the two games separately in [Plants VS Pets](/updates?game=8881377191) and [Don’t Wake the Memes](/updates?game=8706724616)."
+  }
+]

@@ -1,0 +1,262 @@
+(() => {
+  const byId = id => document.getElementById(id);
+  const status = byId('updates-status');
+  const back = document.querySelector('.updates-back');
+  const gameUrl = id => '/updates?game=' + id;
+  const gameIds = post => [post.universeId, ...(post.relatedGameIds || [])];
+  const selectedGame = () => Number(new URLSearchParams(location.search).get('game'));
+  const savedIcon = id => '/assets/updates/icon-' + id + '.png';
+  const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+  const shortDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+  let catalogue;
+  let refresh = () => {};
+
+  // The shared client sends the snapshot first, then live Roblox data.
+  byId('updates').addEventListener('cataloguechange', event => {
+    catalogue = new Map(event.detail.map(game => [game.universeId, game]));
+    refresh();
+  });
+
+  function setDate(node, date, format = dateFormat) {
+    node.dateTime = date;
+    node.textContent = format.format(new Date(date));
+  }
+
+  function setCover(image, src, fallback = PLACEHOLDER) {
+    image.onerror = () => {
+      image.onerror = null;
+      if (fallback !== PLACEHOLDER) setCover(image, fallback);
+      else image.src = PLACEHOLDER;
+    };
+    image.src = src;
+  }
+
+  // Use the locally saved icons until Roblox returns a fresh one.
+  async function loadGameIcons(images) {
+    const ids = [...images.keys()];
+    for (let i = 0; i < ids.length; i += 50) {
+      const batch = ids.slice(i, i + 50).join(',');
+      try {
+        const icons = await fetchJson(API_BASE + '/api/game-icons?universeIds=' + batch);
+        for (const { targetId, state, imageUrl } of icons) {
+          const image = images.get(targetId);
+          if (image && state === 'Completed' && validThumbnail(imageUrl)) setCover(image, imageUrl, image.src);
+        }
+      } catch { /* Keep the local images. */ }
+    }
+  }
+
+  function showFeed(posts) {
+    const feed = byId('updates-feed');
+    const grid = byId('updates-grid');
+    const nav = byId('updates-games');
+    const allGames = nav.querySelector('a');
+    const links = new Map();
+    const icons = new Map();
+    const cards = posts.map(post => {
+      const ids = gameIds(post);
+      for (const id of ids) {
+        if (links.has(id)) continue;
+        const link = document.createElement('a');
+        link.href = gameUrl(id);
+        const icon = new Image(40, 40);
+        icon.alt = '';
+        setCover(icon, savedIcon(id), post.cover);
+        link.append(icon, document.createElement('span'));
+        nav.append(link);
+        links.set(id, link);
+        icons.set(id, icon);
+      }
+      const card = byId('update-card').content.firstElementChild.cloneNode(true);
+      const path = '/updates?post=' + encodeURIComponent(post.slug);
+      setCover(card.querySelector('.update-cover'), post.cover);
+      setDate(card.querySelector('.date-long'), post.date);
+      setDate(card.querySelector('.date-short'), post.date, shortDate);
+      card.querySelector('h2').textContent = post.title;
+      card.querySelector('p').textContent = window.DuckMarkdown.render(post.body).excerpt;
+      grid.append(card);
+      return { card, ids, path, label: card.querySelector('[data-game-name]') };
+    });
+    loadGameIcons(icons);
+    refresh = () => {
+      for (const [id, link] of links) {
+        link.querySelector('span').textContent = catalogue.get(id)?.name.trim() || 'Duck Places';
+      }
+      renderCards();
+    };
+
+    // One release can cover multiple games. Keep the chosen game for Play and Back.
+    function renderCards() {
+      const game = selectedGame();
+      const filtered = links.has(game);
+      for (const { card, ids, path, label } of cards) {
+        card.hidden = filtered && !ids.includes(game);
+        const id = filtered && !card.hidden ? game : ids[0];
+        label.textContent = links.get(id).textContent;
+        card.href = id === ids[0] ? path : path + '&game=' + id;
+      }
+    }
+
+    function applyFilter() {
+      const current = links.get(selectedGame()) || allGames;
+      nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      current.setAttribute('aria-current', 'page');
+      renderCards();
+      // Reveal a deep-linked filter without scrolling the document.
+      if (nav.scrollWidth > nav.clientWidth) {
+        nav.scrollLeft = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+      } else if (current.offsetTop < nav.scrollTop || current.offsetTop + current.offsetHeight > nav.scrollTop + nav.clientHeight) {
+        nav.scrollTop = current.offsetTop;
+      }
+    }
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.href !== link.href) history.pushState(null, '', link.href);
+      applyFilter();
+      if (grid.getBoundingClientRect().top < 0) feed.scrollIntoView({ behavior: 'instant' });
+    });
+    window.addEventListener('popstate', applyFilter);
+    refresh();
+    feed.hidden = false;
+    applyFilter();
+  }
+
+  function setupContents(sections) {
+    if (!sections.length) return;
+    const mobile = byId('mobile-contents');
+    const desktop = byId('update-contents');
+    desktop.hidden = mobile.hidden = false;
+    for (const list of document.querySelectorAll('.contents-links')) {
+      for (const { id, text, level } of sections) {
+        const link = document.createElement('a');
+        link.href = '#' + id;
+        link.textContent = text;
+        link.classList.toggle('subsection', level > 2);
+        list.append(link);
+      }
+    }
+    mobile.addEventListener('click', event => {
+      if (event.target.closest('a')) mobile.open = false;
+    });
+    const links = [...desktop.querySelectorAll('a')];
+    const headings = sections.map(section => byId(section.id));
+    const header = document.querySelector('.site-header');
+    let active;
+    function highlight() {
+      const top = header.offsetHeight + 60;
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const index = bottom ? headings.length - 1 : headings.findLastIndex(heading => heading.getBoundingClientRect().top <= top);
+      const next = links[Math.max(index, 0)];
+      if (active === next) return;
+      active?.removeAttribute('aria-current');
+      active = next;
+      active.setAttribute('aria-current', 'location');
+      const list = active.parentElement;
+      if (active.offsetTop < list.scrollTop || active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight) {
+        list.scrollTop = active.offsetTop;
+      }
+    }
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+    highlight();
+    // The article arrives after the browser's initial fragment navigation.
+    const anchor = headings.find(node => '#' + encodeURIComponent(node.id) === location.hash);
+    if (anchor) document.fonts.ready.then(() => anchor.scrollIntoView({ behavior: 'instant' }));
+  }
+
+  function showArticle(post, gameId) {
+    const article = window.DuckMarkdown.render(post.body);
+    document.title = post.title + ' | Duck Places';
+    document.querySelector('meta[name=description]').content = article.excerpt.slice(0, 160);
+    byId('update-game-link').href = gameUrl(gameId);
+    const icon = byId('update-icon');
+    setCover(icon, savedIcon(gameId), post.cover);
+    loadGameIcons(new Map([[gameId, icon]]));
+    if (post.version) {
+      byId('update-version').textContent = post.version;
+      byId('update-version').hidden = false;
+    }
+    byId('update-title').textContent = post.title;
+    setDate(byId('update-date'), post.date);
+    byId('update-duration').textContent = article.minutes + ' min read';
+    byId('update-body').innerHTML = article.html;
+
+    // Refresh only the game panel and badges. Never reset scroll or video playback.
+    const thumbnail = byId('game-thumbnail');
+    let previous;
+    refresh = () => {
+      const game = catalogue.get(gameId);
+      if (!game) {
+        document.querySelector('.update-sidebar').classList.add('unlisted-game');
+        document.querySelector('[data-game-name]').textContent = 'Duck Places';
+        return;
+      }
+      document.querySelectorAll('[data-game-name]').forEach(label => { label.textContent = game.name.trim(); });
+      if (game.thumbnail !== previous) {
+        previous = game.thumbnail;
+        const local = '/assets/updates/' + gameId + '.webp';
+        if (game.thumbnail === PLACEHOLDER) setCover(thumbnail, local);
+        else setCover(thumbnail, game.thumbnail, local);
+      }
+      byId('update-play').href = game.robloxUrl;
+      byId('update-play').setAttribute('aria-label', 'Play ' + game.name.trim() + ' on Roblox');
+      for (const [id, value] of [['update-online', game.playing], ['update-visits', game.visits]]) {
+        const exact = Number.isFinite(value) ? value.toLocaleString('en-US') : '—';
+        byId(id).textContent = id === 'update-online' ? exact : formatNumber(value);
+        byId(id).title = exact;
+      }
+    };
+    refresh();
+    byId('update-layout').hidden = back.hidden = false;
+    setupContents(article.sections);
+  }
+
+  async function loadPosts() {
+    if (['duckplaces.com', 'www.duckplaces.com', 'duckplaces.vercel.app'].includes(location.hostname)) {
+      try {
+        const feed = await fetch('https://admin.duckplaces.com/api/feed', {
+          credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(4500)
+        });
+        if (feed.ok) {
+          const posts = await feed.json();
+          if (Array.isArray(posts) && posts.length) return posts;
+        }
+      } catch { /* The static archive also works when the editor is offline. */ }
+    }
+    const response = await fetch('/updates.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Updates unavailable');
+    return response.json();
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const slug = new URLSearchParams(location.search).get('post');
+    try {
+      const posts = await loadPosts();
+      status.hidden = true;
+      if (slug !== null) {
+        const post = posts.find(item => item.slug === slug);
+        if (post) {
+          const requested = selectedGame();
+          const id = gameIds(post).includes(requested) ? requested : post.universeId;
+          startCatalogue(DUCK_PLACES_UPDATE_GAMES.filter(game => game.universeId === id));
+          return showArticle(post, id);
+        }
+        status.textContent = 'This update could not be found.';
+        back.hidden = false;
+      } else if (posts.length) {
+        const ids = new Set(posts.flatMap(gameIds));
+        startCatalogue(DUCK_PLACES_UPDATE_GAMES.filter(game => ids.has(game.universeId)));
+        return showFeed(posts.sort((a, b) => b.date.localeCompare(a.date)));
+      } else {
+        status.textContent = 'No updates yet.';
+      }
+    } catch (error) {
+      console.error(error);
+      status.textContent = 'We couldn’t load the updates. Please try again.';
+      back.hidden = false;
+    }
+    status.hidden = false;
+  });
+})();

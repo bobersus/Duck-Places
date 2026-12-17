@@ -3,6 +3,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
+test('every site header links to Updates directly after Games', () => {
+  for (const file of ['index.html', 'games.html', 'updates.html', 'careers.html', 'privacy-policy.html']) {
+    const header = fs.readFileSync(file, 'utf8').match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
+    assert.match(header, /href="\/games"[^>]*>Games<\/a>\s*<a href="\/updates"[^>]*>Updates<\/a>/, file);
+  }
+});
+
 test('catalogue requires only placeId and universeId', () => {
   const games = vm.runInNewContext(fs.readFileSync('script.js', 'utf8') + ';DUCK_PLACES_GAMES');
   assert.ok(games.length > 0);

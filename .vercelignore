@@ -5,6 +5,11 @@ CNAME
 node_modules
 tests
 scripts
+admin
+.env
+.env.*
+.editor-private
+Duck Places Editor.lnk
 DEPLOYMENT.md
 deployment-result.json
 preview

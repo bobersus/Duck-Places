@@ -1,9 +1,15 @@
 const PLACEHOLDER = '/assets/game-placeholder.svg';
-const CACHE_KEY = 'duckplaces:games:thumbnails:v1';
+const CACHE_KEY = 'duckplaces:games:thumbnails:v1' + (document.getElementById?.('updates') ? ':updates' : '');
 // GitHub Pages serves files only; use our existing Vercel backend for live data.
 const API_BASE = ['duckplaces.com', 'www.duckplaces.com', 'bobersus.github.io'].includes(window.location?.hostname) ? 'https://duckplaces.vercel.app' : '';
 const snapshot = window.DUCK_PLACES_SNAPSHOT;
-let gamesData = DUCK_PLACES_GAMES.map(game => ({ ...game, name: 'Loading experience…', robloxUrl: `https://www.roblox.com/games/${game.placeId}`, created: null, playing: null, visits: null, thumbnail: PLACEHOLDER }));
+function catalogueEntries(games) {
+  return games.map(game => ({
+    name: 'Loading experience…', created: null, playing: null, visits: null, thumbnail: PLACEHOLDER,
+    ...game, robloxUrl: `https://www.roblox.com/games/${game.placeId}`
+  }));
+}
+let gamesData = catalogueEntries(DUCK_PLACES_GAMES);
 let lastUpdated = null;
 let refreshPending = false;
 const numberFormatter = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
@@ -71,13 +77,16 @@ async function fetchJson(url) {
 async function refreshGames() {
   if (refreshPending || document.hidden) return;
   refreshPending = true;
-  const ids = DUCK_PLACES_GAMES.map(game => game.universeId).join(',');
-  const results = await Promise.allSettled([
-    fetchJson(`${API_BASE}/api/games?universeIds=${ids}`),
-    fetchJson(`${API_BASE}/api/game-thumbnails?universeIds=${ids}`)
-  ]);
-  const stats = results[0].status === 'fulfilled' ? new Map(results[0].value.map(item => [item.id, item])) : new Map();
-  const images = results[1].status === 'fulfilled' ? new Map(results[1].value.map(item => [item.universeId, item.thumbnails?.[0]])) : new Map();
+  const stats = new Map(), images = new Map();
+  for (let i = 0; i < gamesData.length; i += 50) {
+    const ids = gamesData.slice(i, i + 50).map(game => game.universeId).join(',');
+    const [info, art] = await Promise.allSettled([
+      fetchJson(`${API_BASE}/api/games?universeIds=${ids}`),
+      fetchJson(`${API_BASE}/api/game-thumbnails?universeIds=${ids}`)
+    ]);
+    for (const item of info.value || []) stats.set(item.id, item);
+    for (const item of art.value || []) images.set(item.universeId, item.thumbnails?.[0]);
+  }
   gamesData = gamesData.map(game => {
     const info = stats.get(game.universeId);
     const image = images.get(game.universeId);
@@ -88,7 +97,7 @@ async function refreshGames() {
       visits: Number.isFinite(info?.visits) ? info.visits : game.visits,
       thumbnail: image?.state === 'Completed' && validThumbnail(image.imageUrl) ? image.imageUrl : game.thumbnail };
   });
-  if (results[0].status === 'fulfilled' && stats.size) lastUpdated = new Date().toISOString();
+  if (stats.size) lastUpdated = new Date().toISOString();
   try { localStorage.setItem(CACHE_KEY, JSON.stringify({ games: gamesData, updatedAt: lastUpdated })); } catch { /* Storage is optional. */ }
   renderEverything();
   updateTimestamp();
@@ -161,6 +170,7 @@ function renderEverything() {
     if (el) animateHeroCounter(el, gamesData.some(game => Number.isFinite(game[key])) ? gamesData.reduce((sum, game) => sum + (game[key] || 0), 0) : null);
   }
   renderTopGames(); renderAllGames();
+  document.getElementById('updates')?.dispatchEvent(new CustomEvent('cataloguechange', { detail: gamesData }));
 }
 document.addEventListener('DOMContentLoaded', () => {
   setupSortPicker();
@@ -180,14 +190,19 @@ document.addEventListener('DOMContentLoaded', () => {
     feedback.classList.add('visible'); setTimeout(() => feedback.classList.remove('visible'), 2000);
   });
   if (!document.querySelector('#topGamesGrid, #allGamesGrid')) return;
+  document.getElementById('gameSearch')?.addEventListener('input', renderAllGames);
+  document.getElementById('gameSort')?.addEventListener('change', renderAllGames);
+  startCatalogue();
+});
+
+function startCatalogue(games) {
+  if (games) gamesData = catalogueEntries(games);
   applySnapshot(snapshot);
   try { const saved = JSON.parse(localStorage.getItem(CACHE_KEY)); if (Date.parse(saved?.updatedAt) > Date.parse(lastUpdated || 0)) applySnapshot(saved); } catch { /* Storage is optional. */ }
   renderEverything(); updateTimestamp();
-  document.getElementById('gameSearch')?.addEventListener('input', renderAllGames);
-  document.getElementById('gameSort')?.addEventListener('change', renderAllGames);
   refreshGames(); setInterval(refreshGames, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshGames(); });
-});
+}
 
 function setupSortPicker() {
   const select = document.getElementById('gameSort');
