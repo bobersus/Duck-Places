@@ -192,5 +192,9 @@ const DUCK_PLACES_GAMES = [
   { // Throw an Football into space ⚽
     "placeId": 71520144292012,
     "universeId": 10786102258
+  },
+  { // Huss for Soccer Legends ⚽
+    "placeId": 113860864290904,
+    "universeId": 10788207453
   }
 ];
