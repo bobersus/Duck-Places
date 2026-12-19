@@ -141,6 +141,46 @@ function createGameCard(game) {
   caption.append(stats); inner.append(media, caption); link.append(inner);
   return link;
 }
+function renderHeroWall() {
+  const wall = document.getElementById('hero')?.querySelector('.hero-wall');
+  if (!wall) return;
+  const saved = new Set(snapshot?.localCovers);
+  const games = gamesData.filter(game => saved.has(game.universeId) || validThumbnail(game.thumbnail));
+  if (!games.length) return;
+  const byId = new Map(games.map(game => [game.universeId, game]));
+  if (!wall.querySelector('img')) {
+    // Mix recent releases with popular games. Keep their slots when live stats change.
+    const rows = wall.children;
+    const coversPerRow = 6;
+    const count = coversPerRow * rows.length;
+    const recent = [...games].sort((a, b) => compareGamesByCreated(b, a)).slice(0, coversPerRow);
+    const popular = games.sort((a, b) => b.visits - a.visits);
+    const selection = [...new Set([...recent, ...popular])].slice(0, count);
+    const reserve = popular.filter(game => saved.has(game.universeId) && !selection.includes(game));
+    for (let i = 0; i < count; i++) {
+      const { universeId } = selection[i % selection.length];
+      const fallbackId = saved.has(universeId) ? universeId : reserve.pop()?.universeId;
+      const image = new Image();
+      image.alt = '';
+      image.decoding = 'async';
+      image.dataset.game = universeId;
+      if (fallbackId) image.dataset.fallback = '/assets/updates/' + fallbackId + '.webp';
+      rows[i % rows.length].append(image);
+    }
+    // Two identical halves allow each row to wrap without a jump.
+    for (const row of rows) row.append(...Array.from(row.children, image => image.cloneNode()));
+  }
+  for (const image of wall.querySelectorAll('img')) {
+    const game = byId.get(Number(image.dataset.game));
+    const src = game && game.thumbnail !== PLACEHOLDER ? game.thumbnail : image.dataset.fallback;
+    if (!src || image.getAttribute('src') === src) continue;
+    image.onerror = () => {
+      image.onerror = null;
+      if (image.dataset.fallback && image.dataset.fallback !== src) image.src = image.dataset.fallback;
+    };
+    image.src = src;
+  }
+}
 function renderTopGames() {
   const grid = document.getElementById('topGamesGrid'); if (!grid) return;
   const sorted = [...gamesData].sort((a, b) => (b.playing ?? -1) - (a.playing ?? -1));
@@ -169,13 +209,14 @@ function renderEverything() {
     const el = document.getElementById(id);
     if (el) animateHeroCounter(el, gamesData.some(game => Number.isFinite(game[key])) ? gamesData.reduce((sum, game) => sum + (game[key] || 0), 0) : null);
   }
-  renderTopGames(); renderAllGames();
-  document.getElementById('updates')?.dispatchEvent(new CustomEvent('cataloguechange', { detail: gamesData }));
+  renderHeroWall(); renderTopGames(); renderAllGames();
+  const updates = document.getElementById('updates') || document.getElementById('latest-updates');
+  updates?.dispatchEvent(new CustomEvent('cataloguechange', { detail: gamesData }));
 }
 document.addEventListener('DOMContentLoaded', () => {
   setupSortPicker();
-  const gameCount = document.querySelector('.board-number');
-  if (gameCount) gameCount.textContent = DUCK_PLACES_GAMES.length;
+  const storyGamesLink = document.getElementById('storyGamesLink');
+  if (storyGamesLink) storyGamesLink.textContent = `See all ${DUCK_PLACES_GAMES.length} games`;
   const nav = document.getElementById('mainNav');
   const toggle = document.getElementById('navToggle');
   function closeNav() { document.body.classList.remove('nav-open'); toggle?.setAttribute('aria-expanded', 'false'); }
@@ -183,11 +224,25 @@ document.addEventListener('DOMContentLoaded', () => {
   toggle?.addEventListener('click', () => { const open = document.body.classList.toggle('nav-open'); toggle.setAttribute('aria-expanded', String(open)); });
   nav?.addEventListener('click', event => { if (event.target.closest('a')) closeNav(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeNav(); });
-  document.getElementById('copyDiscordBtn')?.addEventListener('click', async () => {
+  const copyButton = document.getElementById('copyDiscordBtn');
+  let feedbackTimer;
+  copyButton?.addEventListener('click', async () => {
     const feedback = document.getElementById('copyFeedback');
-    try { await navigator.clipboard.writeText(document.getElementById('discordTag').textContent.trim()); feedback.textContent = 'Copied!'; }
-    catch { feedback.textContent = 'Copy the username above'; }
-    feedback.classList.add('visible'); setTimeout(() => feedback.classList.remove('visible'), 2000);
+    const tag = document.getElementById('discordTag');
+    try {
+      await navigator.clipboard.writeText(tag.textContent.trim());
+      copyButton.classList.add('is-copied');
+      feedback.textContent = 'Copied!';
+    } catch {
+      copyButton.classList.remove('is-copied');
+      window.getSelection()?.selectAllChildren(tag);
+      feedback.textContent = 'Copy the selected name';
+    }
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => {
+      copyButton.classList.remove('is-copied');
+      feedback.textContent = '';
+    }, 2200);
   });
   if (!document.querySelector('#topGamesGrid, #allGamesGrid')) return;
   document.getElementById('gameSearch')?.addEventListener('input', renderAllGames);

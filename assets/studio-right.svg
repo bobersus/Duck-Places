@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="green-top" x2=".2" y2="1"><stop stop-color="#dcff9a"/><stop offset="1" stop-color="#a7f52f"/></linearGradient>
+    <linearGradient id="green-face" x2=".2" y2="1"><stop stop-color="#97f214"/><stop offset="1" stop-color="#6bc306"/></linearGradient>
+    <linearGradient id="green-side" x2=".2" y2="1"><stop stop-color="#64c706"/><stop offset="1" stop-color="#2c9307"/></linearGradient>
+    <linearGradient id="blue-top" x2=".2" y2="1"><stop stop-color="#98f8ff"/><stop offset="1" stop-color="#46dcff"/></linearGradient>
+    <linearGradient id="blue-face" x2=".2" y2="1"><stop stop-color="#26d4ff"/><stop offset="1" stop-color="#00a6f5"/></linearGradient>
+    <linearGradient id="blue-side" x2=".2" y2="1"><stop stop-color="#009cf5"/><stop offset="1" stop-color="#0064ca"/></linearGradient>
+    <g id="stud">
+      <path d="M-23 -12L-1 5L32 -10L10 -27Z" fill="#341600" opacity=".14"/>
+      <path d="M-21 -16L0 0L27 -12V-18L6 -34L-21 -22Z"/>
+      <path d="M-21 -22L0 -6V0L-21 -16Z" fill="#281100" opacity=".3"/>
+      <path d="M0 -6L27 -18V-12L0 0Z" fill="#281100" opacity=".14"/>
+      <path d="M-21 -22L6 -34L27 -18L0 -6Z" fill="#fff" fill-opacity=".29" stroke="#fff" stroke-opacity=".54" stroke-width="1.3"/>
+    </g>
+  </defs>
+  <g id="green" transform="translate(91 58) rotate(17) scale(.92)">
+    <path d="M0 0L-34 -26v44L0 44Z" fill="url(#green-side)" stroke="url(#green-side)" stroke-width="3"/>
+    <path d="M0 0L44 -20v44L0 44Z" fill="url(#green-face)" stroke="url(#green-face)" stroke-width="3"/>
+    <path d="M0 0L44 -20L10 -46L-34 -26Z" fill="url(#green-top)" stroke="url(#green-top)" stroke-width="3"/>
+    <path d="M-34 -26L0 0L44 -20M0 0V44" fill="none" stroke="#fff" stroke-opacity=".44" stroke-width="1.5"/>
+    <use href="#stud" x="5" y="-9" fill="#a7f52f"/>
+  </g>
+  <g id="blue" transform="translate(180 196) rotate(-13) scale(1.13)">
+    <path d="M0 0L-68 -52v78L0 78Z" fill="url(#blue-side)" stroke="url(#blue-side)" stroke-width="3"/>
+    <path d="M0 0L88 -40v78L0 78Z" fill="url(#blue-face)" stroke="url(#blue-face)" stroke-width="3"/>
+    <path d="M0 0L88 -40L20 -92L-68 -52Z" fill="url(#blue-top)" stroke="url(#blue-top)" stroke-width="3"/>
+    <path d="M-68 -52L0 0L88 -40M0 0V78" fill="none" stroke="#fff" stroke-opacity=".44" stroke-width="1.5"/>
+    <use href="#stud" x="15" y="-55" fill="#46dcff"/>
+    <use href="#stud" x="-29" y="-35" fill="#46dcff"/>
+    <use href="#stud" x="49" y="-29" fill="#46dcff"/>
+    <use href="#stud" x="5" y="-9" fill="#46dcff"/>
+  </g>
+</svg>

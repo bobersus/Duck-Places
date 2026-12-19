@@ -42,8 +42,8 @@ test('image syntax embeds images and playable local or HTTPS video without accep
 
 const updateGames = fs.readFileSync('assets/update-games.js', 'utf8') + '\n;DUCK_PLACES_UPDATE_GAMES';
 
-test('Updates and the editor load the same archive after the main catalogue', () => {
-  for (const file of ['updates.html', 'scripts/editor/index.html']) {
+test('Home, Updates and the editor load the same archive after the main catalogue', () => {
+  for (const file of ['index.html', 'updates.html', 'scripts/editor/index.html']) {
     const markup = fs.readFileSync(file, 'utf8');
     assert.match(markup, /src="\/script\.js"[\s\S]*src="\/assets\/update-games\.js"/, file);
   }

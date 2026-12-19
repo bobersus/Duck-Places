@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const crypto = require('node:crypto');
 const base = 'https://duckplaces.vercel.app';
 async function main() {
-  const files = ['index.html', 'games.html', 'careers.html', '404.html', 'style.css', 'script.js', 'assets/hero-image.png', 'assets/logo-duck-places.png'];
+  const files = ['index.html', 'games.html', 'updates.html', 'privacy-policy.html', '404.html', 'style.css', 'script.js', 'assets/hero-image.png', 'assets/logo-duck-places.png'];
   for (const file of files) {
     const route = file === 'index.html' ? '/' : file.endsWith('.html') ? '/' + file.slice(0, -5) : '/' + file;
     const res = await fetch(base + route, { signal: AbortSignal.timeout(20000) });

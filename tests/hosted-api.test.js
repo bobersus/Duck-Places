@@ -17,7 +17,7 @@ const article = {
   version: 'Update 2', relatedGameIds: [456], body: '❄️ Snow!\n\n## New reward\n\n**Снеговик**'
 };
 
-async function fixture(t) {
+async function fixture(t, publish) {
   const inbox = [];
   const blobs = new Map();
   const store = {
@@ -40,13 +40,18 @@ async function fixture(t) {
   const uploads = [];
   const media = {
     async uploadToken(body) { uploads.push(body); return upload; },
+    async completeUpload(body, publisher) {
+      assert.equal(body.pathname, upload.pathname);
+      await publisher(filename, Buffer.from('image'));
+      return { github: true, assetPath: '/assets/updates/' + filename, url: upload.url };
+    },
     async serveMedia(req, res, name) {
       if (name !== filename) return res.writeHead(404).end();
       res.writeHead(200, { 'Content-Type': 'image/png' }).end('sample image');
     }
   };
   const handler = createHandler({
-    auth, store, baseline: [structuredClone(original)], gameIds: new Set([123, 456]), media
+    auth, store, baseline: [structuredClone(original)], gameIds: new Set([123, 456]), media, publish
   });
   const server = http.createServer((req, res) => {
     req.headers.host = 'admin.duckplaces.com';
@@ -90,7 +95,8 @@ test('hosted feed is public while editor reads, writes and upload grants require
   assert.equal(privateFeed.status, 401);
   assert.notEqual(privateFeed.headers.get('access-control-allow-origin'), '*');
   for (const [path, method] of [
-    ['/api/posts', 'POST'], ['/api/posts/first-post', 'PUT'], ['/api/media', 'POST'], ['/api/logout', 'POST']
+    ['/api/posts', 'POST'], ['/api/posts/first-post', 'PUT'], ['/api/media', 'POST'],
+    ['/api/media/complete', 'POST'], ['/api/logout', 'POST']
   ]) {
     assert.equal((await send(path, { method, body: article })).status, 401, path);
   }
@@ -111,6 +117,7 @@ test('the hosted editor reports email login, checks the write origin and revokes
   const active = await send('/api/session', { token });
   assert.equal(active.data.authenticated, true);
   assert.equal(active.data.directUpload, true);
+  assert.equal(active.data.github, false);
   assert.equal((await send('/api/posts', { token })).status, 200);
   const rejected = await send('/api/posts', { method: 'POST', from: site, body: article, token });
   assert.equal(rejected.status, 403);
@@ -118,6 +125,26 @@ test('the hosted editor reports email login, checks the write origin and revokes
   assert.equal((await send('/api/logout', { method: 'POST', token })).status, 200);
   assert.equal((await send('/api/session', { token })).data.authenticated, false);
   assert.equal((await send('/api/posts', { token })).status, 401);
+});
+
+test('only an authenticated same-origin completion can trigger GitHub publication', async t => {
+  const published = [];
+  const { send, login, upload, store } = await fixture(t, async filename => published.push(filename));
+  const token = await login();
+  assert.equal((await send('/api/session', { token })).data.github, true);
+  const finish = (key, from = origin) => send('/api/media/complete', {
+    method: 'POST', from, token: key, body: { pathname: upload.pathname }
+  });
+  assert.equal((await finish('fake')).status, 401);
+  assert.equal((await finish(token, site)).status, 403);
+  assert.deepEqual(published, []);
+  const result = await finish(token);
+  assert.equal(result.status, 201);
+  assert.equal(result.data.github, true);
+  assert.equal(result.data.url, upload.url);
+  assert.deepEqual(published, [upload.pathname.slice(6)]);
+  assert.equal(result.data.assetPath, '/assets/updates/' + published[0]);
+  assert.equal(await store.read('posts.json'), null);
 });
 
 test('hosted creation and edits persist Markdown and game associations in both views', async t => {

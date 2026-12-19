@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="yellow-top" x2=".2" y2="1"><stop stop-color="#fff394"/><stop offset="1" stop-color="#ffcf22"/></linearGradient>
+    <linearGradient id="yellow-face" x2=".2" y2="1"><stop stop-color="#ffcb07"/><stop offset="1" stop-color="#f49900"/></linearGradient>
+    <linearGradient id="yellow-side" x2=".2" y2="1"><stop stop-color="#f29000"/><stop offset="1" stop-color="#de6300"/></linearGradient>
+    <linearGradient id="pink-top" x2=".2" y2="1"><stop stop-color="#ffb2da"/><stop offset="1" stop-color="#ff71b9"/></linearGradient>
+    <linearGradient id="pink-face" x2=".2" y2="1"><stop stop-color="#ff67aa"/><stop offset="1" stop-color="#f32389"/></linearGradient>
+    <linearGradient id="pink-side" x2=".2" y2="1"><stop stop-color="#ef2877"/><stop offset="1" stop-color="#b00756"/></linearGradient>
+    <g id="stud">
+      <path d="M-23 -12L-1 5L32 -10L10 -27Z" fill="#341600" opacity=".14"/>
+      <path d="M-21 -16L0 0L27 -12V-18L6 -34L-21 -22Z"/>
+      <path d="M-21 -22L0 -6V0L-21 -16Z" fill="#281100" opacity=".3"/>
+      <path d="M0 -6L27 -18V-12L0 0Z" fill="#281100" opacity=".14"/>
+      <path d="M-21 -22L6 -34L27 -18L0 -6Z" fill="#fff" fill-opacity=".29" stroke="#fff" stroke-opacity=".54" stroke-width="1.3"/>
+    </g>
+  </defs>
+  <g id="yellow" transform="translate(96 142) rotate(12) scale(1.08)">
+    <path d="M0 0L-68 -52v54L0 54Z" fill="url(#yellow-side)" stroke="url(#yellow-side)" stroke-width="3"/>
+    <path d="M0 0L132 -60v54L0 54Z" fill="url(#yellow-face)" stroke="url(#yellow-face)" stroke-width="3"/>
+    <path d="M0 0L132 -60L64 -112L-68 -52Z" fill="url(#yellow-top)" stroke="url(#yellow-top)" stroke-width="3"/>
+    <path d="M-68 -52L0 0L132 -60M0 0V54" fill="none" stroke="#fff" stroke-opacity=".44" stroke-width="1.5"/>
+    <use href="#stud" x="59" y="-75" fill="#ffcf22"/>
+    <use href="#stud" x="15" y="-55" fill="#ffcf22"/>
+    <use href="#stud" x="-29" y="-35" fill="#ffcf22"/>
+    <use href="#stud" x="93" y="-49" fill="#ffcf22"/>
+    <use href="#stud" x="49" y="-29" fill="#ffcf22"/>
+    <use href="#stud" x="5" y="-9" fill="#ffcf22"/>
+  </g>
+  <g id="pink" transform="translate(210 259) rotate(-16) scale(.96)">
+    <path d="M0 0L-34 -26v44L0 44Z" fill="url(#pink-side)" stroke="url(#pink-side)" stroke-width="3"/>
+    <path d="M0 0L44 -20v44L0 44Z" fill="url(#pink-face)" stroke="url(#pink-face)" stroke-width="3"/>
+    <path d="M0 0L44 -20L10 -46L-34 -26Z" fill="url(#pink-top)" stroke="url(#pink-top)" stroke-width="3"/>
+    <path d="M-34 -26L0 0L44 -20M0 0V44" fill="none" stroke="#fff" stroke-opacity=".44" stroke-width="1.5"/>
+    <use href="#stud" x="5" y="-9" fill="#ff71b9"/>
+  </g>
+</svg>

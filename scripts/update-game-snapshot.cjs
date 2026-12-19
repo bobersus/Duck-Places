@@ -21,6 +21,7 @@ async function read(url) {
     return { ...g, placeId: stats.rootPlaceId, robloxUrl: `https://www.roblox.com/games/${stats.rootPlaceId}`, name: stats.name, created: stats.created, playing: stats.playing ?? null, visits: stats.visits ?? null,
       thumbnail: image?.state === 'Completed' ? image.imageUrl : '/assets/game-placeholder.svg' };
   });
-  fs.writeFileSync('assets/games-data.js', 'window.DUCK_PLACES_SNAPSHOT = ' + JSON.stringify({ updatedAt: new Date().toISOString(), games }) + ';\n');
+  const localCovers = games.map(g => g.universeId).filter(id => fs.existsSync(`assets/updates/${id}.webp`));
+  fs.writeFileSync('assets/games-data.js', 'window.DUCK_PLACES_SNAPSHOT = ' + JSON.stringify({ updatedAt: new Date().toISOString(), games, localCovers }) + ';\n');
   console.log(`Saved ${games.length} games; ${games.filter(g => g.thumbnail.startsWith('https:')).length} first thumbnails`);
 })().catch(err => { console.error(err.message); process.exit(1); });

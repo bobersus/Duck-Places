@@ -13,7 +13,7 @@ const post = {
   cover: 'https://example.com/cover.jpg', version: 'Update 3', body: 'Hello! 🦆\n\n## Снег\n\n**Играем!**'
 };
 
-async function fixture(t) {
+async function fixture(t, publish) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'duckplaces-editor-'));
   const file = path.join(root, 'updates.json');
   fs.writeFileSync(file, '[]');
@@ -26,7 +26,7 @@ async function fixture(t) {
   `);
   fs.mkdirSync(path.join(root, 'scripts/editor'), { recursive: true });
   fs.writeFileSync(path.join(root, 'scripts/editor/index.html'), '<main>test</main>');
-  const server = createEditorServer({ root, key: 'test-key' });
+  const server = createEditorServer({ root, key: 'test-key', publish });
   t.after(async () => {
     await new Promise(resolve => server.close(resolve));
     fs.rmSync(root, { recursive: true, force: true });
@@ -144,7 +144,8 @@ test('uploads enforce media types and size limits and serve generated paths with
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFgAI/ScL6KQAAAABJRU5ErkJggg==', 'base64');
   const image = await upload(png, 'image/png');
   assert.equal(image.status, 201);
-  const { url } = await image.json();
+  const { url, github } = await image.json();
+  assert.equal(github, false);
   assert.match(url, /^\/assets\/updates\/[a-f0-9-]+\.png$/);
   assert.equal((await save({ ...post, cover: url })).status, 201);
   assert.deepEqual(Buffer.from(await (await fetch(origin + url)).arrayBuffer()), png);
@@ -154,6 +155,45 @@ test('uploads enforce media types and size limits and serve generated paths with
   assert.equal(part.status, 206);
   assert.equal(part.headers.get('content-type'), 'video/mp4');
   assert.equal(await part.text(), 'ftyp');
+});
+
+test('configured uploads publish one validated asset, keep previews isolated and surface GitHub failures', async t => {
+  const png = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
+  const files = [];
+  const { root, origin, auth, upload, list } = await fixture(t, async (name, data) => {
+    assert.match(name, /^[a-f0-9-]{36}\.png$/);
+    assert.deepEqual(data, png);
+    if (files.length) throw Object.assign(new Error('GitHub unavailable'), { status: 503 });
+    files.push(name);
+  });
+  assert.equal((await (await fetch(origin + '/api/session', { headers: auth })).json()).github, true);
+  assert.equal((await upload('fake', 'image/png')).status, 415);
+  assert.deepEqual(files, []);
+  const saved = await upload(png, 'image/png');
+  assert.equal(saved.status, 201);
+  assert.equal(files.length, 1);
+  const url = '/assets/updates/' + files[0];
+  assert.deepEqual(await saved.json(), { url, assetPath: url, github: true });
+  assert.equal(fs.existsSync(path.join(root, url)), false);
+  assert.deepEqual(await (await list()).json(), []);
+  const preview = createPreviewServer({ root });
+  preview.listen(0, '127.0.0.1');
+  await once(preview, 'listening');
+  t.after(() => new Promise(resolve => preview.close(resolve)));
+  const dir = path.join(root, '.editor-private/media');
+  assert.equal((await upload(png, 'image/png')).status, 503);
+  assert.deepEqual(fs.readdirSync(dir), files);
+  fs.writeFileSync(path.join(dir, 'unpublished.png'), 'not public');
+  for (const host of [origin, 'http://127.0.0.1:' + preview.address().port]) {
+    assert.deepEqual(Buffer.from(await (await fetch(host + url)).arrayBuffer()), png);
+    for (const route of ['/.editor-private/media/' + files[0], '/assets/updates/unpublished.png',
+      '/assets/updates/..%2f.editor-private%2fmedia%2f' + files[0]]) {
+      assert.equal((await fetch(host + route)).status, 404);
+    }
+  }
+  fs.mkdirSync(path.join(root, 'assets/updates'));
+  fs.writeFileSync(path.join(root, url), 'from checkout');
+  assert.equal(await (await fetch(origin + url)).text(), 'from checkout');
 });
 
 test('public preview serves saved posts and seekable media, never the editor or its write API', async t => {

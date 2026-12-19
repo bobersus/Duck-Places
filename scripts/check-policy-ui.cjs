@@ -6,15 +6,14 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    for (const route of ['/', '/games', '/careers', '/privacy-policy.html']) {
+    for (const route of ['/', '/games', '/updates', '/privacy-policy.html']) {
       const response = await page.goto('http://127.0.0.1:4173' + route, { waitUntil: 'networkidle' });
       assert.equal(response.status(), 200);
-      assert.equal(await page.locator('.eyebrow, .value-number').count(), 0);
+      assert.equal(await page.locator('.eyebrow').count(), 0);
       assert.equal(await page.locator('.theme-buttons button svg').count(), 3);
       assert.equal(await page.locator('.theme-buttons button').first().getAttribute('aria-label'), 'Light');
       assert.equal(await page.locator('.nav-link-primary').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 172, 54)');
       if (route === '/' || route === '/games') assert.doesNotMatch(await page.locator('body').textContent(), /Statistics updated/);
-      if (route === '/careers') assert.equal(await page.locator('.careers-intro h1 span').evaluate(el => getComputedStyle(el).color), 'rgb(207, 149, 29)');
       if (route !== '/privacy-policy.html') assert.equal(await page.locator('footer a[href="/privacy-policy.html"]').count(), 1);
     }
     assert.equal(await page.locator('.policy-content > section').count(), 10);
@@ -41,7 +40,7 @@ async function main() {
     }
     await page.locator('.theme-buttons').screenshot({ path: 'preview/theme-icons-detail.png' });
     assert.deepEqual(errors, []);
-    console.log('PASS: no section labels or update timestamps; orange Contact Us; lighter Careers heading; theme icons and persistence; policy links, 10 anchors, PDF and email; both themes and three viewport widths.');
+    console.log('PASS: no section labels or update timestamps; orange Contact Us; theme icons and persistence; policy links, 10 anchors, PDF and email; both themes and three viewport widths.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exit(1); });

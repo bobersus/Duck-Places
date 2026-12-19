@@ -12,6 +12,12 @@ const { chromium } = require(require.resolve('playwright', {
 const { createEditorServer } = require('./editor-server.cjs');
 const { createPreviewServer } = require('./preview.cjs');
 
+// A single 16×16 VP8 frame, so the browser can decode real media without an external fixture.
+const video = Buffer.from(
+  'GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZ0CFFUmpZqAq17GDD0JATYCEYXBw' +
+  'MVdBhGFwcDFEiYhAb0AAAAAAABZUrmubrpnXgQFzxYEBg4EBhoVWX1ZQOOCGsIEQuoEQH0O2dbvngQCj' +
+  'toEAAIDwAQCdASoQABAAAUAmJaACdLoB+AAEyAAA/vEpL/4rf8Vv+K3/8Vv/9Js8TZ4mz45gAA==', 'base64');
+
 async function listen(server) {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -230,9 +236,63 @@ async function main() {
     await page.goto(editor + '/#key=' + key);
     await page.locator('#article-form').waitFor();
     assert.equal(page.url(), editor + '/');
+    const body = page.locator('#body [contenteditable=true]');
+    const command = name => page.locator('[data-command="' + name + '"]').click();
+    const table = body.locator('table').first();
+
+    // Exercise the real load/edit/save conversion without rewriting the test catalogue.
+    // A changed body is essential, since a metadata-only save reuses the original text.
+    const saved = new Map();
+    const intercepted = editor + '/api/posts/*';
+    await page.route(intercepted, route => {
+      const post = route.request().postDataJSON();
+      saved.set(post.slug, post.body);
+      return route.fulfill({ json: post });
+    });
+    for (const post of posts) {
+      await page.selectOption('#posts', post.slug);
+      await body.press('Control+Home');
+      assert.ok(await page.locator('#save').isDisabled(), 'Focusing must not modify ' + post.slug);
+      await page.keyboard.insertText('Check ');
+      await page.keyboard.press('Control+s');
+      await page.waitForFunction(() => document.querySelector('#status').textContent === 'Сохранено локально');
+    }
+    await page.unroute(intercepted);
+    assert.equal(saved.size, posts.length);
+    const changed = await page.evaluate(entries => {
+      function snapshot(source) {
+        const temp = document.createElement('template');
+        temp.innerHTML = window.DuckMarkdown.render(source).html;
+        const nodes = [...temp.content.querySelectorAll('h2,h3,h4,strong,em,img,video,li,blockquote,table,tr,th,td,a')];
+        return JSON.stringify([temp.content.textContent.replace(/\s+/g, ' '),
+          nodes.map(el => [el.tagName, el.textContent.replace(/\s+/g, ' '),
+            el.getAttribute('src'), el.getAttribute('alt'), el.getAttribute('href')])]);
+      }
+      return entries.filter(([, original, result]) => snapshot('Check ' + original) !== snapshot(result))
+        .map(([slug]) => slug);
+    }, posts.map(post => [post.slug, post.body, saved.get(post.slug)]));
+    assert.deepEqual(changed, [], 'Existing content must survive a visual edit');
+    await page.reload();
+
+    const withTable = posts.find(post => /^\|.*\|$/m.test(post.body));
+    assert.ok(withTable, 'Expected an existing article with a table');
+    await page.selectOption('#posts', withTable.slug);
+    await table.waitFor();
+    assert.ok(await table.locator('th').count() > 0);
+    assert.ok(await table.locator('td').count() > 0);
+    assert.equal(await page.locator('textarea#body, #preview-body').count(), 0);
+    assert.ok(await page.locator('#save').isDisabled());
     await capture('updates-editor');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await table.locator('td').first().click();
+    await page.locator('#table-tools').waitFor();
+    assert.ok(await page.locator('#save').isDisabled(), 'Selecting a cell must not modify the article');
+    await table.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await capture('updates-editor-mobile');
+    await page.setViewportSize({ width: 1440, height: 860 });
     const shared = posts.find(post => post.relatedGameIds?.length);
     await page.selectOption('#posts', shared.slug);
+    await page.locator('#post-settings > summary').click();
     await page.locator('#related-games summary').click();
     assert.equal(await page.locator('#related-list button').count(), shared.relatedGameIds.length);
     await page.selectOption('#add-game', String(mobilePost.universeId));
@@ -241,26 +301,98 @@ async function main() {
     assert.equal(await page.locator('#related-list button').count(), shared.relatedGameIds.length);
     assert.ok(await page.locator('#save').isDisabled());
     await page.locator('#new-post').click();
-    await page.fill('#title', 'Моя статья');
+    await page.fill('#title', 'Winter Cup');
     await page.selectOption('#game', String(game.universeId));
-    await page.fill('#date', '2000-01-01');
+    await page.fill('#date', '2026-12-17');
     await page.setInputFiles('#cover-file', path.join(root, 'assets/favicon.png'));
     await page.waitForFunction(() => document.querySelector('#cover').value.startsWith('/assets/updates/'));
-    await page.fill('#body', '🌋 A **lava egg** rolled out of the volcano! Dodge the falling rocks, find the hidden trail through the caves and beat the dragon to the hatchery.\n\n## Раздел\n\nMore text');
-    await page.setInputFiles('#image-file', 'assets/favicon.png');
-    await page.locator('#preview-body img').waitFor();
-    await page.click('#save');
-    await page.locator('#open-post').waitFor();
-    const slug = await page.inputValue('#slug');
-    await page.reload();
-    await page.selectOption('#posts', slug);
-    await page.fill('#title', 'Lava Egg Hunt!');
+    await page.locator('#post-settings > summary').click();
+    await body.locator('p').first().click();
+    await command('bold');
+    await page.keyboard.insertText('Score three goals');
+    await command('bold');
+    await page.keyboard.insertText(' on the snowy pitch to unlock your first winter reward.');
+    await page.keyboard.press('Enter');
+    await command('h2');
+    await page.keyboard.insertText('Tournament rewards');
+    await page.keyboard.press('Enter');
+
+    async function attach(file, tag) {
+      const chooser = page.waitForEvent('filechooser');
+      await page.click('#camera');
+      const input = await chooser;
+      assert.equal(await input.element().getAttribute('id'), 'media-file');
+      await input.setFiles(file);
+      await body.locator(tag).waitFor();
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#camera').scrollIntoViewIfNeeded();
+    const camera = await page.locator('#camera').boundingBox();
+    assert.ok(camera.x >= 0 && camera.x < (await body.boundingBox()).x, 'Camera should sit beside the empty line');
+    await capture('updates-editor-camera');
+    await attach('assets/favicon.png', 'img');
+    await page.setViewportSize({ width: 1440, height: 860 });
+    await page.keyboard.press('Control+End');
+    await page.keyboard.press('Enter');
+    await attach({ name: 'clip.webm', mimeType: 'video/webm', buffer: video }, 'video');
+    await page.keyboard.press('Control+End');
+    await page.keyboard.press('Enter');
+    const literal = 'Keep **these stars** as written.';
+    await page.keyboard.insertText(literal);
+    await page.keyboard.press('Enter');
+    await command('table');
+    await table.locator('th').first().click();
+    await page.keyboard.insertText('Stage');
+    await page.keyboard.press('Tab');
+    await page.keyboard.insertText('Reward');
+    await table.locator('td').first().click();
+    await page.keyboard.insertText('Fire | Ice');
+    await command('addRowAfter');
+    await command('addColumnAfter');
+    assert.equal(await table.locator('tr').count(), 4);
+    assert.equal(await table.locator('tr').first().locator('th, td').count(), 4);
+    await table.locator('td').nth(1).click();
+    await command('deleteColumn');
+    await table.locator('td').last().click();
+    await command('deleteRow');
+    for (const width of [320, 390, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      await table.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await checkWidth();
+    }
+    await page.setViewportSize({ width: 1440, height: 860 });
+    async function checkArticle(article) {
+      assert.equal(await article.locator('strong').first().innerText(), 'Score three goals');
+      assert.ok((await article.innerText()).includes(literal));
+      assert.equal(await article.locator('h2').innerText(), 'Tournament rewards');
+      assert.equal(await article.locator('tr').count(), 3);
+      assert.equal(await article.locator('th').count(), 3);
+      assert.equal(await article.locator('th').nth(1).innerText(), 'Reward');
+      assert.equal(await article.locator('td').first().innerText(), 'Fire | Ice');
+      assert.match(await article.locator('img').getAttribute('src'), /^\/assets\/updates\/[a-f0-9-]+\.png$/);
+      assert.match(await article.locator('video').getAttribute('src'), /^\/assets\/updates\/[a-f0-9-]+\.webm$/);
+    }
+    await checkArticle(body);
     await page.click('#save');
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Сохранено локально');
+    await page.locator('#open-post').waitFor();
+    const slug = await page.inputValue('#slug');
+    const savedBody = () => JSON.parse(fs.readFileSync(path.join(root, 'updates.json'), 'utf8'))
+      .find(post => post.slug === slug).body;
+    const originalBody = savedBody();
+    await page.reload();
+    await page.selectOption('#posts', slug);
+    await checkArticle(body);
+    await page.fill('#title', 'Кубок зимы');
+    await page.click('#save');
+    await page.waitForFunction(() => document.querySelector('#status').textContent === 'Сохранено локально');
+    assert.equal(savedBody(), originalBody, 'Editing the title must not rewrite the article body');
     await page.goto(url + '/updates?post=' + slug);
     await page.locator('#update-body strong').waitFor();
-    assert.equal(await page.locator('#update-title').innerText(), 'Lava Egg Hunt!');
-    assert.equal(await page.locator('#update-contents a').innerText(), 'Раздел');
+    await checkArticle(page.locator('#update-body'));
+    await page.waitForFunction(() => document.querySelector('#update-body video[controls]')?.videoWidth === 16);
+    assert.equal(await page.locator('#update-title').innerText(), 'Кубок зимы');
+    assert.equal(await page.locator('#update-contents a').innerText(), 'Tournament rewards');
     const added = [...posts, { slug, universeId: game.universeId }];
     await page.locator('#update-game-link').click();
     await checkFeed(game.universeId, added);
@@ -291,7 +423,7 @@ async function main() {
       if (width === 1900) await capture('updates-three');
     }
     assert.deepEqual(errors, []);
-    console.log('PASS: ' + posts.length + ' posts, ' + ids.length + ' game filters, related games, avatars, 16:9 covers, history, article links, Play, contents, themes, mobile, editor lock, create, upload and edit.');
+    console.log('PASS: ' + posts.length + ' posts, ' + ids.length + ' game filters, related games, avatars, 16:9 covers, history, article links, Play, contents, themes, mobile, editor lock, rich text, tables, image and video uploads, save and reload.');
   } finally {
     await browser?.close();
     preview?.close();

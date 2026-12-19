@@ -1,18 +1,21 @@
 (() => {
   const byId = id => document.getElementById(id);
+  const latestGrid = byId('latest-updates-grid');
   const status = byId('updates-status');
   const back = document.querySelector('.updates-back');
   const gameUrl = id => '/updates?game=' + id;
+  const newestFirst = (a, b) => b.date.localeCompare(a.date);
   const gameIds = post => [post.universeId, ...(post.relatedGameIds || [])];
   const selectedGame = () => Number(new URLSearchParams(location.search).get('game'));
   const savedIcon = id => '/assets/updates/icon-' + id + '.png';
   const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
   const shortDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
-  let catalogue;
+  let catalogue = new Map();
   let refresh = () => {};
 
   // The shared client sends the snapshot first, then live Roblox data.
-  byId('updates').addEventListener('cataloguechange', event => {
+  const updates = byId('updates') || byId('latest-updates');
+  updates.addEventListener('cataloguechange', event => {
     catalogue = new Map(event.detail.map(game => [game.universeId, game]));
     refresh();
   });
@@ -46,6 +49,43 @@
     }
   }
 
+  function createUpdateCard(post) {
+    const card = byId('update-card').content.firstElementChild.cloneNode(true);
+    card.href = '/updates?post=' + encodeURIComponent(post.slug);
+    setCover(card.querySelector('.update-cover'), post.cover);
+    setDate(card.querySelector('.date-long'), post.date);
+    setDate(card.querySelector('.date-short'), post.date, shortDate);
+    card.querySelector('h2, h3').textContent = post.title;
+    card.querySelector('p').textContent = window.DuckMarkdown.render(post.body || '').excerpt;
+    return card;
+  }
+
+  async function showLatest() {
+    const limit = 3;
+    latestGrid.setAttribute('aria-busy', 'true');
+    for (let i = 0; i < limit; i++) latestGrid.append(element('div', 'latest-placeholder'));
+    try {
+      const posts = (await loadPosts()).sort(newestFirst).slice(0, limit);
+      if (!posts.length) {
+        latestGrid.replaceChildren(element('p', 'section-subtitle', 'No updates yet.'));
+        return;
+      }
+      const cards = posts.map(createUpdateCard);
+      const labels = cards.map(card => card.querySelector('[data-game-name]'));
+      refresh = () => posts.forEach(({ universeId }, index) => {
+        const game = catalogue.get(universeId) || DUCK_PLACES_UPDATE_GAMES.find(g => g.universeId === universeId);
+        labels[index].textContent = game?.name?.trim() || 'Duck Places';
+      });
+      refresh();
+      latestGrid.replaceChildren(...cards);
+    } catch (error) {
+      console.error(error);
+      latestGrid.replaceChildren(element('p', 'section-subtitle', 'We couldn’t load the latest updates.'));
+    } finally {
+      latestGrid.setAttribute('aria-busy', 'false');
+    }
+  }
+
   function showFeed(posts) {
     const feed = byId('updates-feed');
     const grid = byId('updates-grid');
@@ -67,15 +107,9 @@
         links.set(id, link);
         icons.set(id, icon);
       }
-      const card = byId('update-card').content.firstElementChild.cloneNode(true);
-      const path = '/updates?post=' + encodeURIComponent(post.slug);
-      setCover(card.querySelector('.update-cover'), post.cover);
-      setDate(card.querySelector('.date-long'), post.date);
-      setDate(card.querySelector('.date-short'), post.date, shortDate);
-      card.querySelector('h2').textContent = post.title;
-      card.querySelector('p').textContent = window.DuckMarkdown.render(post.body).excerpt;
+      const card = createUpdateCard(post);
       grid.append(card);
-      return { card, ids, path, label: card.querySelector('[data-game-name]') };
+      return { card, ids, path: card.getAttribute('href'), label: card.querySelector('[data-game-name]') };
     });
     loadGameIcons(icons);
     refresh = () => {
@@ -248,6 +282,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
+    if (latestGrid) return showLatest();
     const slug = new URLSearchParams(location.search).get('post');
     try {
       const posts = await loadPosts();
@@ -265,7 +300,7 @@
       } else if (posts.length) {
         const ids = new Set(posts.flatMap(gameIds));
         startCatalogue(DUCK_PLACES_UPDATE_GAMES.filter(game => ids.has(game.universeId)));
-        return showFeed(posts.sort((a, b) => b.date.localeCompare(a.date)));
+        return showFeed(posts.sort(newestFirst));
       } else {
         status.textContent = 'No updates yet.';
       }

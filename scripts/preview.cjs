@@ -4,7 +4,7 @@ const path = require('node:path');
 const { serveFile, isSharedFile } = require('./serve-file.cjs');
 
 const publicFiles = new Set(['/style.css', '/client.js', '/effects.js', '/updates.js', '/updates.json']);
-const pages = /^\/(index|games|careers|privacy-policy|404|updates)(?:\.html)?$/;
+const pages = /^\/(index|games|privacy-policy|404|updates)(?:\.html)?$/;
 const media = /^\/assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:png|jpe?g|gif|webp|svg|mp4|webm|pdf)$/i;
 
 function createPreviewServer({ root = path.resolve(__dirname, '..') } = {}) {

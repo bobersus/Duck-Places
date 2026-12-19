@@ -10,6 +10,8 @@ test('every configured game has saved API metadata for static hosting', () => {
   const snapshot = context.window.DUCK_PLACES_SNAPSHOT;
   assert.ok(Number.isFinite(Date.parse(snapshot.updatedAt)));
   assert.equal(snapshot.games.length, games.length);
+  assert.deepEqual([...snapshot.localCovers], Array.from(games, g => g.universeId)
+    .filter(id => fs.existsSync(`assets/updates/${id}.webp`)));
   for (const game of games) {
     const saved = snapshot.games.find(item => item.universeId === game.universeId);
     assert.ok(saved, `Missing universe ${game.universeId}; run npm run refresh-games`);

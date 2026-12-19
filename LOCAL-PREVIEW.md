@@ -6,21 +6,27 @@
 
 Откройте [редактор](https://admin.duckplaces.com) с телефона или компьютера. Резервный адрес [duckplaces-admin.vercel.app](https://duckplaces-admin.vercel.app) использует тот же сервер и те же статьи. Введите разрешённую почту, нажмите **Получить код** и введите шесть цифр из письма в этой же вкладке. Для входа с другого устройства запросите новый код. Он заменит предыдущий.
 
-Кнопка **Сохранить** публикует статью сразу. [Лента Updates](https://duckplaces.com/updates) получает статьи с сервера редактора с кэшем до 15 секунд. Изменения хранятся в закрытом Vercel Blob. В GitHub остаётся исходный архив на случай недоступности сервера. Локальный редактор ниже работает со своей копией.
+Кнопка **Сохранить** публикует статью сразу. [Лента Updates](https://duckplaces.com/updates) получает статьи с сервера редактора с кэшем до 15 секунд. Текст хранится в закрытом Vercel Blob. В GitHub остаётся исходный архив на случай недоступности сервера. Локальный редактор ниже работает со своей копией.
+
+**Файлы публикуются отдельно.** Если в настройках статьи указана отправка в GitHub, выбор файла для обложки, нажатие камеры с выбором файла, перетаскивание и вставка из буфера обмена сразу запускают загрузку в [assets/updates](https://github.com/bobersus/Duck-Places/tree/main/assets/updates) ветки main. Об успехе сообщает надпись «Файл в GitHub». Отмена правки или удаление картинки из текста оставляет загруженный файл в репозитории. Внешние ссылки остаются ссылками. Веб-редактор выдаёт вложения через Vercel Blob, поэтому их можно увидеть и до завершения сборки GitHub Pages.
+
+### Как править статью
+
+1. Выберите статью из списка или нажмите **Новая статья**. В **Настройках** укажите игру, дату, обложку и при желании версию. Для общего релиза добавьте дополнительные игры. Адрес создаётся автоматически и после сохранения остаётся постоянным.
+2. Нажмите на заголовок или абзац и пишите прямо в статье. H2 и H3 попадут в оглавление. Для выделения текста доступны **Ctrl+B**, **Ctrl+I** и **Ctrl+K**. Повторное нажатие на кнопку заголовка возвращает обычный текст.
+3. Кнопка **Таблица** вставляет три строки и три столбца. Первая строка содержит заголовки. Нажмите на ячейку, чтобы добавить или удалить строки и столбцы. Стрелки указывают место вставки. Клавиша **Tab** переходит к следующей ячейке.
+4. На пустой строке слева появляется камера. Можно также нажать **Медиа** или вставить прямую HTTPS-ссылку через **URL**. Поддерживаются файлы PNG, JPEG, WebP и GIF до 10 МБ, MP4 и WebM до 50 МБ. Для обложки выберите горизонтальное изображение 16:9. Нажмите на изображение в тексте, чтобы изменить его описание.
+5. Нажмите **Сохранить** или **Ctrl+S**. В веб-редакторе это сразу обновит публичную ленту. Локальный редактор сохранит текст только на компьютере.
 
 ### На этом компьютере
 
 Дважды щёлкните **Duck Places Editor** в папке проекта. Ярлык откроет редактор в браузере без терминала. Нужен Node.js 22 или новее. Если папка переехала, создайте ярлык заново через [create-editor-shortcut.ps1](scripts/create-editor-shortcut.ps1). Сам ярлык и личные настройки исключены из Git.
 
-1. Пока отправка писем не настроена, ярлык сам открывает локальный сеанс. Если почта подключена, введите адрес владельца и шестизначный код из письма.
-2. Выберите статью из списка или нажмите **Новая статья**. Укажите игру, название, дату и обложку. Если релиз общий, отметьте **Дополнительные игры**. Статья появится в фильтре каждой выбранной игры и один раз в общей ленте. Адрес создаётся автоматически. После первого сохранения он остаётся постоянным, даже если изменится название.
-3. Напишите текст в Markdown. Заголовки `## Раздел` и `### Подраздел` попадут в оглавление. Для выделения текста доступны **Ctrl+B** и **Ctrl+I**. Первые три строки текста видны в ленте.
-4. Вставьте изображения или видео с помощью панели редактора. Можно использовать прямые HTTPS-ссылки вида `![Описание](https://example.com/image.jpg)` и `![Видео](https://example.com/clip.mp4)`. Поддерживаются файлы PNG, JPEG, WebP и GIF до 10 МБ, MP4 и WebM до 50 МБ. Для обложки выберите горизонтальную картинку 16:9, например 1280 × 720. Другие пропорции будут обрезаны по центру в ленте.
-5. Нажмите **Сохранить** или **Ctrl+S**. Обновите [ленту](http://127.0.0.1:4173/updates) или нажмите **Открыть на сайте**. Запуск редактора также запускает локальный предпросмотр, если порт 4173 свободен. Только для чтения достаточно `npm run dev`.
+Пока отправка писем не настроена, ярлык сам открывает локальный сеанс. Если почта подключена, введите адрес владельца и шестизначный код из письма. Запуск редактора также запускает [локальный предпросмотр](http://127.0.0.1:4173/updates), если порт 4173 свободен. Только для чтения достаточно `npm run dev`.
 
 Локальный адрес `http://admin.duckplaces.localhost:4174/` работает только на этом компьютере при запущенном редакторе. Без почты используется случайный ключ запуска. Он удаляется из адресной строки и остаётся в текущей вкладке до выхода. Ярлык повторно открывает запущенный редактор. Через 30 минут без связи с авторизованной вкладкой фоновый процесс завершается. Любой, кто может запустить ярлык под вашей учётной записью Windows или изменить файлы проекта, имеет доступ к локальным статьям.
 
-Статьи сохраняются в [updates.json](updates.json), загруженные файлы сразу попадают в [assets/updates](assets/updates). Отмена редактирования не удаляет загруженные файлы. Сохранение обновляет локальную копию сайта. Ничего не отправляется в GitHub или на хостинг. Дата задаёт порядок в ленте и не откладывает публикацию. Игры берутся из `script.js`, сохранённые имена обновляются командой `npm run refresh-games`.
+Локальные статьи сохраняются в [updates.json](updates.json). Для вложений редактор использует серверную переменную `EDITOR_GITHUB_TOKEN` или установленный Git с авторизацией для origin `https://github.com/bobersus/Duck-Places.git`. Каждое вложение отправляется отдельным коммитом без других изменений из рабочей папки. До следующего git pull предпросмотр берёт загруженные файлы из `.editor-private/media`. Если ни один способ не настроен, файлы сохраняются локально в [assets/updates](assets/updates). При ошибке отправки редактор сообщает о ней.
 
 ### Вход по коду из письма
 
@@ -30,7 +36,7 @@
 
 ### Альтернативное размещение локального редактора на собственном сервере
 
-Понадобятся HTTPS-адрес редактора, настроенная отправка писем и один постоянно работающий процесс Node.js с доступом к данным сайта. Локальный запуск ничего не размещает в интернете.
+Понадобятся HTTPS-адрес редактора, настроенная отправка писем и один постоянно работающий процесс Node.js с доступом к данным сайта.
 
 | Поле в JSON | Переменная окружения на сервере | Значение |
 |---|---|---|
@@ -46,7 +52,7 @@
 
 ### Проверки
 
-Запустите `npm test`. Дополнительные проверки в Edge через `node scripts/check-updates.cjs` и `node scripts/check-email-login.cjs` используют Playwright, временные данные и имитацию почты без отправки писем. Парсер Markdown поставляется локально в `vendor/markdown-it.min.js` (markdown-it 15.1.0, MIT, [лицензия](vendor/markdown-it.LICENSE)).
+Запустите `npm test`, `npm run test:git` и `npm run test:admin`. Дополнительные проверки в Edge через `node scripts/check-updates.cjs`, `node scripts/check-email-login.cjs` и `node scripts/check-hosted-editor.cjs` используют Playwright, временные данные и имитацию загрузок без отправки файлов в GitHub. Для последней проверки сначала выполните `npm ci --prefix admin` и `npm run build:admin`. Если изменили исходный код визуального редактора в `admin/rich-text.js`, обновите локальный комплект командой `npm run build:editor`. Хранимый формат статей совместим с существующим сайтом.
 
 ## Local visual refresh
 
@@ -63,9 +69,9 @@ npm run dev
 Open http://127.0.0.1:4173. No dependency installation is necessary. The local server serves the pages and the same API handlers used by Vercel; opening index.html directly as a file will not provide the API.
 
 - `design.css`: refreshed shared visual style and responsive layouts. The original `style.css` is retained as a reference and is no longer loaded by the pages.
-- `refinements.css`: stronger typography, colored button shadows, refreshed studio and careers layouts, both color themes and the animated sort menu.
+- `refinements.css` styles the studio introduction, typography, button shadows, both color themes and the animated sort menu.
 - `theme.js`: runs before styles load, defaults to the system theme, follows system changes until an explicit choice is made, and stores manual light/dark preferences across reloads and pages. Footer controls include System to reset the preference.
-- `effects.js`: shared SVG arrows for links that previously had glyph arrows, measured header height for the full-viewport home hero, a scale-down intro only on that hero, and scroll reveals that keep already-seen cards stable across API refreshes. Reduced-motion preferences disable intros and reveals; content stays visible without JavaScript. The old Scroll Down control is removed. `node scripts/check-motion.cjs` checks motion behavior, viewport sizing, search-icon alignment and hover effects.
+- `effects.js` adds SVG arrows only to external primary and text links. It measures the header for the full-viewport home hero, runs the hero intro and reveals content on scroll. Reduced-motion preferences disable intros and reveals. Content stays visible without JavaScript. `node scripts/check-motion.cjs` checks motion behavior, viewport sizing, link alignment and hover effects.
 - The home hero background uses its own decorative layer: a gentle 1.12× → 1× intro over 2.3 seconds, followed by scroll parallax at 10% of the scroll distance, capped at 56 px on desktop and 32 px on mobile. Extra image coverage prevents exposed edges. Updates are limited to animation frames on scroll/resize; reduced-motion mode keeps the background still.
 - `script.js`: catalogue configuration. Add only `placeId` and `universeId`; names are loaded from Roblox, and links are generated from the API's `rootPlaceId` (with the configured `placeId` as a fallback). No manual `name` or `robloxUrl` is needed. Run `npm run refresh-games` after adding games to update the immediate-loading snapshot.
 - `client.js`: cards, search, sorting, navigation, caching and background updates.

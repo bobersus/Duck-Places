@@ -49,7 +49,7 @@ async function main() {
     await page.screenshot({ path: 'preview/catalog-desktop.png', fullPage: false });
     for (const width of [390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const route of ['/', '/games', '/careers', '/404']) {
+      for (const route of ['/', '/games', '/updates', '/404']) {
         await page.goto('http://127.0.0.1:4173' + route, { waitUntil: 'networkidle' });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
         assert.equal(overflow, false, `${width}px overflow on ${route}`);

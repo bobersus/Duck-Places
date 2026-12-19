@@ -1,8 +1,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { pipeline } = require('node:stream/promises');
+const { imagePath } = require('./editor-posts.cjs');
+const { mediaType } = require('./editor-media.cjs');
 
 const mime = {
+  '.txt': 'text/plain; charset=utf-8',
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'application/javascript',
   '.json': 'application/json; charset=utf-8', '.pdf': 'application/pdf', '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif',
@@ -13,7 +16,6 @@ const sharedFiles = new Set([
   '/vendor/markdown-it.min.js', '/markdown.js', '/assets/games-data.js', '/assets/update-games.js',
   '/assets/logo-duck-places.png', '/assets/favicon.png', '/assets/game-placeholder.svg'
 ]);
-const imagePath = /^\/assets\/updates\/[a-z0-9][a-z0-9_-]*\.(?:png|jpe?g|gif|webp)$/i;
 const videoPath = /^\/assets\/updates\/[a-z0-9][a-z0-9_-]*\.(?:mp4|webm)$/i;
 function isSharedFile(route) {
   return sharedFiles.has(route) || imagePath.test(route) || videoPath.test(route);
@@ -21,10 +23,17 @@ function isSharedFile(route) {
 
 // Each server allowlists its routes first. Never follow links to a different file.
 async function serveFile(req, res, root, relative, status = 200) {
-  const file = path.resolve(root, relative);
+  let file = path.resolve(root, relative);
   const type = mime[path.extname(file).toLowerCase()];
   if (!type || !file.startsWith(root + path.sep)) return false;
-  const stat = fs.statSync(file, { throwIfNoEntry: false });
+  let stat = fs.statSync(file, { throwIfNoEntry: false });
+  // A just-published file is available before the next git pull. Never accept
+  // arbitrary URLs under the private settings directory.
+  const prefix = 'assets/updates/';
+  if (!stat && relative.startsWith(prefix) && mediaType(relative.slice(prefix.length))) {
+    file = path.join(root, '.editor-private', 'media', relative.slice(prefix.length));
+    stat = fs.statSync(file, { throwIfNoEntry: false });
+  }
   if (!stat?.isFile() || fs.realpathSync(file) !== file) return false;
   const headers = {
     'Content-Type': type, 'Content-Length': stat.size,

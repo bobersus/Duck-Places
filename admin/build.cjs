@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const esbuild = require('esbuild');
+require('./build-editor.cjs');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'preview/hosted');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -17,7 +18,9 @@ function copy(src, dest) {
   fs.copyFileSync(path.join(root, src), target);
 }
 for (const file of publicFiles) copy(file, 'public/' + file);
-for (const file of ['index.html', 'editor.css', 'editor.js']) copy('scripts/editor/' + file, 'public/' + file);
+for (const file of ['index.html', 'editor.css', 'editor.js', 'rich-text.min.js', 'rich-text.LICENSE.txt']) {
+  copy('scripts/editor/' + file, 'public/' + file);
+}
 copy('admin/upload.js', 'public/upload.js');
 copy('admin/vercel.json', 'vercel.json');
 fs.writeFileSync(path.join(out, '.vercelignore'), '.env*\n.git*\n.vercel\nnode_modules\n');

@@ -61,11 +61,68 @@
   font-size: clamp(26px, 2.2vw, 32px); line-height: 1.23; letter-spacing: -.04em;
   overflow-wrap: anywhere; margin: 13px 0 10px; transition: color var(--transition-fast);
 }
-.update-card:is(:hover,:focus-visible) h2 { color: var(--accent-text); }
+.update-card:is(:hover,:focus-visible) :is(h2, h3) { color: var(--accent-text); }
 .update-summary p {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
   color: var(--color-text-soft); font-size: 15px; font-weight: 400; line-height: 1.55;
   overflow-wrap: anywhere; white-space: pre-line; margin: 0;
+}
+
+/* Three recent posts on Home */
+#latest-updates { padding-top: 0; }
+#latest-updates .container {
+  border-top: 1px solid var(--color-border);
+  padding-top: clamp(48px, 5vw, 80px);
+}
+#latest-updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.65vw, 26px);
+}
+#latest-updates-grid > p { grid-column: 1 / -1; margin: 0; text-align: center; color: var(--color-text-soft); }
+#latest-updates .update-cover, .latest-placeholder {
+  height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg);
+}
+.latest-placeholder { background: var(--surface-muted); margin-bottom: 165px; }
+#latest-updates h3 {
+  margin: 12px 4px 0;
+  font-size: clamp(20px, 1.85vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  transition: color var(--transition-fast);
+}
+@media (min-width: 901px) {
+  /* Keep titles and excerpts aligned when game names or titles wrap. */
+  #latest-updates .update-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  #latest-updates .update-summary { display: contents; container-type: normal; }
+  #latest-updates .update-meta { margin: 16px 4px 0; container-type: inline-size; }
+  #latest-updates .update-summary p { margin: 8px 4px 0; align-self: start; }
+}
+@media (max-width: 900px) {
+  #latest-updates-grid { grid-template-columns: 1fr; gap: 20px; }
+  #latest-updates .update-card {
+    display: grid; grid-template-columns: 32% minmax(0, 1fr); align-items: center;
+    gap: clamp(14px, 3vw, 24px); border-radius: var(--radius-md);
+  }
+  #latest-updates .update-cover, .latest-placeholder { border-radius: var(--radius-md); }
+  .latest-placeholder { width: 32%; margin: 0; min-height: 92px; }
+  #latest-updates .update-summary { padding: 0; }
+  #latest-updates .update-meta { flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; }
+  #latest-updates .update-tag { background: none; padding: 0; color: var(--accent-text); }
+  #latest-updates h3 { margin: 6px 0 0; font-size: clamp(17px, 3.2vw, 24px); }
+  #latest-updates .update-summary p { margin-top: 8px; }
+}
+@media (max-width: 600px) {
+  #latest-updates-grid { gap: 28px; }
+  #latest-updates .update-card { row-gap: 0; }
+  #latest-updates .update-cover { grid-row: 1 / 3; }
+  #latest-updates .update-summary { display: contents; container-type: normal; }
+  #latest-updates .update-meta { align-self: end; container-type: inline-size; }
+  #latest-updates h3 { align-self: start; }
+  #latest-updates .update-summary p { grid-column: 1 / -1; margin-top: 10px; }
+  .latest-placeholder { margin-bottom: 75px; }
 }
 
 /* Article and game panel */
@@ -73,7 +130,7 @@
   display: grid; grid-template-columns: minmax(0, 1fr) 33%; gap: clamp(40px, 6vw, 88px);
   max-width: 1240px; margin-inline: auto; align-items: start; overflow-wrap: anywhere;
 }
-.update-badges, .update-badges .update-tag, .update-byline, .updates-back { display: flex; align-items: center; gap: 9px; }
+.update-badges, .update-badges .update-tag, .update-byline { display: flex; align-items: center; gap: 9px; }
 .update-badges { flex-wrap: wrap; }
 .update-badges .update-tag, #update-version { font-size: 14px; white-space: normal; border-radius: 22px; }
 .update-badges .update-tag { padding: 5px 14px 5px 6px; transition: background var(--transition-fast), color var(--transition-fast); }
@@ -84,6 +141,7 @@
 .update-byline { gap: 14px; font-size: 14px; margin-bottom: 22px; color: var(--color-text-soft); }
 #update-duration { padding-left: 14px; line-height: 1.1; border-left: 1px solid var(--color-border); }
 .updates-back {
+  display: block; text-align: center;
   width: fit-content; margin-top: 40px; padding: 12px 18px; border-radius: 30px; background: var(--surface-muted);
   font-size: 13px; font-weight: 600;
 }

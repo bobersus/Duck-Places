@@ -36,7 +36,7 @@
         observer.unobserve(entry.target);
       }
     }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
-    document.querySelectorAll('.section-header, .game-card, .studio-story, .value-card, .contact-cards, .contact-profile-card, .role-details, .apply-card, .policy-section').forEach(watchReveal);
+    document.querySelectorAll('.section-header, .game-card, #latest-updates-grid, .studio-story, .contact-cards, .contact-profile-card, .policy-section').forEach(watchReveal);
     // API refreshes replace cards; keep already-seen games steady, reveal new ones.
     const updates = new MutationObserver(records => {
       for (const record of records) {
@@ -68,54 +68,81 @@
     }
   }
 
-  function setupHeroBackground() {
-    const hero = document.getElementById('hero');
-    if (!hero || reduced.matches) return;
-    const backdrop = document.createElement('div');
-    backdrop.className = 'hero-backdrop'; backdrop.setAttribute('aria-hidden', 'true');
-    const image = document.createElement('div');
-    image.className = 'hero-backdrop-image';
-    image.style.backgroundImage = getComputedStyle(hero).backgroundImage;
-    backdrop.append(image); hero.prepend(backdrop); hero.classList.add('has-parallax');
+  function setupHeroBackground(hero) {
+    const backdrop = hero?.querySelector('.hero-backdrop');
+    if (!backdrop) return;
+    const wall = backdrop.querySelector('.hero-wall');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        wall.classList.toggle('is-paused', !entry.isIntersecting);
+      }).observe(hero);
+    }
 
-    // A separate layer keeps the slow background move independent of the UI intro.
-    if (image.animate && hero.getBoundingClientRect().bottom > 0 && scrollY <= 100) {
-      const animation = image.animate([
-        { transform: 'translateY(-10px) scale(1.12)' },
-        { transform: 'translateY(0) scale(1)' }
+    hero.addEventListener('pointermove', event => {
+      if (reduced.matches || event.pointerType !== 'mouse') return;
+      const bounds = hero.getBoundingClientRect();
+      wall.style.setProperty('--pan-x', (0.5 - (event.clientX - bounds.left) / bounds.width) * 32 + 'px');
+      wall.style.setProperty('--pan-y', (0.5 - (event.clientY - bounds.top) / bounds.height) * 20 + 'px');
+    });
+    hero.addEventListener('pointerleave', () => {
+      wall.style.removeProperty('--pan-x');
+      wall.style.removeProperty('--pan-y');
+    });
+
+    if (!reduced.matches && wall.animate && hero.getBoundingClientRect().bottom > 0 && scrollY <= 100) {
+      const animation = wall.animate([
+        { scale: '1.08' },
+        { scale: '1' }
       ], { duration: 2300, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
       activeAnimations.add(animation);
       animation.finished.then(() => activeAnimations.delete(animation), () => activeAnimations.delete(animation));
     }
+    return backdrop;
+  }
+
+  function setupHomeParallax() {
+    const hero = document.getElementById('hero');
+    const backdrop = setupHeroBackground(hero);
+    const about = document.getElementById('about');
+    if (!backdrop && !about) return;
     let frame = 0;
     function update() {
       frame = 0;
       if (reduced.matches || document.hidden) return;
-      const bounds = hero.getBoundingClientRect();
-      if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
-      const limit = innerWidth <= 800 ? 32 : 56;
-      const shift = Math.min(limit, Math.max(0, scrollY) * 0.1);
-      backdrop.style.setProperty('--hero-shift', `${shift}px`);
+      const bounds = about?.getBoundingClientRect();
+      if (backdrop && hero.getBoundingClientRect().bottom > 0) {
+        const limit = innerWidth <= 800 ? 32 : 56;
+        const shift = Math.min(limit, Math.max(0, scrollY) * 0.1);
+        backdrop.style.setProperty('--hero-shift', `${shift}px`);
+      }
+      if (bounds && bounds.bottom > 0 && bounds.top < innerHeight) {
+        // Move from -1 to 1 as the section crosses the viewport, with zero at its center.
+        const progress = 1 - 2 * bounds.bottom / (innerHeight + bounds.height);
+        about.style.setProperty('--story-scroll', progress);
+      }
     }
-    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+    function schedule() { if (!frame && !reduced.matches) frame = requestAnimationFrame(update); }
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', schedule, { passive: true });
     reduced.addEventListener('change', () => {
       if (reduced.matches) {
         cancelAnimationFrame(frame); frame = 0;
-        backdrop.style.setProperty('--hero-shift', '0px');
+        backdrop?.style.setProperty('--hero-shift', '0px');
+        about?.style.removeProperty('--story-scroll');
       } else schedule();
     });
     update();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.btn-primary, .text-link').forEach(link => { if (!link.querySelector('.link-arrow')) link.append(arrow()); });
+    document.querySelectorAll('a.btn-primary[href], a.text-link[href], a.contact-card[href]').forEach(link => {
+      if (link.origin !== location.origin && !link.querySelector('.link-arrow')) link.append(arrow());
+    });
     const header = document.querySelector('.site-header');
     const measureHeader = () => document.documentElement.style.setProperty('--site-header-height', `${header?.getBoundingClientRect().height || 0}px`);
     measureHeader();
     if (header && 'ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
-    setupReveals(); setupHero(); setupHeroBackground();
+    setupReveals(); setupHero(); setupHomeParallax();
   });
   reduced.addEventListener('change', () => {
     if (!reduced.matches) return;

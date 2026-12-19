@@ -41,9 +41,23 @@
     const picker = byId('posts');
     const game = byId('game');
     const slug = byId('slug');
-    const body = byId('body');
+    const settings = byId('post-settings');
+    const title = byId('title');
+    const mediaFile = byId('media-file');
+    const coverFile = byId('cover-file');
+    const body = window.createArticleEditor({
+      changed() {
+        showError();
+        updateStatus();
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(updateReadingTime, 160);
+      },
+      showError,
+      chooseFile: () => mediaFile.click(),
+      uploadFile: file => attach(file, false)
+    });
     const cover = byId('cover');
-    const fields = ['title', 'slug', 'date', 'version', 'cover', 'body'];
+    const fields = ['title', 'slug', 'date', 'version', 'cover'];
     const dateFormat = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 'UTC' });
     let posts = [];
     let selected = '';
@@ -56,6 +70,7 @@
     let site;
     let savedLabel;
     let directUpload = false;
+    let github = false;
 
     async function request(path, method = 'GET', body, type) {
       const signed = token && !path.startsWith('/api/login/');
@@ -120,6 +135,7 @@
       const post = { universeId: Number(game.value) };
       if (related.size) post.relatedGameIds = [...related];
       for (const id of fields) post[id] = byId(id).value;
+      post.body = body.value;
       return post;
     }
     const dirty = () => saved && saved !== JSON.stringify(currentPost());
@@ -134,6 +150,7 @@
     }
     function setBusy(message) {
       busy = Boolean(message);
+      body.lock(busy);
       byId('fields').disabled = picker.disabled = byId('new-post').disabled = byId('logout').disabled = busy;
       updateStatus(message);
     }
@@ -141,24 +158,23 @@
       const date = byId('date').valueAsDate;
       byId('preview-meta').textContent = [date && dateFormat.format(date), minutes && minutes + ' мин чтения'].filter(Boolean).join('  ·  ');
     }
-    function renderBody() {
-      const rendered = window.DuckMarkdown.render(body.value);
-      const preview = byId('preview-body');
-      preview.innerHTML = rendered.html;
-      for (const link of preview.querySelectorAll('a')) {
-        if (link.getAttribute('href')?.startsWith('/updates?')) {
-          link.href = new URL(link.getAttribute('href'), site).href;
-        }
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-      }
-      minutes = body.value.trim() ? rendered.minutes : 0;
+    function updateReadingTime() {
+      minutes = body.value.trim() ? window.DuckMarkdown.render(body.value).minutes : 0;
       updateMeta();
     }
+    function sizeTitle() {
+      if (!title.clientWidth) return;
+      title.style.height = 'auto';
+      title.style.height = title.scrollHeight + 'px';
+    }
+    window.addEventListener('resize', sizeTitle);
+    new ResizeObserver(([entry]) => {
+      document.documentElement.style.setProperty('--commands-height', entry.target.offsetHeight + 'px');
+    }).observe(form.querySelector('.commands'));
     function renderPreview() {
-      byId('preview-game').textContent = game.value ? game.selectedOptions[0].text : '';
+      byId('preview-game').textContent = game.value ? game.selectedOptions[0].text : 'Выберите игру';
       byId('preview-version').textContent = byId('version').value.trim();
-      byId('preview-title').textContent = byId('title').value.trim() || 'Название обновления';
+      sizeTitle();
       updateMeta();
       const image = byId('thumbnail');
       const src = cover.value.trim();
@@ -188,7 +204,11 @@
       for (const id of fields) byId(id).value = post?.[id] || '';
       game.value = post?.universeId || '';
       related = new Set(post?.relatedGameIds);
-      if (!afterSave) byId('related-games').open = false;
+      if (!afterSave) {
+        settings.open = !post;
+        byId('related-games').open = false;
+        body.load(post?.body || '');
+      }
       renderRelated();
       if (!post) byId('date').value = today();
       const open = byId('open-post');
@@ -198,11 +218,8 @@
       saved = JSON.stringify(currentPost());
       showError();
       updateStatus();
-      if (!afterSave) {
-        clearTimeout(renderTimer);
-        renderBody();
-        byId('preview').scrollTop = body.scrollTop = 0;
-      }
+      clearTimeout(renderTimer);
+      updateReadingTime();
       renderPreview();
     }
     function switchPost(post) {
@@ -224,8 +241,18 @@
       if (dirty() || busy) { event.preventDefault(); event.returnValue = true; }
     });
 
+    form.addEventListener('invalid', event => {
+      if (settings.contains(event.target)) settings.open = true;
+    }, true);
+    title.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        body.focus();
+      }
+    });
     byId('fields').addEventListener('input', ({ target }) => {
-      if (target.type === 'file') return;
+      if (target.type === 'file' || target.isContentEditable) return;
+      if (target === title) title.value = title.value.replace(/[\r\n]+/g, ' ');
       if (target === addGame && addGame.value) related.add(Number(addGame.value));
       if (target === game || target === addGame) renderRelated();
       if (target === slug) customSlug = Boolean(slug.value);
@@ -234,15 +261,17 @@
       }
       showError();
       updateStatus();
-      if (target === body) {
-        clearTimeout(renderTimer);
-        renderTimer = setTimeout(renderBody, 120);
-      } else renderPreview();
+      renderPreview();
     });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (busy || !dirty()) return;
       const post = currentPost();
+      if (!post.body.trim() || post.body.length > 100000) {
+        showError(post.body.trim() ? 'Сократите статью до 100 000 символов.' : 'Добавьте текст статьи.');
+        body.focus();
+        return;
+      }
       const focused = document.activeElement;
       const path = selected ? '/api/posts/' + encodeURIComponent(selected) : '/api/posts';
       setBusy('Сохраняем…');
@@ -258,74 +287,57 @@
       }
     });
 
-    // Keep the selected text highlighted so it can be replaced after insertion.
-    function insert(prefix, text, suffix = '', block = false) {
-      const start = body.selectionStart;
-      const end = body.selectionEnd;
-      if (block) {
-        if (start && !body.value.slice(0, start).endsWith('\n\n')) prefix = '\n\n' + prefix;
-        if (!body.value.slice(end).startsWith('\n\n')) suffix += '\n\n';
-      }
-      body.setRangeText(prefix + text + suffix, start, end, 'end');
-      if (text) body.setSelectionRange(start + prefix.length, start + prefix.length + text.length);
-      body.focus();
-      body.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    function format(style) {
-      const inline = style.startsWith('*');
-      const text = body.value.slice(body.selectionStart, body.selectionEnd) || (style.startsWith('#') ? 'Заголовок' : 'Текст');
-      insert(style, style === '- ' ? text.replaceAll('\n', '\n- ') : text, inline ? style : '', !inline);
-    }
-    for (const button of form.querySelectorAll('[data-style]')) {
-      button.addEventListener('click', () => format(button.dataset.style));
-    }
     document.addEventListener('keydown', event => {
-      if (form.hidden || busy || !(event.ctrlKey || event.metaKey)) return;
-      if (event.code === 'KeyS') { event.preventDefault(); form.requestSubmit(); }
-      if (event.target === body && ['KeyB', 'KeyI'].includes(event.code)) {
+      if (form.hidden || byId('edit-value').open || !(event.ctrlKey || event.metaKey)) return;
+      if (event.code === 'KeyS') {
         event.preventDefault();
-        format(event.code === 'KeyB' ? '**' : '*');
+        if (!busy) form.requestSubmit();
       }
     });
-    function insertMedia(url, video = false) {
-      const src = url.replaceAll(' ', '%20').replaceAll('(', '%28').replaceAll(')', '%29');
-      insert('![' + (video ? 'video' : 'Описание') + '](' + src + ')', '', '', true);
-    }
+
     async function upload(file) {
       if (!directUpload) return request('/api/media', 'POST', file, file.type);
       const { uploadMedia } = await import('/upload.js');
       const data = JSON.stringify({ contentType: file.type, size: file.size });
       const grant = await request('/api/media', 'POST', data, 'application/json');
-      return uploadMedia(file, grant, ({ percentage }) => {
+      await uploadMedia(file, grant, ({ percentage }) => {
         byId('status').textContent = 'Загружаем… ' + Math.round(percentage) + '%';
       });
+      updateStatus(github ? 'Отправляем в GitHub…' : 'Проверяем файл…');
+      return request('/api/media/complete', 'POST', JSON.stringify({ pathname: grant.pathname }), 'application/json');
     }
-    byId('insert-cover').addEventListener('click', () => insertMedia(cover.value.trim()));
-    for (const button of form.querySelectorAll('[data-file]')) {
-      const input = byId(button.dataset.file);
-      button.addEventListener('click', () => input.click());
-      input.addEventListener('change', async () => {
+
+    async function attach(file, isCover) {
+      if (!file || busy) return;
+      const video = file.type.startsWith('video/');
+      const max = video ? 50 : 10;
+      if (!(isCover ? coverFile : mediaFile).accept.split(',').includes(file.type)) {
+        return showError(isCover ? 'Выберите изображение PNG, JPEG, GIF или WebP.' : 'Выберите PNG, JPEG, GIF, WebP, MP4 или WebM.');
+      }
+      if (!file.size || file.size > max * 1024 * 1024) return showError('Выберите непустой файл до ' + max + ' МБ.');
+      showError();
+      setBusy(github && !directUpload ? 'Отправляем в GitHub…' : 'Загружаем…');
+      let result;
+      try {
+        result = await upload(file);
+      } catch (error) {
+        showError(error.message);
+        return;
+      } finally { setBusy(); }
+      if (isCover) {
+        cover.value = result.url;
+        renderPreview();
+      } else body.insertMedia(result.url, video);
+      updateStatus(result.github ? 'Файл в GitHub · сохраните статью' : 'Файл загружен · сохраните статью');
+    }
+
+    byId('insert-cover').onclick = () => body.insertMedia(cover.value.trim(), false, title.value.trim());
+    form.querySelector('[data-file="cover-file"]').onclick = () => coverFile.click();
+    for (const input of [coverFile, mediaFile]) {
+      input.addEventListener('change', () => {
         const [file] = input.files;
-        if (!file || busy) return;
         input.value = '';
-        const video = input.id === 'video-file';
-        const max = video ? 50 : 10;
-        if (!input.accept.split(',').includes(file.type)) {
-          showError(video ? 'Выберите видео MP4 или WebM.' : 'Выберите изображение PNG, JPEG, GIF или WebP.');
-          return;
-        }
-        if (file.size > max * 1024 * 1024) { showError('Максимальный размер файла — ' + max + ' МБ.'); return; }
-        showError();
-        setBusy('Загружаем…');
-        try {
-          const { url } = await upload(file);
-          if (input.id === 'cover-file') {
-            cover.value = url;
-            renderPreview();
-          } else insertMedia(url, video);
-        } catch (error) { showError(error.message); }
-        finally { setBusy(); }
-        if (input.id !== 'cover-file') body.focus();
+        attach(file, input === coverFile);
       });
     }
 
@@ -450,6 +462,11 @@
         const session = await request('/api/session');
         loginMethod = session.method;
         directUpload = session.directUpload === true;
+        github = session.github === true;
+        byId('upload-destination').textContent = github
+          ? 'Файлы сразу публикуются в GitHub в assets/updates, даже если вы не сохраните статью.'
+          : directUpload ? 'Файлы сохраняются в Vercel Blob. Отправка в GitHub не настроена.'
+            : 'Файлы сохраняются локально. Отправка в GitHub не настроена.';
         savedLabel = session.site ? 'Сохранено' : 'Сохранено локально';
         site = session.site || 'http://127.0.0.1:4173';
         if (launchKey && loginMethod === 'local') {
@@ -464,6 +481,8 @@
         if (!saved) load(posts[0]);
         gate.hidden = true;
         byId('logout').hidden = form.hidden = false;
+        sizeTitle();
+        body.refresh();
         showError();
       } catch (error) {
         if (form.hidden) {

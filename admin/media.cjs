@@ -1,23 +1,14 @@
 const { randomUUID } = require('node:crypto');
 const { pipeline } = require('node:stream/promises');
 const blob = require('@vercel/blob');
-
-const types = {
-  jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
-  gif: 'image/gif', mp4: 'video/mp4', webm: 'video/webm'
-};
-const mediaName = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.([a-z0-9]+)$/;
+const { mediaType, mediaFormat, checkMedia } = require('../scripts/editor-media.cjs');
+const { fail } = require('../scripts/editor-posts.cjs');
 
 // The Blob SDK uses Vercel OIDC and BLOB_STORE_ID. Keep the signing material on
 // the server and delegate only PUT for this one fresh, size-limited pathname.
 async function uploadToken(body) {
-  const extension = Object.keys(types).find(key => types[key] === body?.contentType);
-  if (!extension) throw Object.assign(new Error('Формат файла не поддерживается.'), { status: 415 });
-  const { size, contentType } = body;
-  const limit = contentType.startsWith('video/') ? 50 : 10;
-  if (!Number.isSafeInteger(size) || size <= 0 || size > limit * 1024 * 1024) {
-    throw Object.assign(new Error('Выберите непустой файл до ' + limit + ' МБ.'), { status: 413 });
-  }
+  const { size = 0, contentType } = body || {};
+  const { extension } = mediaFormat(contentType, size);
   const filename = randomUUID() + '.' + extension;
   const pathname = 'media/' + filename;
   const scope = {
@@ -28,6 +19,42 @@ async function uploadToken(body) {
     ...scope, access: 'private', operation: 'put', addRandomSuffix: false, allowOverwrite: false
   });
   return { pathname, presignedUrl, url: 'https://admin.duckplaces.com/api/media/' + filename };
+}
+
+// The browser uploads large files straight to Blob. Read back only an immutable,
+// generated media key, never a URL, a filesystem path or client-supplied bytes.
+async function completeUpload(input, publish) {
+  const pathname = input?.pathname;
+  const filename = typeof pathname === 'string' && pathname.startsWith('media/') && pathname.slice(6);
+  const type = mediaType(filename);
+  if (!type) fail(400, 'Неизвестный путь вложения.');
+  const result = await blob.get(pathname, { access: 'private', useCache: false });
+  if (!result) fail(404, 'Файл не найден. Повторите загрузку.');
+  const { blob: metadata, stream } = result;
+  if (!stream || metadata.pathname !== pathname || metadata.contentType !== type) {
+    await stream?.cancel();
+    fail(415, 'Проверьте тип загруженного файла.');
+  }
+  const { limit } = mediaFormat(type);
+  if (metadata.size > limit) {
+    await stream.cancel();
+    fail(413, 'Превышен допустимый размер файла.');
+  }
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of stream) {
+    length += chunk.byteLength;
+    if (length > limit) fail(413, 'Превышен допустимый размер файла.');
+    chunks.push(chunk);
+  }
+  if (metadata.size && metadata.size !== length) fail(503, 'Файл загружен не полностью. Повторите загрузку.');
+  const bytes = Buffer.concat(chunks, length);
+  checkMedia(filename, bytes);
+  const url = 'https://admin.duckplaces.com/api/' + pathname;
+  if (!publish) return { url, github: false };
+  await publish(filename, bytes);
+  // Blob is immediately available even while GitHub Pages is rebuilding.
+  return { url, github: true, assetPath: '/assets/updates/' + filename };
 }
 
 function byteRange(header, size) {
@@ -44,12 +71,12 @@ async function serveMedia(req, res, filename) {
     res.writeHead(405, { Allow: 'GET, HEAD' });
     return res.end();
   }
-  const match = typeof filename === 'string' && mediaName.exec(filename);
-  if (!match || !Object.hasOwn(types, match[1])) return res.writeHead(404).end();
+  const type = mediaType(filename);
+  if (!type) return res.writeHead(404).end();
 
   const pathname = 'media/' + filename;
   const headers = {
-    'Content-Type': types[match[1]],
+    'Content-Type': type,
     'Content-Security-Policy': "default-src 'none'; sandbox",
     'Cross-Origin-Resource-Policy': 'cross-origin',
     'Accept-Ranges': 'bytes',
@@ -80,4 +107,4 @@ async function serveMedia(req, res, filename) {
   await pipeline(result.stream, res);
 }
 
-module.exports = { uploadToken, serveMedia };
+module.exports = { uploadToken, completeUpload, serveMedia };

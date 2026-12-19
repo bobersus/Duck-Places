@@ -23,7 +23,7 @@ async function bodyOf(req, limit = 2048) {
   return data;
 }
 
-function createHandler({ auth, store, baseline, gameIds, media }) {
+function createHandler({ auth, store, baseline, gameIds, media, publish }) {
   const hosts = new Set(['admin.duckplaces.com', 'duckplaces-admin.vercel.app']);
   const readPosts = async () => {
     const saved = await store.read('posts.json');
@@ -60,7 +60,7 @@ function createHandler({ auth, store, baseline, gameIds, media }) {
       const header = headers.authorization || '';
       if (method === 'GET' && path === '/api/session') {
         return send(200, { method: 'email', site: 'https://duckplaces.com', directUpload: true,
-          authenticated: await auth.authenticated(header) });
+          authenticated: await auth.authenticated(header), github: Boolean(publish) });
       }
       if (method === 'POST' && path === '/api/login/request') {
         const input = await bodyOf(req);
@@ -76,6 +76,9 @@ function createHandler({ auth, store, baseline, gameIds, media }) {
         return send(200, { ok: true });
       }
       if (method === 'POST' && path === '/api/media') return send(201, await media.uploadToken(await bodyOf(req)));
+      if (method === 'POST' && path === '/api/media/complete') {
+        return send(201, await media.completeUpload(await bodyOf(req), publish));
+      }
       if (method === 'GET' && path === '/api/posts') return send(200, (await readPosts()).value);
       const edit = /^\/api\/posts\/([a-z0-9-]+)$/.exec(path);
       if (!(path === '/api/posts' && method === 'POST') && !(edit && method === 'PUT')) fail(405, 'Метод не поддерживается.');

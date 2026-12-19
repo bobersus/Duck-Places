@@ -16,6 +16,7 @@
   <script defer src="/assets/games-data.js"></script>
   <script defer src="/vendor/markdown-it.min.js"></script>
   <script defer src="/markdown.js"></script>
+  <script defer src="/rich-text.min.js"></script>
 </head>
 <body>
   <header class="editor-header">
@@ -67,6 +68,9 @@
         </div>
         <div class="row">
           <span id="status" role="status"></span>
+          <a id="open-post" target="_blank" rel="noopener noreferrer" title="Открыть на сайте" aria-label="Открыть на сайте" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15m1-10H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+          </a>
           <button id="save" type="submit" class="primary" title="Ctrl + S">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1ZM8 4v6h7V4M8 20v-6h8v6"/></svg>Сохранить
           </button>
@@ -74,81 +78,80 @@
         <p id="error" role="alert" hidden></p>
       </div>
 
-      <div class="workspace">
-        <fieldset class="panel" id="fields">
+      <article class="paper panel">
+        <fieldset id="fields">
           <legend class="sr-only">Содержание статьи</legend>
-          <label>Название обновления
-            <input id="title" type="text" required maxlength="150" placeholder="Например, Зимние приключения">
-          </label>
-          <div class="pair">
-            <label>Основная игра<select id="game" required><option value="" disabled>Выберите игру</option></select></label>
-            <label>Версия <small>необязательно</small><input type="text" id="version" placeholder="Update 12" maxlength="40"></label>
-          </div>
-          <details id="related-games">
-            <summary>Дополнительные игры <span id="related-count" aria-live="polite">(0)</span></summary>
-            <select id="add-game" aria-label="Добавить игру к статье">
-              <option value="" disabled selected>Добавить игру</option>
-            </select>
-            <div id="related-list"></div>
-          </details>
-          <div class="pair">
-            <label>Адрес статьи
-              <span class="slug-field"><span>/updates?post=</span><input id="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false" title="Строчные латинские буквы и цифры, разделённые дефисами" placeholder="winter"></span>
-            </label>
-            <label>Дата обновления<input id="date" type="date" required></label>
-          </div>
-          <div>
-            <label for="cover">Обложка карточки <small>16:9, например 1280 × 720</small></label>
-            <div class="row cover-row">
-              <img id="thumbnail" class="update-cover" alt="" hidden>
-              <input id="cover" required maxlength="2048" placeholder="https://…" spellcheck="false">
-              <button type="button" data-file="cover-file" title="PNG, JPG, WebP или GIF до 10 МБ">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Загрузить
-              </button>
-            </div>
-            <input type="file" id="cover-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
-          </div>
-          <div>
-            <label for="body">Текст статьи <small>Markdown</small></label>
-            <div class="writing">
-              <div class="row tools" role="group" aria-label="Оформление текста">
-                <button type="button" data-style="## " title="Раздел">H2</button>
-                <button type="button" data-style="### " title="Подраздел">H3</button>
-                <button type="button" data-style="**" title="Жирный (Ctrl + B)"><b>B</b></button>
-                <button type="button" data-style="*" title="Курсив (Ctrl + I)"><i>I</i></button>
-                <button type="button" data-style="- " title="Список" aria-label="Список"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg></button>
-                <button type="button" data-file="image-file" title="PNG, JPG, WebP или GIF до 10 МБ">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m7 20 9-9 5 5"/></svg>Картинка
-                </button>
-                <button type="button" data-file="video-file" title="MP4 или WebM до 50 МБ">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 7-4v12l-7-4"/></svg>Видео
-                </button>
-                <button type="button" id="insert-cover" title="Добавить обложку в текст">Вставить обложку</button>
+          <details id="post-settings">
+            <summary>
+              <span class="tags row"><span id="preview-game"></span><span id="preview-version"></span></span>
+              <span class="settings-toggle row">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+                Настройки
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </summary>
+            <div class="options">
+              <div class="pair">
+                <label>Основная игра<select id="game" required><option value="" disabled>Выберите игру</option></select></label>
+                <label>Версия <small>необязательно</small><input type="text" id="version" placeholder="Update 12" maxlength="40"></label>
               </div>
-              <input type="file" id="image-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
-              <input type="file" id="video-file" accept="video/mp4,video/webm" hidden>
-              <textarea id="body" required maxlength="100000" rows="14" placeholder="Начните с главного. Первые три строки увидят в ленте.&#10;&#10;## Что нового&#10;&#10;Расскажите о новых возможностях игры."></textarea>
+              <details id="related-games">
+                <summary>Дополнительные игры <span id="related-count" aria-live="polite">(0)</span></summary>
+                <select id="add-game" aria-label="Добавить игру к статье">
+                  <option value="" disabled selected>Добавить игру</option>
+                </select>
+                <div id="related-list"></div>
+              </details>
+              <div class="pair">
+                <label>Адрес статьи
+                  <span class="slug-field"><span>/updates?post=</span><input id="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false" title="Строчные латинские буквы и цифры, разделённые дефисами" placeholder="winter"></span>
+                </label>
+                <label>Дата обновления<input id="date" type="date" required></label>
+              </div>
+              <div>
+                <label for="cover">Обложка карточки <small>16:9, например 1280 × 720</small></label>
+                <div class="row cover-row">
+                  <img id="thumbnail" class="update-cover" alt="" hidden>
+                  <input id="cover" required maxlength="2048" placeholder="https://…" spellcheck="false">
+                  <button type="button" data-file="cover-file" title="PNG, JPG, WebP или GIF до 10 МБ">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Загрузить
+                  </button>
+                </div>
+                <input type="file" id="cover-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+                <button type="button" class="quiet" id="insert-cover">Вставить обложку в статью</button>
+                <p id="upload-destination" class="hint"></p>
+              </div>
             </div>
-            <p class="hint">Для файлов по ссылке используйте <code>![описание](https://…/image.png)</code> или <code>![video](https://…/clip.mp4)</code>. Заголовки попадут в оглавление.</p>
+          </details>
+          <textarea id="title" rows="1" required maxlength="150" aria-label="Название обновления" placeholder="Название обновления"></textarea>
+          <p id="preview-meta"></p>
+          <div class="format-bar">
+            <div id="tools" class="tools row" role="group" aria-label="Оформление текста"></div>
+            <div id="table-tools" class="tools row" role="group" aria-label="Редактирование таблицы" hidden></div>
+            <div id="media-tools" class="tools row" role="group" aria-label="Редактирование вложения" hidden></div>
+          </div>
+          <div class="writing">
+            <button id="camera" type="button" title="Загрузить фото или видео" aria-label="Загрузить фото или видео" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" fill="currentColor" stroke="none"/><circle cx="12" cy="13" r="4" stroke="var(--surface)"/></svg>
+            </button>
+            <div id="body"></div>
+            <input type="file" id="media-file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" hidden>
           </div>
         </fieldset>
-
-        <section class="panel preview">
-          <div class="row preview-bar">
-            <h2>Предпросмотр</h2>
-            <a id="open-post" target="_blank" rel="noopener noreferrer" title="Открыть сохранённую статью" hidden>
-              Открыть на сайте<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
-            </a>
-          </div>
-          <article id="preview" tabindex="0" aria-label="Предпросмотр статьи">
-            <div class="row tags"><span id="preview-game"></span><span id="preview-version"></span></div>
-            <h2 id="preview-title"></h2>
-            <p id="preview-meta"></p>
-            <div id="preview-body" class="update-body"></div>
-          </article>
-        </section>
-      </div>
+      </article>
     </form>
+    <dialog id="edit-value" class="panel" aria-labelledby="edit-caption">
+      <form method="dialog">
+        <label id="edit-caption" for="edit-input"></label>
+        <input id="edit-input" type="text" maxlength="2048" spellcheck="false">
+        <p id="edit-help" class="hint"></p>
+        <div class="row">
+          <button type="button" class="quiet" id="edit-remove">Удалить ссылку</button>
+          <button type="button" id="edit-cancel">Отмена</button>
+          <button type="submit" class="primary">Готово</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 </body>
 </html>

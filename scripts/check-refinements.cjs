@@ -17,11 +17,8 @@ async function main() {
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     await page.reload({ waitUntil: 'networkidle' });
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark', 'Manual choice persists');
-    await page.goto('http://127.0.0.1:4173/careers', { waitUntil: 'networkidle' });
+    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark', 'Theme persists across pages');
-    assert.equal(await page.locator('.role-details').count(), 1);
-    assert.match(await page.locator('.apply-card .btn-primary').getAttribute('href'), /forms.gle/);
-    await page.screenshot({ path: 'preview/careers-dark.png', fullPage: true });
     await page.getByRole('button', { name: 'System', exact: true }).click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
     await page.emulateMedia({ colorScheme: 'dark' });
@@ -29,15 +26,31 @@ async function main() {
     await page.getByRole('button', { name: 'Light', exact: true }).click();
     await page.reload({ waitUntil: 'networkidle' });
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-    await page.screenshot({ path: 'preview/careers-light.png', fullPage: true });
-    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
-    assert.equal(await page.getByText('Independent Roblox studio', { exact: true }).count(), 0);
-    assert.equal(await page.locator('#about .value-card').count(), 3);
+    const latest = page.locator('#our-games + #latest-updates');
+    const posts = JSON.parse(fs.readFileSync('updates.json', 'utf8'))
+      .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+    assert.deepEqual(await latest.locator('.update-card').evaluateAll(cards => cards.map(card => ({
+      title: card.querySelector('h3').textContent,
+      date: card.querySelector('time').dateTime,
+      href: card.getAttribute('href')
+    }))), posts.map(({ title, date, slug }) => ({ title, date, href: '/updates?post=' + encodeURIComponent(slug) })));
+    const excerpts = latest.locator('.update-card p');
+    assert.deepEqual(await excerpts.allTextContents(), await page.evaluate(
+      posts => posts.map(post => window.DuckMarkdown.render(post.body).excerpt), posts));
+    assert.ok(await excerpts.evaluateAll(nodes => nodes.every(node =>
+      node.textContent.trim() && getComputedStyle(node).webkitLineClamp === '3')));
+    assert.equal(await latest.getByRole('link', { name: 'All Updates', exact: true }).getAttribute('href'), '/updates');
+    const about = page.locator('#about');
+    assert.match(await about.getByRole('heading').innerText(), /Duck Places/);
+    const gameCount = await page.evaluate(() => DUCK_PLACES_GAMES.length);
+    assert.equal(await about.getByRole('link', { name: `See all ${gameCount} games` }).getAttribute('href'), '/games');
+    assert.equal(await about.getByRole('link').count(), 1);
     assert.equal(await page.locator('.game-card-play svg').count(), 8);
     assert.equal(await page.locator('.hero-subtitle').evaluate(el => getComputedStyle(el).fontWeight), '500');
     assert.match(await page.locator('.hero .btn-primary').evaluate(el => getComputedStyle(el).boxShadow), /255, 181, 27/);
-    await page.locator('#about').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: 'preview/about-light.png' });
+    await about.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('#about .studio-story')).opacity === '1');
+    await about.screenshot({ path: 'preview/about-light.png' });
     await page.goto('http://127.0.0.1:4173/games', { waitUntil: 'networkidle' });
     const trigger = page.locator('#sortTrigger');
     await trigger.click();
@@ -65,11 +78,15 @@ async function main() {
     for (const theme of ['Light', 'Dark']) {
       for (const width of [390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
-        for (const route of ['/', '/games', '/careers', '/404']) {
+        for (const route of ['/', '/games', '/updates', '/404']) {
           await page.goto('http://127.0.0.1:4173' + route, { waitUntil: 'networkidle' });
-          await page.getByRole('button', { name: theme, exact: true }).click();
+          if (route === '/404') {
+            assert.equal(await page.locator('[data-theme-choice]').count(), 0);
+            assert.equal(await page.locator('html').getAttribute('data-theme'), theme.toLowerCase());
+          } else {
+            await page.getByRole('button', { name: theme, exact: true }).click();
+          }
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${theme} ${width}px ${route}`);
-          if (width === 390 && route === '/careers') await page.screenshot({ path: `preview/careers-mobile-${theme.toLowerCase()}.png`, fullPage: true });
         }
       }
     }
@@ -77,7 +94,7 @@ async function main() {
     await page.goto('http://127.0.0.1:4173/games', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('.sort-menu').evaluate(el => getComputedStyle(el).transitionDuration), '0s');
     assert.deepEqual(errors, []);
-    console.log('PASS: system theme, manual persistence, navigation, reset to system; SVG arrows, typography, colored shadows, new studio and careers; sort keyboard, animation, outside click, Escape, reduced motion; both themes at 390/768/1440px; no page errors.');
+    console.log('PASS: system theme, manual persistence, navigation, reset to system; SVG arrows, typography, colored shadows, studio link; sort keyboard, animation, outside click, Escape, reduced motion; both themes at 390/768/1440px; no page errors.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exit(1); });

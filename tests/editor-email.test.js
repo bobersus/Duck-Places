@@ -110,7 +110,7 @@ test('HTTPS editor behind a proxy enforces hostname, origin, and email-only auth
   assert.equal((await send('/api/login/request', { email: owner }, { Origin: site })).status, 403);
   assert.equal((await send('/api/login/request', { email: owner }, { Host: 'untrusted.test' })).status, 403);
   assert.equal(inbox.length, 0);
-  assert.deepEqual((await send('/api/session')).data, { authenticated: false, method: 'email', site });
+  assert.deepEqual((await send('/api/session')).data, { authenticated: false, method: 'email', site, github: false });
   const { transaction } = (await send('/api/login/request', { email: owner })).data;
   const { token } = (await send('/api/login/verify', { transaction, code: inbox[0] })).data;
   assert.ok(token);

@@ -4,6 +4,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { randomBytes, randomUUID, timingSafeEqual } = require('node:crypto');
 const { validatePost, applyPost, fail } = require('./editor-posts.cjs');
+const { mediaFormat, checkMedia } = require('./editor-media.cjs');
+const { githubPublisher } = require('./editor-github.cjs');
+const { localGitPublisher } = require('./editor-git.cjs');
 const { serveFile, isSharedFile } = require('./serve-file.cjs');
 const { createEmailLogin, editorSettings } = require('./editor-email.cjs');
 const EDITOR_HOST = 'admin.duckplaces.localhost';
@@ -11,17 +14,11 @@ const EDITOR_HOST = 'admin.duckplaces.localhost';
 const editorFiles = new Map([
   ['/', 'scripts/editor/index.html'],
   ['/editor.css', 'scripts/editor/editor.css'],
+  ['/rich-text.min.js', 'scripts/editor/rich-text.min.js'],
+  ['/rich-text.LICENSE.txt', 'scripts/editor/rich-text.LICENSE.txt'],
   ['/editor.js', 'scripts/editor/editor.js']
 ]);
 const MiB = 1024 * 1024;
-const formats = new Map([
-  ['image/png', ['png', b => b.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))]],
-  ['image/jpeg', ['jpg', b => b.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex'))]],
-  ['image/gif', ['gif', b => /^GIF8[79]a/.test(b.toString('latin1', 0, 6))]],
-  ['image/webp', ['webp', b => b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP']],
-  ['video/mp4', ['mp4', b => b.toString('latin1', 4, 8) === 'ftyp' && /isom|iso[2-9]|mp4[12]|avc1|M4V |dash/.test(b.toString('latin1', 8, 64))]],
-  ['video/webm', ['webm', b => b.subarray(0, 4).equals(Buffer.from('1a45dfa3', 'hex')) && b.subarray(4, 256).includes('webm')]]
-]);
 
 function json(res, status, value) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -60,17 +57,27 @@ function savePost(file, post, existingSlug) {
   }
 }
 
-async function upload(req, root, type) {
-  const format = formats.get(type);
-  if (!format) fail(415, 'Допустимы PNG, JPEG, GIF, WebP, MP4 и WebM.');
-  const [extension, matches] = format;
-  const bytes = await readBody(req, (type.startsWith('video/') ? 50 : 10) * MiB);
-  if (!matches(bytes)) fail(415, 'Содержимое файла не соответствует его формату.');
-  const url = '/assets/updates/' + randomUUID() + '.' + extension;
-  const destination = path.join(root, url);
-  fs.mkdirSync(path.dirname(destination), { recursive: true });
+async function upload(req, root, type, publish) {
+  const { extension, limit } = mediaFormat(type);
+  const bytes = await readBody(req, limit);
+  const filename = randomUUID() + '.' + extension;
+  checkMedia(filename, bytes);
+  const url = '/assets/updates/' + filename;
+  // Keep the immediate preview out of the working tree so a later pull of
+  // this very same file won't conflict with an untracked copy.
+  const directory = path.join(root, publish ? '.editor-private/media' : 'assets/updates');
+  fs.mkdirSync(directory, { recursive: true });
+  if (fs.realpathSync(directory) !== directory) fail(403, 'Недопустимый каталог вложений.');
+  const destination = path.join(directory, filename);
   await fs.promises.writeFile(destination, bytes, { flag: 'wx' });
-  return { url };
+  if (!publish) return { url, github: false };
+  try {
+    await publish(filename, bytes);
+    return { url, github: true, assetPath: url };
+  } catch (error) {
+    await fs.promises.rm(destination, { force: true });
+    throw error;
+  }
 }
 
 async function readJson(req, limit) {
@@ -82,7 +89,7 @@ async function readJson(req, limit) {
   catch { fail(400, 'Не удалось прочитать данные.'); }
 }
 
-function createEditorServer({ root = path.resolve(__dirname, '..'), key, email, origin, site }) {
+function createEditorServer({ root = path.resolve(__dirname, '..'), key, email, origin, site, publish }) {
   if (!email && (!key || origin)) throw new Error('Missing editor authentication');
   root = fs.realpathSync(root);
   const auth = email ? createEmailLogin(email) : null;
@@ -117,7 +124,7 @@ function createEditorServer({ root = path.resolve(__dirname, '..'), key, email, 
         token.length === expected.length && timingSafeEqual(token, expected);
       if (authenticated) server.emit('editor-activity');
       if (route === '/api/session' && req.method === 'GET') {
-        return json(res, 200, { authenticated, method: auth ? 'email' : 'local', site });
+        return json(res, 200, { authenticated, method: auth ? 'email' : 'local', site, github: Boolean(publish) });
       }
       if (auth && req.method === 'POST' && route === '/api/login/request') {
         const data = await readJson(req, 2048);
@@ -135,7 +142,7 @@ function createEditorServer({ root = path.resolve(__dirname, '..'), key, email, 
       }
 
       const type = req.headers['content-type']?.split(';')[0].trim().toLowerCase();
-      if (route === '/api/media' && req.method === 'POST') return json(res, 201, await upload(req, root, type));
+      if (route === '/api/media' && req.method === 'POST') return json(res, 201, await upload(req, root, type, publish));
       if (route === '/api/posts' && req.method === 'GET') return json(res, 200, readPosts(postsFile));
       const edit = /^\/api\/posts\/([a-z0-9-]+)$/.exec(route);
       if (!(route === '/api/posts' && req.method === 'POST') && !(edit && req.method === 'PUT')) fail(405, 'Метод не поддерживается.');
@@ -153,18 +160,23 @@ function createEditorServer({ root = path.resolve(__dirname, '..'), key, email, 
   return server;
 }
 
+function configuredPublisher(root) {
+  return githubPublisher(process.env.EDITOR_GITHUB_TOKEN) || localGitPublisher(root);
+}
+
 function createConfiguredEditor({ key }) {
   const root = path.resolve(__dirname, '..');
   // The desktop shortcut always uses the private loopback hostname.
   const { email } = editorSettings(root);
-  return createEditorServer({ root, key, email });
+  return createEditorServer({ root, key, email, publish: configuredPublisher(root) });
 }
 
 module.exports = { createEditorServer, createConfiguredEditor, EDITOR_HOST };
 if (require.main === module) {
   const key = randomBytes(32).toString('base64url');
-  const settings = editorSettings(path.resolve(__dirname, '..'));
-  const server = createEditorServer({ key, ...settings });
+  const root = path.resolve(__dirname, '..');
+  const settings = editorSettings(root);
+  const server = createEditorServer({ root, key, ...settings, publish: configuredPublisher(root) });
   server.on('error', error => {
     console.error(error.code === 'EADDRINUSE' ? 'Порт 4174 уже занят. Закройте предыдущий редактор и повторите запуск.' : error.message);
     process.exitCode = 1;

@@ -3,10 +3,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-test('every site header links to Updates directly after Games', () => {
-  for (const file of ['index.html', 'games.html', 'updates.html', 'careers.html', 'privacy-policy.html']) {
-    const header = fs.readFileSync(file, 'utf8').match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
-    assert.match(header, /href="\/games"[^>]*>Games<\/a>\s*<a href="\/updates"[^>]*>Updates<\/a>/, file);
+test('every site header links to Home, Games, Updates and Contact Us in order', () => {
+  for (const file of ['index.html', 'games.html', 'updates.html', 'privacy-policy.html']) {
+    const nav = fs.readFileSync(file, 'utf8').match(/<nav\b[^>]*id="mainNav"[^>]*>[\s\S]*?<\/nav>/)?.[0] || '';
+    const links = [...nav.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(match => match.slice(1));
+    assert.deepEqual(links, [
+      ['/', 'Home'], ['/games', 'Games'], ['/updates', 'Updates'],
+      [file === 'index.html' ? '#contact' : '/#contact', 'Contact Us']
+    ], file);
   }
 });
 

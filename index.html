@@ -9,14 +9,20 @@
   <script defer src="/effects.js"></script>
   <link rel="stylesheet" href="/design.css" />
   <link rel="stylesheet" href="/refinements.css" />
+  <link rel="stylesheet" href="/updates.css" />
+  <noscript><style>#hero { background: #111412 url('/assets/hero-image.png') center / cover; }</style></noscript>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <!-- Optional Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script defer src="/script.js"></script>
+  <script defer src="/assets/update-games.js"></script>
   <script defer src="/assets/games-data.js"></script>
   <script defer src="/client.js"></script>
+  <script defer src="/vendor/markdown-it.min.js"></script>
+  <script defer src="/markdown.js"></script>
+  <script defer src="/updates.js"></script>
 </head>
 <body class="page">
   <!-- HEADER -->
@@ -33,7 +39,6 @@
         <a href="/" class="nav-link nav-link-active" aria-current="page">Home</a>
         <a href="/games" class="nav-link">Games</a>
         <a href="/updates" class="nav-link">Updates</a>
-        <a href="/careers" class="nav-link">Careers</a>
         <a href="#contact" class="nav-link nav-link-primary">Contact Us</a>
       </nav>
 
@@ -46,6 +51,13 @@
 <main>
   <!-- HERO / FIRST BLOCK -->
   <section class="hero" id="hero">
+    <div class="hero-backdrop" aria-hidden="true">
+      <div class="hero-wall">
+        <div class="hero-row"></div>
+        <div class="hero-row"></div>
+        <div class="hero-row"></div>
+      </div>
+    </div>
     <div class="container hero-inner">
       <div class="hero-content hero-content-center">
         <h1 class="hero-title">Duck Places</h1>
@@ -74,7 +86,7 @@
 
   </section>
 
-  <!-- SECOND BLOCK: OUR GAMES (TOP 6) -->
+  <!-- OUR GAMES -->
     <section class="section section-white reveal-on-scroll" id="our-games">
       <div class="container">
         <div class="section-header">
@@ -100,73 +112,96 @@
       </div>
     </section>
 
-    <!-- THIRD BLOCK: ABOUT US -->
-  <section class="section section-grey about-section" id="about">
-    <div class="container">
-      <div class="studio-story">
-        <div>
-          <h2 class="story-heading">Small ideas.<br>Big play.</h2>
-          <p class="story-copy">We’re Duck Places. A Roblox studio built around a simple idea: <strong>make something people love to play.</strong> From a quick escape to your next collecting obsession, our games turn a little curiosity into one more round.</p>
-          <a href="/games" class="btn btn-primary">Explore our worlds</a>
+    <!-- LATEST UPDATES -->
+    <section class="section section-white" id="latest-updates" aria-labelledby="latest-updates-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="latest-updates-title">Latest Updates</h2>
         </div>
-        <div class="studio-board">
-          <span class="board-label">Duck Places / Since 2025</span>
-          <img src="/assets/logo-duck-places.png" alt="" loading="lazy" />
-          <div><p class="board-number">41</p><p class="board-caption">experiences. One playful mindset.</p></div>
+        <div id="latest-updates-grid"></div>
+        <div class="section-actions">
+          <a href="/updates" class="btn btn-primary">All Updates</a>
         </div>
       </div>
-      <div class="studio-values">
-        <article class="value-card"><h3>A little unexpected.</h3><p>Familiar worlds, surprising twists. There’s always something new to jump into.</p></article>
-        <article class="value-card"><h3>Better together.</h3><p>Bring a friend, share a discovery, or turn a quick game into a friendly rivalry.</p></article>
-        <article class="value-card"><h3>The next idea is waiting.</h3><p>Want to help build what comes next? Take a look at our open role.</p><a href="/careers" class="text-link">Work with us</a></article>
+      <template id="update-card">
+        <a class="update-card">
+          <img class="update-cover" width="768" height="432" alt="" loading="lazy" decoding="async" />
+          <div class="update-summary">
+            <div class="update-meta">
+              <span class="update-tag" data-game-name></span>
+              <time class="date-long"></time>
+              <time class="date-short"></time>
+            </div>
+            <h3></h3>
+            <p></p>
+          </div>
+        </a>
+      </template>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="section section-grey about-section" id="about" aria-labelledby="story-title">
+      <div class="container studio-story">
+        <svg class="story-blocks story-blocks-left" viewBox="0 0 320 320" aria-hidden="true">
+          <use href="/assets/studio-left.svg#yellow"/>
+          <use href="/assets/studio-left.svg#pink"/>
+        </svg>
+        <svg class="story-blocks story-blocks-right" viewBox="0 0 320 320" aria-hidden="true">
+          <use href="/assets/studio-right.svg#green"/>
+          <use href="/assets/studio-right.svg#blue"/>
+        </svg>
+        <h2 class="story-heading" id="story-title">We’re <span>Duck Places</span></h2>
+        <p class="story-copy">We started our Roblox studio in&nbsp;2025. We&nbsp;make games for friends who live next&nbsp;door and friends who’ve only ever met online.</p>
+        <a href="/games" class="text-link"><span id="storyGamesLink">See all games</span></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-    <!-- FOURTH BLOCK: CONTACT -->
-    <section id="contact" class="contact-section reveal-on-scroll">
-    <div class="container">
-
-    <div class="section-header contact-header">
-      <h2 class="section-title">Let’s connect.</h2>
-      <p class="section-subtitle">Follow us on social media. Get support from us!</p>
-    </div>
-
-    <div class="contact-cards">
-      <a href="https://www.roblox.com/users/739163231/profile" target="_blank" rel="noopener noreferrer" class="contact-card">
-        <img src="assets/socials/roblox.png" alt="" class="contact-card-icon" />
-        <span>Roblox</span>
-      </a>
-
-      <a href="https://x.com/BoberSus" target="_blank" rel="noopener noreferrer" class="contact-card">
-        <img src="assets/socials/twitter.png" alt="" class="contact-card-icon" />
-        <span>Twitter</span>
-      </a>
-
-      <a href="https://discord.gg/cMs7w5RWD2" target="_blank" rel="noopener noreferrer" class="contact-card">
-        <img src="assets/socials/discord.png" alt="" class="contact-card-icon" />
-        <span>Discord</span>
-      </a>
-    </div>
-
-    <div class="contact-profile-card">
-      <img src="assets/avatar-icon.png" alt="BOBERSUS" class="contact-avatar">
-
-      <div class="contact-profile-info">
-        <h3 class="contact-name">BOBERSUS</h3>
-        <p class="contact-desc">Add me on Discord for faster response</p>
-
-        <div class="contact-discord-tag">
-          <img src="assets/socials/discord.png" alt="" class="discord-icon-small">
-          <span id="discordTag">bobersus</span>
-          <button id="copyDiscordBtn" class="copy-btn">Copy</button>
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div class="contact-cards">
+          <h2 id="contact-title">Let’s connect.<svg viewBox="0 0 42 44" aria-hidden="true">
+            <path d="M5 22Q7 11 12 4M16 28Q24 17 34 12M23 39Q32 37 39 38"/>
+          </svg></h2>
+          <a href="https://www.roblox.com/users/739163231/profile" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <img src="assets/socials/roblox.png" alt="" width="42" height="42" loading="lazy" />
+            Roblox <span>View profile</span>
+          </a>
+          <a href="https://x.com/BoberSus" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <img src="assets/socials/twitter.png" alt="" width="42" height="42" loading="lazy" />
+            Twitter <span>@BoberSus</span>
+          </a>
+          <a href="https://discord.gg/cMs7w5RWD2" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <img src="assets/socials/discord.png" alt="" width="42" height="42" loading="lazy" />
+            Discord <span>Join server</span>
+          </a>
         </div>
-
-        <span class="copy-feedback" id="copyFeedback" role="status">Copied!</span>
+        <div class="contact-profile-card">
+          <div class="contact-profile-info">
+            <h3>Need help?</h3>
+            <p>Add <strong>BOBERSUS</strong> on Discord to ask a question or report a bug.</p>
+            <button type="button" id="copyDiscordBtn" class="copy-btn" aria-label="Copy Discord username bobersus">
+              <img src="assets/socials/discord.png" alt="" width="24" height="24" loading="lazy" />
+              <span id="discordTag">bobersus</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <g><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></g>
+                <path class="copy-check" d="m4 12 5 5L20 6"/>
+              </svg>
+            </button>
+            <span class="copy-feedback" id="copyFeedback" role="status"></span>
+          </div>
+          <div class="contact-art" aria-hidden="true">
+            <img src="assets/avatar-icon.png" class="contact-avatar" alt="" width="512" height="512" loading="lazy" />
+            <svg class="contact-sparkles" viewBox="0 0 320 320" fill="white">
+              <path d="M44 150Q48 168 60 171Q47 174 44 192Q41 174 28 171Q41 168 44 150ZM70 137Q72 147 79 149Q72 151 70 161Q68 151 61 149Q68 147 70 137ZM267 254Q270 269 282 272Q270 275 267 291Q264 275 252 272Q264 269 267 254Z"/>
+            </svg>
+          </div>
+          <svg class="chat-bubble" viewBox="0 0 98 80" fill="white" aria-hidden="true">
+            <path d="M2 33Q2 2 49 2T96 33Q96 53 74 61L77 78Q63 74 54 65Q2 66 2 33Z"/>
+            <g fill="#5153df"><circle cx="30" cy="33" r="6"/><circle cx="49" cy="33" r="6"/><circle cx="68" cy="33" r="6"/></g>
+          </svg>
+        </div>
       </div>
-    </div>
-
-    </div>
     </section>
   </main>
 

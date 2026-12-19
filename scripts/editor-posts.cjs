@@ -1,4 +1,4 @@
-const { imagePath } = require('./serve-file.cjs');
+const imagePath = /^\/assets\/updates\/[a-z0-9][a-z0-9_-]*\.(?:png|jpe?g|gif|webp)$/i;
 
 function fail(status, message) {
   throw Object.assign(new Error(message), { status });
@@ -45,4 +45,4 @@ function applyPost(posts, post, existingSlug) {
   }
 }
 
-module.exports = { applyPost, validatePost, fail };
+module.exports = { applyPost, validatePost, fail, imagePath };
