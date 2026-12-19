@@ -213,7 +213,7 @@
     setupContents(article.sections);
   }
 
-  async function loadPosts() {
+  async function loadEditorPosts() {
     if (['duckplaces.com', 'www.duckplaces.com', 'duckplaces.vercel.app'].includes(location.hostname)) {
       // Some resolvers still point the editor subdomain at the old Pages host.
       for (const host of ['admin.duckplaces.com', 'duckplaces-admin.vercel.app']) {
@@ -228,9 +228,23 @@
         } catch { /* Keep the static archive available if both endpoints are offline. */ }
       }
     }
-    const response = await fetch('/updates.json', { cache: 'no-cache' });
-    if (!response.ok) throw new Error('Updates unavailable');
-    return response.json();
+  }
+
+  async function loadPosts() {
+    const [live, archive] = await Promise.all([
+      loadEditorPosts(),
+      fetch('/updates.json', { cache: 'no-cache', signal: AbortSignal.timeout(7000) })
+        .then(response => response.ok ? response.json() : null)
+        .catch(() => null)
+    ]);
+    if (!Array.isArray(archive)) {
+      if (live) return live;
+      throw new Error('Updates unavailable');
+    }
+    if (!live) return archive;
+    // Only include explicit GitHub releases. Never resurrect deleted editor posts.
+    const published = new Set(live.map(post => post.slug));
+    return live.concat(archive.filter(post => post.source === 'github' && !published.has(post.slug)));
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
