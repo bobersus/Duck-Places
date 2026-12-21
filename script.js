@@ -193,8 +193,8 @@ const DUCK_PLACES_GAMES = [
     "placeId": 71520144292012,
     "universeId": 10786102258
   },
-  { // Huss for Soccer Legends ⚽
-    "placeId": 113860864290904,
-    "universeId": 10788207453
-  }
+  { // Mob Tower Defense
+    "placeId": 134172230167683,
+    "universeId": 10791471611
+  },
 ];
