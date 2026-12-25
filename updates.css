@@ -292,3 +292,56 @@
   .update-cover { border-radius: 22px; }
   .updates-back { margin-inline: auto; }
 }
+
+/* Christmas Update trailer and game screenshots */
+.christmas-update :is(.trailer button, .screenshot) {
+  display: block; position: relative; width: 100%; padding: 0; border: 0;
+  border-radius: 16px; background: transparent; margin: 32px 0;
+}
+.christmas-update :is(.trailer button, .screenshot) img { margin: 0; }
+.christmas-update .trailer .watch {
+  display: flex; align-items: center; gap: .55em; position: absolute;
+  left: 3.3%; bottom: 5.6%; padding: .8em 1.15em .8em 1em;
+  background: #101935ed; border: 1px solid #ffffff50; color: white; border-radius: 50px;
+  font-size: clamp(14px, 1.14vw, 17px); font-weight: 600; line-height: 1.25;
+  box-shadow: 0 3px 14px #06183e42; transition: background .18s, transform .18s;
+}
+.christmas-update .watch svg { width: 1.1em; height: 1.1em; color: #ffbf3b; }
+.christmas-update .watch small {
+  border-left: 1px solid #ffffff59; color: #f0f3ff; font-weight: 500;
+  font-variant-numeric: tabular-nums; margin-left: .3em; padding-left: .85em;
+}
+.christmas-update .trailer button:is(:hover, :focus-visible) .watch { transform: translateY(-2px); background: #0e1936; }
+.christmas-update .screenshot { cursor: zoom-in; }
+/* Reserve space for lazy images so a jump from the contents lands on the right section. */
+.christmas-update img:is([src$="-snow.webp"], [src$="-tree.webp"]) { aspect-ratio: auto 1088/601; }
+.christmas-update img[src$="-rewards.webp"] { aspect-ratio: auto 955/408; }
+.christmas-update img[src$="-quests.webp"] { aspect-ratio: auto 1180/736; }
+.christmas-update img[src$="-index.webp"] { aspect-ratio: auto 1258/745; }
+.christmas-update img[src$="-rainbow.webp"] { aspect-ratio: auto 1036/448; }
+.christmas-update .premium { display: flow-root; }
+.christmas-update .premium img {
+  float: left; width: clamp(84px, 18%, 138px); aspect-ratio: 1;
+  margin: -.25em 1.1em 0 0; border-radius: 0;
+}
+.christmas-update h2 { scroll-margin-top: 12px; }
+.christmas-update p:last-child { text-align: center; margin: 2em 0 .4em; font-size: 1.15em; }
+.christmas-update :is(td, th):last-child { white-space: nowrap; }
+.screenshot-view { background: transparent; border: 0; padding: 0; }
+.screenshot-view::backdrop { background: #030a19df; }
+.screenshot-view > div { max-width: 94vw; max-height: 82dvh; overflow: auto; border-radius: 12px; }
+.screenshot-view img { max-height: 82dvh; cursor: zoom-in; }
+.screenshot-view img.actual-size { max-height: none; max-width: none; cursor: zoom-out; }
+.screenshot-view button {
+  display: block; width: 40px; height: 40px; margin: 0 0 8px auto; font-size: 26px;
+  color: #141627; border: none; background: white; line-height: 1; border-radius: 50%;
+}
+html:has(.screenshot-view[open]) { overflow: hidden; }
+@media (max-width: 680px) {
+  .christmas-update :is(.trailer button, .screenshot) { margin: 22px 0; border-radius: 12px; }
+  .christmas-update .trailer .watch { font-size: 13px; padding: .68em 1em .68em .8em; }
+  .christmas-update .premium img { margin-right: .8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-update .trailer button:is(:hover, :focus-visible) .watch { transform: none; transition: none; }
+}

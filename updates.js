@@ -216,6 +216,7 @@
     setDate(byId('update-date'), post.date);
     byId('update-duration').textContent = article.minutes + ' min read';
     byId('update-body').innerHTML = article.html;
+    if (post.slug === 'snipe-christmas-update') setupChristmasMedia(byId('update-body'));
 
     // Refresh only the game panel and badges. Never reset scroll or video playback.
     const thumbnail = byId('game-thumbnail');
@@ -245,6 +246,72 @@
     refresh();
     byId('update-layout').hidden = back.hidden = false;
     setupContents(article.sections);
+  }
+
+  // Keep the regular Markdown image and video as a fallback if the article is edited.
+  function setupChristmasMedia(body) {
+    const video = body.querySelector('video[src="/assets/updates/snipe-christmas-trailer.mp4"]');
+    const cover = body.querySelector('img[src="/assets/updates/snipe-christmas-cover.png"]');
+    if (!video || !cover || !cover.parentElement.nextElementSibling?.contains(video)) return;
+    body.classList.add('christmas-update');
+    const hero = cover.parentElement;
+    const player = video.parentElement;
+    hero.classList.add('trailer');
+    player.hidden = true;
+    const start = document.createElement('button');
+    start.type = 'button';
+    start.setAttribute('aria-label', video.getAttribute('aria-label'));
+    start.innerHTML = '<span class="watch"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.9c0-1.6 1.6-2.2 2.8-1.5l10 6.1c1.2.7 1.2 2.3 0 3l-10 6.1C5.6 18.3 4 17.7 4 16.1Z" fill="currentColor"/></svg>Watch trailer<small>0:37</small></span>';
+    cover.loading = 'eager';
+    cover.fetchPriority = 'high';
+    start.prepend(cover);
+    hero.append(start);
+    video.poster = cover.src;
+    start.addEventListener('click', () => {
+      hero.hidden = true;
+      player.hidden = false;
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* Keep native controls available if playback is blocked. */ });
+    });
+    video.addEventListener('ended', () => {
+      const focused = document.activeElement === video;
+      player.hidden = true;
+      hero.hidden = false;
+      if (focused) start.focus({ preventScroll: true });
+    });
+
+    // Let readers inspect the small quest and reward labels on a phone.
+    const modal = document.createElement('dialog');
+    modal.className = 'screenshot-view';
+    modal.setAttribute('aria-label', 'Game screenshot');
+    modal.innerHTML = '<button type="button" aria-label="Close screenshot">×</button><div><img alt=""></div>';
+    if (!modal.showModal) return;
+    document.body.append(modal);
+    const large = modal.querySelector('img');
+    modal.addEventListener('click', event => {
+      if (event.target === large) large.classList.toggle('actual-size');
+      else modal.close();
+    });
+    for (const image of body.querySelectorAll('img')) {
+      if (image === cover) continue;
+      if (image.src.endsWith('-ticket.png')) {
+        image.parentElement.classList.add('premium');
+        continue;
+      }
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'screenshot';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-label', 'Enlarge image. ' + image.alt);
+      image.replaceWith(button);
+      button.append(image);
+      button.addEventListener('click', () => {
+        large.classList.remove('actual-size');
+        large.src = image.src;
+        large.alt = image.alt;
+        modal.showModal();
+      });
+    }
   }
 
   async function loadEditorPosts() {
